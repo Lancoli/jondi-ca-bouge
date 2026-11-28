@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+// Runs all test suites for Jondi ça bouge.
+// Run with: node tests/all.mjs
+// Exit code 1 if any test fails.
+
+import { spawn } from "node:child_process";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ICI = dirname(fileURLToPath(import.meta.url));
+
+const tests = [
+  { name: "Unit tests", script: join(ICI, "units.mjs") },
+  { name: "Link checks", script: join(ICI, "links.mjs") },
+  { name: "Smoke test", script: join(ICI, "smoke.mjs"), needsServer: true },
+];
+
+let failed = 0;
+
+async function run(test) {
+  return new Promise((resolve) => {
+    console.log(`\n${"=".repeat(60)}\n${test.name}\n${"=".repeat(60)}`);
+
+    if (test.needsServer) {
+      console.log("⚠ Requires server running on http://localhost:4021");
+    }
+
+    const proc = spawn("node", [test.script], { stdio: "inherit" });
+
+    proc.on("close", (code) => {
+      if (code !== 0) {
+        failed++;
+        console.log(`\n✗ ${test.name} failed (exit code ${code})`);
+      } else {
+        console.log(`\n✓ ${test.name} passed`);
+      }
+      resolve();
+    });
+  });
+}
+
+async function main() {
+  for (const test of tests) {
+    await run(test);
+  }
+
+  console.log(`\n${"=".repeat(60)}\nSummary\n${"=".repeat(60)}`);
+  if (failed === 0) {
+    console.log(`✓ All ${tests.length} test suite(s) passed`);
+    process.exit(0);
+  } else {
+    console.log(`✗ ${failed} of ${tests.length} test suite(s) failed`);
+    process.exit(1);
+  }
+}
+
+main();
