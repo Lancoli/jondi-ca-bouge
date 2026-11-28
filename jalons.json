@@ -74,9 +74,9 @@
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
       "preuve": "1 fichier(s) non commité(s)",
-      "fait": false,
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-26T22:38:44.482Z"
+      "fait_le": "2026-11-28T14:00:17.127Z"
     },
     {
       "id": "auto-github",
@@ -107,17 +107,20 @@
     }
   ],
   "etat": {
-    "date": "2026-11-27T12:11:09.207Z",
-    "niveau": null,
-    "prochain": "N0",
+    "date": "2026-11-28T14:00:17.127Z",
+    "niveau": "N0",
+    "prochain": "N1",
     "bloque": [
-      "git"
+      "liens",
+      "console",
+      "mobile",
+      "remplissage"
     ],
     "humain": {},
     "criteres": {
       "git": {
-        "ok": false,
-        "preuve": "1 fichier(s) non commité(s)",
+        "ok": true,
+        "preuve": "propre",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "auto"
