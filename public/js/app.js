@@ -782,7 +782,7 @@
     sheet.innerHTML = `
       <div class="modal__scroll">
         <header class="modal__hero" data-c="${hueOf(e)}">
-          ${e.image ? `<img src="${esc(e.image)}" alt="" referrerpolicy="no-referrer">` : ""}
+          ${e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
           <form method="dialog"><button class="icon-btn modal__close" aria-label="Fermer">✕</button></form>
           <div class="modal__head">
             <p class="modal__when">${e.status ? `<span class="tag tag--status">${esc(e.status)}</span> ` : ""}${esc(when)}</p>
