@@ -7,6 +7,8 @@
 Everything happening in Dijon, in one place, filtered by your tastes, with the Divia trip to get there.
 The interface is in French (local audience); code and docs are in English.
 
+## Run
+
 ```bash
 npm install
 npm start          # http://localhost:4021
