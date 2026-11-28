@@ -74,7 +74,7 @@
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
       "preuve": "1 fichier(s) non commité(s)",
-      "fait": true,
+      "fait": false,
       "auto": true,
       "fait_le": "2026-11-28T14:00:17.127Z"
     },
@@ -83,7 +83,7 @@
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
       "preuve": "1 commit(s) non poussé(s)",
-      "fait": true,
+      "fait": false,
       "auto": true,
       "fait_le": "2026-11-27T04:17:42.032Z"
     },
@@ -107,27 +107,25 @@
     }
   ],
   "etat": {
-    "date": "2026-11-28T14:00:17.127Z",
-    "niveau": "N0",
-    "prochain": "N1",
+    "date": "2026-11-28T16:37:19.172Z",
+    "niveau": null,
+    "prochain": "N0",
     "bloque": [
-      "liens",
-      "console",
-      "mobile",
-      "remplissage"
+      "git",
+      "github"
     ],
     "humain": {},
     "criteres": {
       "git": {
-        "ok": true,
-        "preuve": "propre",
+        "ok": false,
+        "preuve": "1 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "auto"
       },
       "github": {
-        "ok": true,
-        "preuve": "Lancoli/jondi-ca-bouge.git",
+        "ok": false,
+        "preuve": "1 commit(s) non poussé(s)",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "auto"
