@@ -11,6 +11,7 @@ const ICI = dirname(fileURLToPath(import.meta.url));
 
 const tests = [
   { name: "Unit tests", script: join(ICI, "units.mjs") },
+  { name: "Unit tests (categories, costs, ical)", script: join(ICI, "units-more.mjs") },
   { name: "Link checks", script: join(ICI, "links.mjs") },
   { name: "Smoke test", script: join(ICI, "smoke.mjs"), needsServer: true },
 ];

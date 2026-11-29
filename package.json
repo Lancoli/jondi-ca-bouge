@@ -10,6 +10,7 @@
     "test": "node tests/all.mjs",
     "test:smoke": "node tests/smoke.mjs",
     "test:units": "node tests/units.mjs",
+    "test:units-more": "node tests/units-more.mjs",
     "test:links": "node tests/links.mjs",
     "test:source": "node src/aggregate.js --only"
   },
