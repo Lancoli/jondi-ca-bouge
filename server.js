@@ -2,6 +2,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const zlib = require("zlib");
 const { aggregate, readCached } = require("./src/aggregate");
 const { CATEGORIES } = require("./src/categories");
 const { suggest } = require("./src/geocode");
@@ -44,17 +45,42 @@ function refresh() {
   return refreshing;
 }
 
-const json = (res, status, body) => {
-  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
-  res.end(JSON.stringify(body));
-};
+// Text answers are gzipped when the browser accepts it: the agenda weighs ~900 KB raw, ~10x less compressed.
+function send(req, res, status, headers, data) {
+  const text = /^(text|application\/(json|manifest|xml|javascript))|svg/.test(headers["Content-Type"] || "");
+  if (text && data.length > 1024 && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
+    data = zlib.gzipSync(data);
+    headers = { ...headers, "Content-Encoding": "gzip", Vary: "Accept-Encoding" };
+  }
+  res.writeHead(status, headers);
+  res.end(data);
+}
+
+const json = (res, status, body) =>
+  send(res.req, res, status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }, Buffer.from(JSON.stringify(body)));
 
 const point = (v) => {
   const [lat, lng] = String(v || "").split(",").map(Number);
   return Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null;
 };
 
+// robots.txt and sitemap.xml name the address the site is reached at (no public address is fixed yet).
+const origin = (req) => `${req.headers["x-forwarded-proto"] || "http"}://${req.headers["x-forwarded-host"] || req.headers.host}`;
+
 const routes = {
+  "GET /robots.txt": (req, res) =>
+    send(req, res, 200, { "Content-Type": "text/plain; charset=utf-8" }, Buffer.from(`User-agent: *
+Disallow: /api/
+Sitemap: ${origin(req)}/sitemap.xml
+`)),
+
+  "GET /sitemap.xml": (req, res) =>
+    send(req, res, 200, { "Content-Type": "application/xml; charset=utf-8" }, Buffer.from(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${origin(req)}/</loc><changefreq>daily</changefreq></url>
+</urlset>
+`)),
+
   "GET /api/events": (req, res) =>
     json(res, 200, {
       generatedAt: payload?.generatedAt || null,
@@ -110,9 +136,13 @@ function serveStatic(req, res, pathname) {
   const file = path.join(PUBLIC, rel);
   if (!file.startsWith(PUBLIC)) return json(res, 403, { error: "interdit" });
   fs.readFile(file, (err, data) => {
-    if (err) return json(res, 404, { error: "introuvable" });
-    res.writeHead(200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-cache" });
-    res.end(data);
+    if (err) {
+      // a page that does not exist gets the 404 page; a missing file or API call, a short JSON answer
+      if (pathname.startsWith("/api/") || (path.extname(rel) && path.extname(rel) !== ".html")) return json(res, 404, { error: "introuvable" });
+      return fs.readFile(path.join(PUBLIC, "404.html"), (e, page) =>
+        e ? json(res, 404, { error: "introuvable" }) : send(req, res, 404, { "Content-Type": MIME[".html"], "Cache-Control": "no-cache" }, page));
+    }
+    send(req, res, 200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-cache" }, data);
   });
 }
 
