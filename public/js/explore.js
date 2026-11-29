@@ -20,7 +20,7 @@
   const asDate = (wall) => new Date(`${dayOf(wall)}T12:00:00Z`);
   const walk = (km) => Math.max(1, Math.round((km * 1.3 * 60) / 4.5));
 
-  const ui = { mapQuiet: 0, listQuiet: 0, step: 0, expos: false, autoFit: true, active: null, items: [], base: null };
+  const ui = { mapQuiet: 0, listQuiet: 0, step: 0, expos: false, autoFit: true, active: null, items: [], base: null, lastCenter: null };
   let map, pins, me, tiles;
   const markers = new Map();
 
@@ -227,17 +227,34 @@
 
   function fit() {
     if (!ui.autoFit) return;
-    ui.mapQuiet = Date.now() + 900;
     const o = J.origin();
     const points = [...new Set(markers.values())].map((m) => m.getLatLng());
     if (o) points.push(L.latLng(o.lat, o.lng));
     const dock = $(".dock").offsetHeight;
-    if (!points.length) return map.setView([DIJON.lat, DIJON.lng], 14);
-    if (points.length === 1) return map.setView(points[0], 15);
+    if (!points.length) {
+      const targetCenter = L.latLng(DIJON.lat, DIJON.lng);
+      if (ui.lastCenter && ui.lastCenter.distanceTo(targetCenter) < 500 && Math.abs(map.getZoom() - 14) < 1) return;
+      ui.lastCenter = targetCenter;
+      ui.mapQuiet = Date.now() + 900;
+      return map.setView([DIJON.lat, DIJON.lng], 14);
+    }
+    if (points.length === 1) {
+      const targetCenter = points[0];
+      if (ui.lastCenter && ui.lastCenter.distanceTo(targetCenter) < 500 && Math.abs(map.getZoom() - 15) < 1) return;
+      ui.lastCenter = targetCenter;
+      ui.mapQuiet = Date.now() + 900;
+      return map.setView(points[0], 15);
+    }
     // frame what is near first: beyond 6 km from the start, points no longer pull the framing
     const center = o ? L.latLng(o.lat, o.lng) : L.latLng(DIJON.lat, DIJON.lng);
     const near = points.filter((p) => p.distanceTo(center) < 6000);
-    map.fitBounds(L.latLngBounds(near.length > 1 ? near : points), { paddingTopLeft: [36, 70], paddingBottomRight: [36, dock + 24], maxZoom: 16, animate: true });
+    const bounds = L.latLngBounds(near.length > 1 ? near : points);
+    const boundsCenter = bounds.getCenter();
+    // only refit if the center has moved significantly (more than 500m) or if there's no previous center
+    if (ui.lastCenter && ui.lastCenter.distanceTo(boundsCenter) < 500) return;
+    ui.lastCenter = boundsCenter;
+    ui.mapQuiet = Date.now() + 900;
+    map.fitBounds(bounds, { paddingTopLeft: [36, 70], paddingBottomRight: [36, dock + 24], maxZoom: 16, animate: true });
   }
 
   function setActive(id, pan) {
@@ -428,6 +445,7 @@
       render();
     } else if (el.dataset.ex === "recenter") {
       ui.autoFit = true;
+      ui.lastCenter = null; // force reframing
       el.hidden = true;
       fit();
     }
