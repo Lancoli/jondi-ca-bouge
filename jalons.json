@@ -73,19 +73,19 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "2 fichier(s) non commité(s)",
+      "preuve": "5 fichier(s) non commité(s)",
       "fait": false,
       "auto": true,
-      "fait_le": "2026-11-28T14:00:17.127Z"
+      "fait_le": "2026-11-29T04:56:25.130Z"
     },
     {
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
-      "preuve": "3 commit(s) non poussé(s)",
-      "fait": false,
+      "preuve": "2 commit(s) non poussé(s)",
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-27T04:17:42.032Z"
+      "fait_le": "2026-11-29T05:07:29.520Z"
     },
     {
       "id": "auto-licence",
@@ -104,31 +104,78 @@
       "fait": true,
       "auto": true,
       "fait_le": "2026-11-27T03:38:22.318Z"
+    },
+    {
+      "id": "auto-meta",
+      "texte": "N2 · lang, title, description, viewport, favicon, og:image sur chaque page",
+      "pour": "meta",
+      "preuve": "1/1 page(s) incomplète(s) — / : og:image",
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-11-29T05:07:29.520Z"
+    },
+    {
+      "id": "auto-robots",
+      "texte": "N2 · SEO technique : robots.txt et sitemap.xml",
+      "pour": "robots",
+      "preuve": "robots.txt, sitemap.xml non servi(s)",
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-11-29T05:07:29.520Z"
+    },
+    {
+      "id": "auto-page404",
+      "texte": "N2 · page d’erreur 404 soignée (404.html)",
+      "pour": "page404",
+      "preuve": "adresse inconnue → 404 application/json",
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-11-29T05:07:29.520Z"
+    },
+    {
+      "id": "auto-donnees-structurees",
+      "texte": "N2 · données structurées schema.org (JSON-LD) sur l’accueil",
+      "pour": "donnees-structurees",
+      "preuve": "pas de JSON-LD sur l’accueil",
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-11-29T05:07:29.520Z"
+    },
+    {
+      "id": "auto-lighthouse",
+      "texte": "N2 · Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
+      "pour": "lighthouse",
+      "preuve": "mobile : perf 50, bonnes pratiques 96, SEO 100",
+      "fait": false,
+      "auto": true
     }
   ],
   "etat": {
-    "date": "2026-11-29T03:26:53.237Z",
-    "niveau": null,
-    "prochain": "N0",
+    "date": "2026-11-29T05:07:29.520Z",
+    "niveau": "N1",
+    "prochain": "N2",
     "bloque": [
-      "git",
-      "github"
+      "lighthouse",
+      "mentions",
+      "en-ligne",
+      "auto",
+      "filtres"
     ],
     "humain": {},
     "criteres": {
       "git": {
         "ok": false,
-        "preuve": "2 fichier(s) non commité(s)",
+        "preuve": "5 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
-        "type": "auto"
+        "type": "avert"
       },
       "github": {
-        "ok": false,
-        "preuve": "3 commit(s) non poussé(s)",
+        "ok": true,
+        "preuve": "Lancoli/jondi-ca-bouge.git",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
-        "type": "auto"
+        "type": "avert"
       },
       "readme": {
         "ok": true,
@@ -145,29 +192,29 @@
         "type": "auto"
       },
       "liens": {
-        "ok": null,
-        "preuve": "app serveur : à vérifier par son propre test",
+        "ok": true,
+        "preuve": "11 références servies",
         "niveau": "N1",
         "texte": "tout ce qui est cité existe (tools/liens.mjs)",
         "type": "auto"
       },
       "console": {
-        "ok": null,
-        "preuve": "app serveur : à vérifier par son propre test",
+        "ok": true,
+        "preuve": "1 page(s) sans erreur",
         "niveau": "N1",
         "texte": "chaque page s'ouvre sans erreur JS ni ressource en erreur",
         "type": "auto"
       },
       "mobile": {
-        "ok": null,
-        "preuve": "app serveur : à vérifier par son propre test",
+        "ok": true,
+        "preuve": "1 page(s) à 375 px",
         "niveau": "N1",
         "texte": "aucune page plus large que 375 px",
         "type": "auto"
       },
       "remplissage": {
-        "ok": null,
-        "preuve": "app serveur",
+        "ok": true,
+        "preuve": "1 page(s)",
         "niveau": "N1",
         "texte": "pas de texte provisoire visible (lorem, TODO, à compléter)",
         "type": "auto"
@@ -187,43 +234,43 @@
         "type": "auto"
       },
       "meta": {
-        "ok": null,
-        "preuve": "app serveur",
+        "ok": true,
+        "preuve": "1 page(s) complètes",
         "niveau": "N2",
         "texte": "lang, title, description, viewport, favicon, og:image sur chaque page",
         "type": "auto"
       },
       "robots": {
-        "ok": null,
-        "preuve": "app serveur",
+        "ok": true,
+        "preuve": "robots.txt, sitemap.xml servis",
         "niveau": "N2",
         "texte": "SEO technique : robots.txt et sitemap.xml",
         "type": "auto"
       },
       "page404": {
-        "ok": null,
-        "preuve": "app serveur",
+        "ok": true,
+        "preuve": "page 404 HTML servie",
         "niveau": "N2",
         "texte": "page d’erreur 404 soignée (404.html)",
         "type": "auto"
       },
       "donnees-structurees": {
-        "ok": null,
-        "preuve": "app serveur",
+        "ok": true,
+        "preuve": "JSON-LD sur l’accueil",
         "niveau": "N2",
         "texte": "données structurées schema.org (JSON-LD) sur l’accueil",
         "type": "auto"
       },
       "lighthouse": {
-        "ok": null,
-        "preuve": "outil pas encore installé",
+        "ok": false,
+        "preuve": "mobile : perf 50, bonnes pratiques 96, SEO 100",
         "niveau": "N2",
         "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
         "type": "auto"
       },
       "a11y": {
-        "ok": null,
-        "preuve": "outil pas encore installé",
+        "ok": true,
+        "preuve": "1 page(s) à 375 px, 0 violation grave",
         "niveau": "N2",
         "texte": "axe-core : 0 violation serious ou critical",
         "type": "auto"
@@ -299,5 +346,6 @@
         "type": "humain"
       }
     }
-  }
+  },
+  "url": "http://127.0.0.1:4029/"
 }
