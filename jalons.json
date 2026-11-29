@@ -74,7 +74,7 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "23 fichier(s) non commité(s)",
+      "preuve": "7 fichier(s) non commité(s)",
       "fait": false,
       "auto": true,
       "fait_le": "2026-11-29T05:50:44.834Z"
@@ -83,10 +83,10 @@
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
-      "preuve": "5 commit(s) non poussé(s)",
+      "preuve": "1 commit(s) non poussé(s)",
       "fait": false,
       "auto": true,
-      "fait_le": "2026-11-29T06:14:01.021Z"
+      "fait_le": "2026-11-29T08:32:19.797Z"
     },
     {
       "id": "auto-licence",
@@ -110,10 +110,10 @@
       "id": "auto-meta",
       "texte": "N2 · lang, title, description, viewport, favicon, og:image sur chaque page",
       "pour": "meta",
-      "preuve": "1/1 page(s) incomplète(s) — / : og:image",
+      "preuve": "1/2 page(s) incomplète(s) — confidentialite.html : title",
       "fait": true,
       "auto": true,
-      "fait_le": "2026-11-29T05:07:29.520Z"
+      "fait_le": "2026-11-29T08:32:19.797Z"
     },
     {
       "id": "auto-robots",
@@ -146,17 +146,17 @@
       "id": "auto-lighthouse",
       "texte": "N2 · Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
       "pour": "lighthouse",
-      "preuve": "mobile : perf 66, bonnes pratiques 100, SEO 100",
-      "fait": false,
-      "auto": true
+      "preuve": "mobile : perf 70, bonnes pratiques 100, SEO 100",
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-11-29T08:35:02.312Z"
     }
   ],
   "etat": {
-    "date": "2026-11-29T08:20:01.780Z",
+    "date": "2026-11-29T08:35:02.312Z",
     "niveau": "N1",
     "prochain": "N2",
     "bloque": [
-      "lighthouse",
       "mentions",
       "en-ligne",
       "auto",
@@ -166,14 +166,14 @@
     "criteres": {
       "git": {
         "ok": false,
-        "preuve": "23 fichier(s) non commité(s)",
+        "preuve": "7 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "avert"
       },
       "github": {
         "ok": false,
-        "preuve": "5 commit(s) non poussé(s)",
+        "preuve": "1 commit(s) non poussé(s)",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "avert"
@@ -263,8 +263,8 @@
         "type": "auto"
       },
       "lighthouse": {
-        "ok": false,
-        "preuve": "mobile : perf 66, bonnes pratiques 100, SEO 100",
+        "ok": true,
+        "preuve": "mobile : perf 96, bonnes pratiques 100, SEO 100",
         "niveau": "N2",
         "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
         "type": "auto"
@@ -326,8 +326,8 @@
         "type": "auto"
       },
       "sauvegarde": {
-        "ok": false,
-        "preuve": "restauration non décrite (docs/OPERATIONS.md)",
+        "ok": true,
+        "preuve": "npm run backup, restauration décrite",
         "niveau": "N3",
         "texte": "données hors git : script de sauvegarde, restauration décrite",
         "type": "auto"
@@ -347,15 +347,15 @@
         "type": "auto"
       },
       "perf-budget": {
-        "ok": false,
-        "preuve": "mobile : perf 66, accessibilité 100",
+        "ok": true,
+        "preuve": "mobile : perf 96, accessibilité 100",
         "niveau": "N3",
         "texte": "Lighthouse mobile : perf ≥ 90, accessibilité ≥ 95",
         "type": "auto"
       },
       "i18n": {
         "ok": true,
-        "preuve": "32 clés, fr = en",
+        "preuve": "321 clés, fr = en",
         "niveau": "N3",
         "texte": "textes visiteur en français et en anglais (mêmes clés)",
         "type": "auto"
