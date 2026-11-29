@@ -12,7 +12,8 @@ Shared rules: [../CLAUDE.md](../CLAUDE.md). Notes: [docs/NOTES.md](docs/NOTES.md
 - Runs on the sources are limited (at most twice a day, the venue directory once a week): do not add more
   frequent scraping.
 - **Languages**: code, comments, docs and the API (`/api/trips`, mode ids, fields) in English. The interface is
-  French (local audience); its move to `i18n/` is the next language step. Keys stored on visitors' devices
+  French (local audience) and moving to `i18n/` (`fr.json` default, `en.json`, same keys): the static texts of
+  `index.html` are there (`data-i18n`); the texts built by `app.js` / `explore.js` come next. Keys stored on visitors' devices
   (`jcb:v1`, `prefs.car.conso` / `prix`) are kept as they are.
 
 ## Check

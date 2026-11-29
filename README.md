@@ -17,6 +17,18 @@ npm start          # http://localhost:4021
 On first run, the server goes through every source (30 to 60 s), then again every three hours.
 The interface's "Actualiser" button forces a run.
 
+| Command / address | What it does |
+|---|---|
+| `PORT=4321 npm start` | another port (default 4021) |
+| `JCB_NO_REFRESH=1 npm start` | serve the cached agenda only, never run on the sources (tests, a second instance) |
+| `GET /health` (or `/api/health`) | monitoring probe: 200 with the agenda freshness (`fresh`, `ageHours`, sources answering) |
+| `npm run backup` | gzipped copy of `data/*.json` into `backups/<date>/`; restore: `npm run backup -- --restore <dir>` ([docs/OPERATIONS.md](docs/OPERATIONS.md)) |
+| `npm test` · `npm run test:e2e` | unit, links and smoke tests · end-to-end critical path (starts its own server, Edge via Playwright from `../Hal`) |
+
+The server sends its own security headers (CSP without inline scripts, HSTS, nosniff, Referrer-Policy).
+Personal data: [docs/RGPD.md](docs/RGPD.md). Interface texts: `i18n/fr.json` (default) and `i18n/en.json`
+(English switch in the footer; texts built by the scripts are still French).
+
 ## Sources
 
 | Source | Method | What it brings |

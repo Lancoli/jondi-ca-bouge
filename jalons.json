@@ -1,6 +1,7 @@
 {
   "projet": "jondi_ca_boouge",
   "but": "Dire ce qui se passe à Dijon ce soir et ce week-end, sans effort : un agenda qui se tient à jour tout seul.",
+  "test": "tests/e2e.mjs",
   "cibles": [
     {
       "id": "auto",
@@ -73,8 +74,8 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "4 fichier(s) non commité(s)",
-      "fait": true,
+      "preuve": "23 fichier(s) non commité(s)",
+      "fait": false,
       "auto": true,
       "fait_le": "2026-11-29T05:50:44.834Z"
     },
@@ -82,10 +83,10 @@
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
-      "preuve": "8 commit(s) non poussé(s)",
+      "preuve": "5 commit(s) non poussé(s)",
       "fait": false,
       "auto": true,
-      "fait_le": "2026-11-29T05:07:29.520Z"
+      "fait_le": "2026-11-29T06:14:01.021Z"
     },
     {
       "id": "auto-licence",
@@ -119,18 +120,18 @@
       "texte": "N2 · SEO technique : robots.txt et sitemap.xml",
       "pour": "robots",
       "preuve": "robots.txt, sitemap.xml non servi(s)",
-      "fait": false,
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-29T05:07:29.520Z"
+      "fait_le": "2026-11-29T08:20:01.780Z"
     },
     {
       "id": "auto-page404",
       "texte": "N2 · page d’erreur 404 soignée (404.html)",
       "pour": "page404",
       "preuve": "adresse inconnue → 404 application/json",
-      "fait": false,
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-29T05:07:29.520Z"
+      "fait_le": "2026-11-29T08:20:01.780Z"
     },
     {
       "id": "auto-donnees-structurees",
@@ -145,18 +146,16 @@
       "id": "auto-lighthouse",
       "texte": "N2 · Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
       "pour": "lighthouse",
-      "preuve": "mobile : perf 46, bonnes pratiques 100, SEO 100",
+      "preuve": "mobile : perf 66, bonnes pratiques 100, SEO 100",
       "fait": false,
       "auto": true
     }
   ],
   "etat": {
-    "date": "2026-11-29T05:50:44.834Z",
+    "date": "2026-11-29T08:20:01.780Z",
     "niveau": "N1",
     "prochain": "N2",
     "bloque": [
-      "robots",
-      "page404",
       "lighthouse",
       "mentions",
       "en-ligne",
@@ -166,22 +165,22 @@
     "humain": {},
     "criteres": {
       "git": {
-        "ok": true,
-        "preuve": "propre",
+        "ok": false,
+        "preuve": "23 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "avert"
       },
       "github": {
         "ok": false,
-        "preuve": "8 commit(s) non poussé(s)",
+        "preuve": "5 commit(s) non poussé(s)",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "avert"
       },
       "readme": {
         "ok": true,
-        "preuve": "7655 caractères",
+        "preuve": "8609 caractères",
         "niveau": "N0",
         "texte": "README : ce que c'est, comment le lancer (≥ 300 caractères)",
         "type": "auto"
@@ -195,28 +194,28 @@
       },
       "liens": {
         "ok": true,
-        "preuve": "11 références servies",
+        "preuve": "13 références servies",
         "niveau": "N1",
         "texte": "tout ce qui est cité existe (tools/liens.mjs)",
         "type": "auto"
       },
       "console": {
         "ok": true,
-        "preuve": "1 page(s) sans erreur",
+        "preuve": "2 page(s) sans erreur",
         "niveau": "N1",
         "texte": "chaque page s'ouvre sans erreur JS ni ressource en erreur",
         "type": "auto"
       },
       "mobile": {
         "ok": true,
-        "preuve": "1 page(s) à 375 px",
+        "preuve": "2 page(s) à 375 px",
         "niveau": "N1",
         "texte": "aucune page plus large que 375 px",
         "type": "auto"
       },
       "remplissage": {
         "ok": true,
-        "preuve": "1 page(s)",
+        "preuve": "2 page(s)",
         "niveau": "N1",
         "texte": "pas de texte provisoire visible (lorem, TODO, à compléter)",
         "type": "auto"
@@ -237,21 +236,21 @@
       },
       "meta": {
         "ok": true,
-        "preuve": "1 page(s) complètes",
+        "preuve": "2 page(s) complètes",
         "niveau": "N2",
         "texte": "lang, title, description, viewport, favicon, og:image sur chaque page",
         "type": "auto"
       },
       "robots": {
-        "ok": false,
-        "preuve": "robots.txt, sitemap.xml non servi(s)",
+        "ok": true,
+        "preuve": "robots.txt, sitemap.xml servis",
         "niveau": "N2",
         "texte": "SEO technique : robots.txt et sitemap.xml",
         "type": "auto"
       },
       "page404": {
-        "ok": false,
-        "preuve": "adresse inconnue → 404 application/json",
+        "ok": true,
+        "preuve": "page 404 HTML servie",
         "niveau": "N2",
         "texte": "page d’erreur 404 soignée (404.html)",
         "type": "auto"
@@ -265,14 +264,14 @@
       },
       "lighthouse": {
         "ok": false,
-        "preuve": "mobile : perf 46, bonnes pratiques 100, SEO 100",
+        "preuve": "mobile : perf 66, bonnes pratiques 100, SEO 100",
         "niveau": "N2",
         "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
         "type": "auto"
       },
       "a11y": {
         "ok": true,
-        "preuve": "1 page(s) à 375 px, 0 violation grave",
+        "preuve": "2 page(s) à 375 px, 0 violation grave",
         "niveau": "N2",
         "texte": "axe-core : 0 violation serious ou critical",
         "type": "auto"
@@ -292,46 +291,81 @@
         "type": "auto"
       },
       "e2e": {
-        "ok": null,
-        "preuve": "scenario to write (\"test\" field in milestones.json)",
+        "ok": true,
+        "preuve": "tests/e2e.mjs : e2e: 12 steps passed",
         "niveau": "N3",
         "texte": "le parcours critique passe de bout en bout",
         "type": "auto"
       },
       "audience": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": false,
+        "preuve": "public/js/audience.js : chargeur prêt, id du site vide",
         "niveau": "N3",
-        "texte": "mesure d'audience respectueuse branchée",
-        "type": "humain"
+        "texte": "mesure d'audience respectueuse branchée (Umami/Plausible, Do Not Track)",
+        "type": "auto"
       },
       "surveillance": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": true,
+        "preuve": "/health 200, sonde décrite",
         "niveau": "N3",
-        "texte": "on est prévenu si le site tombe",
-        "type": "humain"
+        "texte": "on est prévenu si le site tombe (sonde décrite, /health pour un serveur)",
+        "type": "auto"
       },
       "securite": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": true,
+        "preuve": "réponse du serveur : CSP, HSTS, nosniff, Referrer-Policy · npm audit : 0 critique(s), 0 haute(s)",
         "niveau": "N3",
-        "texte": "en-têtes de sécurité (CSP, HSTS), dépendances sans faille connue",
-        "type": "humain"
+        "texte": "CSP sans unsafe-inline, HSTS, nosniff, Referrer-Policy ; npm audit 0 haute",
+        "type": "auto"
       },
       "rgpd": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": true,
+        "preuve": "docs/RGPD.md, 0 traqueur tiers sur 43 fichier(s)",
         "niveau": "N3",
-        "texte": "RGPD : consentement, données personnelles listées, droit d’effacement",
-        "type": "humain"
+        "texte": "RGPD : données listées, effacement, 0 traqueur tiers, formulaires liés à la confidentialité",
+        "type": "auto"
       },
       "sauvegarde": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": false,
+        "preuve": "restauration non décrite (docs/OPERATIONS.md)",
         "niveau": "N3",
-        "texte": "données sauvegardées, restauration testée",
-        "type": "humain"
+        "texte": "données hors git : script de sauvegarde, restauration décrite",
+        "type": "auto"
+      },
+      "tests": {
+        "ok": true,
+        "preuve": "npm test : vert — ✓ All 4 test suite(s) passed",
+        "niveau": "N3",
+        "texte": "la suite de tests du projet passe",
+        "type": "auto"
+      },
+      "ci": {
+        "ok": null,
+        "preuve": "quality.yml présent ; gh absent, dernier passage non lu",
+        "niveau": "N3",
+        "texte": "GitHub Actions lance les tests à chaque push, dernier passage vert",
+        "type": "auto"
+      },
+      "perf-budget": {
+        "ok": false,
+        "preuve": "mobile : perf 66, accessibilité 100",
+        "niveau": "N3",
+        "texte": "Lighthouse mobile : perf ≥ 90, accessibilité ≥ 95",
+        "type": "auto"
+      },
+      "i18n": {
+        "ok": true,
+        "preuve": "32 clés, fr = en",
+        "niveau": "N3",
+        "texte": "textes visiteur en français et en anglais (mêmes clés)",
+        "type": "auto"
+      },
+      "release": {
+        "ok": true,
+        "preuve": "v0.1.0, entrée dans CHANGELOG.md",
+        "niveau": "N3",
+        "texte": "dernière étiquette vX.Y.Z décrite dans CHANGELOG.md",
+        "type": "auto"
       },
       "auto": {
         "ok": null,

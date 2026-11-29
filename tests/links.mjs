@@ -51,7 +51,8 @@ function checkLink(link, fromFile) {
   if (!cleanLink) return; // just a hash or query
 
   const fromDir = dirname(fromFile);
-  const target = resolve(fromDir, cleanLink);
+  // a root-relative link ("/favicon.svg") points into public/, where the server serves from
+  const target = cleanLink.startsWith("/") ? join(PUBLIC, cleanLink) : resolve(fromDir, cleanLink);
 
   if (!existsSync(target)) {
     failures.push(`${relative(ROOT, fromFile)} → ${link} (not found: ${relative(ROOT, target)})`);
