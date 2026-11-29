@@ -12,13 +12,15 @@
     "test:units": "node tests/units.mjs",
     "test:units-more": "node tests/units-more.mjs",
     "test:links": "node tests/links.mjs",
-    "test:source": "node src/aggregate.js --only"
+    "test:source": "node src/aggregate.js --only",
+    "backup": "node scripts/backup.mjs",
+    "test:e2e": "node tests/e2e.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "adm-zip": "^0.5.16",
+    "adm-zip": "^0.6.1",
     "cheerio": "^1.0.0",
     "gtfs-realtime-bindings": "^1.1.1",
     "leaflet": "^1.9.4"
