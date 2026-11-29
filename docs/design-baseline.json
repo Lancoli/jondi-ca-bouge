@@ -1,0 +1,21 @@
+{
+ "app": "jondi_ca_boouge",
+ "date": "2026-11-29",
+ "mesures": {
+  "fichiers": 1,
+  "lignes": 660,
+  "hexHorsRoot": 57,
+  "couleursDistinctes": 20,
+  "rgbaEnDur": 40,
+  "tailles": 39,
+  "interlettrages": 6,
+  "polygones": 0,
+  "ombres": 29,
+  "transitions": 14,
+  "couches": 8,
+  "arrondis": 0,
+  "survolQuiBouge": 0,
+  "important": 10,
+  "surcouches": 4
+ }
+}
