@@ -143,13 +143,38 @@
   }
 
   // ---------- Map ----------
+  const DARK = "invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)";
+  const DarkTiles = L.TileLayer.extend({
+    createTile(coords, done) {
+      const size = this.getTileSize();
+      const canvas = document.createElement("canvas");
+      canvas.width = size.x;
+      canvas.height = size.y;
+      const img = new Image();
+      img.crossOrigin = "anonymous"; // OSM tiles send CORS headers: the canvas stays readable
+      img.onload = () => {
+        const ctx = canvas.getContext("2d");
+        if (typeof ctx.filter === "string") ctx.filter = DARK;
+        else canvas.style.filter = DARK; // browsers without canvas filters: per tile, still cheaper than the pane
+        ctx.drawImage(img, 0, 0, size.x, size.y);
+        done(null, canvas);
+      };
+      img.onerror = (err) => done(err, canvas);
+      img.src = this.getTileUrl(coords);
+      return canvas;
+    },
+  });
+
   function initMap() {
     map = L.map("map", { zoomControl: false, attributionControl: true, zoomSnap: 0.5 }).setView([DIJON.lat, DIJON.lng], 14);
-    // OpenStreetMap base, no key; in the dark theme, the tiles are darkened by a CSS filter.
-    tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    // OpenStreetMap base, no key, darkened once per tile in a canvas: a CSS filter on the whole pane was
+    // recomputed at every frame (about 2 s of main thread on a phone). Canvas tiles are also not counted as LCP.
+    // The layer is added once the agenda has framed the map (see render): tiles load once, at the right zoom.
+    tiles = new DarkTiles("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: '© contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    }).addTo(map);
+    });
+    setTimeout(() => tiles.addTo(map), 4000); // agenda slow or unreachable: show the map anyway
     L.control.zoom({ position: "topright" }).addTo(map);
     pins = L.layerGroup().addTo(map);
     me = L.layerGroup().addTo(map);
@@ -254,7 +279,7 @@
     if (ui.lastCenter && ui.lastCenter.distanceTo(boundsCenter) < 500) return;
     ui.lastCenter = boundsCenter;
     ui.mapQuiet = Date.now() + 900;
-    map.fitBounds(bounds, { paddingTopLeft: [36, 70], paddingBottomRight: [36, dock + 24], maxZoom: 16, animate: true });
+    map.fitBounds(bounds, { paddingTopLeft: [36, 70], paddingBottomRight: [36, dock + 24], maxZoom: 16, animate: map.hasLayer(tiles) }); // first framing: no animation
   }
 
   function setActive(id, pan) {
@@ -292,7 +317,7 @@
       const w = whenText(x, t);
       const where = e.venue || e.city || "Lieu non précisé";
       const far = x.km != null ? ` · ${J.km(x.km)}${x.km < 2.5 ? ` · ${walk(x.km)} min à pied` : ""}` : e.precise || !(e.venue || e.city) ? "" : " · adresse imprécise";
-      const img = e.image ? `<img src="${J.esc(e.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : "";
+      const img = e.image ? `<img src="${J.esc(e.image)}" alt="" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer">` : "";
       return `<article class="xcard${J.isWished(e) ? " is-wished" : ""}" data-id="${e.id}" data-c="${J.hueOf(e)}">
         <button class="xcard__main" type="button" data-id="${e.id}" data-start="${x.start || e.start}">
           <span class="xcard__media" aria-hidden="true">${J.esc(J.cat(e.categories[0]).label[0])}${img}</span>
@@ -431,6 +456,7 @@
     drawMe();
     drawPins();
     fit();
+    if (J.state.events.length && !map.hasLayer(tiles)) tiles.addTo(map);
     if (ui.active && ui.items.some((x) => x.e.id === ui.active)) setActive(ui.active, false);
     else if (ui.items[0]) setActive(ui.items[0].e.id, false);
   }

@@ -586,8 +586,8 @@ body[data-mode="explore"] .brand__bars i { height: 6px; }
   .leaflet-top.leaflet-right { display: none; }
 }
 
-/* darkened OpenStreetMap base */
-.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6); }
+/* OpenStreetMap base: darkened tile by tile in explore.js (DarkTiles); dark background while they load */
+.leaflet-container { background: var(--fond); }
 
 /* ---------- Past: readable, but set back ---------- */
 .pastlabel { margin: 18px 0 8px; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; color: var(--gris); display: flex; align-items: center; gap: 10px; }

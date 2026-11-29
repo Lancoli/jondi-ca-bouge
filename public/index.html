@@ -29,6 +29,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Jondi">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
   <link rel="preload" href="vendor/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
@@ -75,6 +76,14 @@
         <p>Pour voir les événements proches de toi et calculer les trajets, indique d'où tu pars.</p>
         <button type="button" data-onboard="next">D'accord, je choisis mon départ</button>
       </div>
+      <script>
+        // first visit: the welcome shows with the first paint, not after the scripts (explore.js keeps it in sync)
+        try {
+          const p = JSON.parse(localStorage.getItem("jcb:v1") || "{}");
+          const known = (p.places && p.places.length) || p.home || p.useGps || p.mode === "list" || sessionStorage.getItem("jcb-onboard-seen");
+          if (!known) document.getElementById("exOnboard").hidden = false;
+        } catch { /* storage blocked: explore.js decides */ }
+      </script>
       <button class="explore__hint" type="button" data-action="origin" id="exHint" hidden>Indique d'où tu pars pour voir ce qui est proche de toi</button>
       <div class="dock">
         <div class="dock__head">
