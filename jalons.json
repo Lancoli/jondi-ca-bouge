@@ -73,7 +73,7 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "1 fichier(s) non commité(s)",
+      "preuve": "2 fichier(s) non commité(s)",
       "fait": false,
       "auto": true,
       "fait_le": "2026-11-28T14:00:17.127Z"
@@ -82,7 +82,7 @@
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
-      "preuve": "1 commit(s) non poussé(s)",
+      "preuve": "3 commit(s) non poussé(s)",
       "fait": false,
       "auto": true,
       "fait_le": "2026-11-27T04:17:42.032Z"
@@ -107,7 +107,7 @@
     }
   ],
   "etat": {
-    "date": "2026-11-28T17:17:13.686Z",
+    "date": "2026-11-29T03:26:53.237Z",
     "niveau": null,
     "prochain": "N0",
     "bloque": [
@@ -118,21 +118,21 @@
     "criteres": {
       "git": {
         "ok": false,
-        "preuve": "1 fichier(s) non commité(s)",
+        "preuve": "2 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "auto"
       },
       "github": {
         "ok": false,
-        "preuve": "1 commit(s) non poussé(s)",
+        "preuve": "3 commit(s) non poussé(s)",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "auto"
       },
       "readme": {
         "ok": true,
-        "preuve": "7654 caractères",
+        "preuve": "7655 caractères",
         "niveau": "N0",
         "texte": "README : ce que c'est, comment le lancer (≥ 300 caractères)",
         "type": "auto"

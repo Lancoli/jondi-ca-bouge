@@ -46,3 +46,7 @@ data/
 id_rsa*
 retours-config.js
 supabase.json
+
+# Windows: "> nul" from a POSIX shell writes a file
+nul
+NUL
