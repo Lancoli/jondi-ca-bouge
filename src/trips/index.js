@@ -45,4 +45,4 @@ async function compare({ from, to, arriveBy, modes, profile }) {
   return { modes: results };
 }
 
-module.exports = { compare, MODES };
+module.exports = { compare };

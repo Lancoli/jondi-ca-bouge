@@ -33,13 +33,6 @@
   const markers = new Map();
 
   // ---------- Change log ----------
-  const logs = new Map();
-
-  function logChange(id, action, author = 'toi') {
-    if (!logs.has(id)) logs.set(id, []);
-    logs.get(id).unshift({ date: new Date().toISOString().split('T')[0], auteur: author, action });
-  }
-
   function showLog(e) {
     const modal = document.createElement('dialog');
     modal.className = 'change-log-modal';
@@ -56,10 +49,7 @@
     header.append(closeBtn);
     modal.append(header);
 
-    const history = logs.get(e.id) || [];
-    if (!history.length) {
-      history.push({ date: new Date().toISOString().split('T')[0], auteur: tr("ex.you"), action: tr("ex.created") });
-    }
+    const history = [{ date: new Date().toISOString().split('T')[0], auteur: tr("ex.you"), action: tr("ex.created") }];
 
     const list = document.createElement('ul');
     list.className = 'change-log-list';

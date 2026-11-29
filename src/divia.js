@@ -439,4 +439,4 @@ async function plan({ from, to, arriveBy }) {
   };
 }
 
-module.exports = { load, nearby, nearestStop, plan };
+module.exports = { load, nearestStop, plan };

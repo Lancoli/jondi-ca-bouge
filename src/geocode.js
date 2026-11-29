@@ -126,4 +126,4 @@ async function geocodeEvents(events, { gazetteer = [], cache }) {
   cache.save();
 }
 
-module.exports = { geocodeEvents, suggest, slug, sameName };
+module.exports = { geocodeEvents, suggest, slug };

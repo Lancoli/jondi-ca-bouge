@@ -42,4 +42,4 @@ async function pmap(items, limit, fn) {
   return out;
 }
 
-module.exports = { get, pmap, UA };
+module.exports = { get, pmap };

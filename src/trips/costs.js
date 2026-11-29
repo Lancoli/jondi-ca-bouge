@@ -20,4 +20,4 @@ function estimateCosts(trip, profile) {
   return ESTIMATORS.filter((e) => e.modes.includes(trip.mode)).map((e) => e.estimate(trip, profile)).filter(Boolean);
 }
 
-module.exports = { estimateCosts, ESTIMATORS };
+module.exports = { estimateCosts };
