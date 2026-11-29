@@ -45,6 +45,6 @@ dependency whatever they answer (see `PROVIDERS.md`).
 
 ### Current state
 
-- Jondi is collected at most twice a day, its venue directory once a week.
+- Jondi is collected every 3 h (8 a day, `REFRESH_EVERY`), its venue directory once a week.
 - Dijon libraries forbid robots (`robots.txt`) and the source still goes through a browser agent: to remove
   before any public distribution.
