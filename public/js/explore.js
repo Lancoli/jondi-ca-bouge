@@ -292,7 +292,7 @@
       const w = whenText(x, t);
       const where = e.venue || e.city || "Lieu non précisé";
       const far = x.km != null ? ` · ${J.km(x.km)}${x.km < 2.5 ? ` · ${walk(x.km)} min à pied` : ""}` : e.precise || !(e.venue || e.city) ? "" : " · adresse imprécise";
-      const img = e.image ? `<img src="${J.esc(e.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "";
+      const img = e.image ? `<img src="${J.esc(e.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : "";
       return `<article class="xcard${J.isWished(e) ? " is-wished" : ""}" data-id="${e.id}" data-c="${J.hueOf(e)}">
         <button class="xcard__main" type="button" data-id="${e.id}" data-start="${x.start || e.start}">
           <span class="xcard__media" aria-hidden="true">${J.esc(J.cat(e.categories[0]).label[0])}${img}</span>

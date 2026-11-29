@@ -400,7 +400,7 @@
   }
 
   const media = (e) => {
-    const img = e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "";
+    const img = e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : "";
     return `<span class="card__media" aria-hidden="true">${catIcon(e.categories[0])}${img}</span>`;
   };
 
@@ -450,7 +450,7 @@
     if (hasTastes() && slot.score >= 3) tags.push('<span class="tag tag--you">Pour toi</span>');
     tags.push(`<span class="tag tag--cat">${esc(cat(e.categories[0]).label)}</span>`, priceTag(e));
     const where = [e.venue, e.city && !fold(e.venue || "").includes(fold(e.city)) ? e.city : null].filter(Boolean).join(" · ") || "Lieu à préciser";
-    const img = e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "";
+    const img = e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : "";
     const t = d != null ? travel(d) : null;
     const when = e.period && slot.start.length <= 10 ? whenLabel(slot) : `${shortDay(slot.day)} · ${whenLabel(slot)}`;
     return `<div class="rowwrap${slot.past ? " is-past" : ""}${isWished(e) ? " is-wished" : ""}" data-c="${hueOf(e)}"><button class="row" type="button" data-id="${e.id}" data-start="${slot.start}">
@@ -487,7 +487,7 @@
     $("#soonHint").textContent = mine ? "Tes goûts d'abord, puis le reste par heure." : "Les prochains départs, toutes sources confondues.";
     $("#soonRail").innerHTML = picks.map((s) => {
       const l = soonLabel(s);
-      const img = s.e.image ? `<img src="${esc(s.e.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "";
+      const img = s.e.image ? `<img src="${esc(s.e.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : "";
       return `<div class="herowrap${isWished(s.e) ? " is-wished" : ""}" data-c="${hueOf(s.e)}"><button class="hero" type="button" data-id="${s.e.id}" data-start="${s.start}">
         ${img}<span class="hero__glyph" aria-hidden="true">${catIcon(s.e.categories[0])}</span>
         <span class="hero__when${l.live ? " is-live" : ""}">${ICONS.calendar}${esc(l.text)}</span>
@@ -786,7 +786,7 @@
     sheet.innerHTML = `
       <div class="modal__scroll">
         <header class="modal__hero" data-c="${hueOf(e)}">
-          ${e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
+          ${e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
           <form method="dialog"><button class="icon-btn modal__close" aria-label="Fermer">✕</button></form>
           <div class="modal__head">
             <p class="modal__when">${e.status ? `<span class="tag tag--status">${esc(e.status)}</span> ` : ""}${esc(when)}</p>
