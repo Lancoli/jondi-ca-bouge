@@ -74,15 +74,15 @@
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
       "preuve": "4 fichier(s) non commité(s)",
-      "fait": false,
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-29T04:56:25.130Z"
+      "fait_le": "2026-11-29T05:50:44.834Z"
     },
     {
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
-      "preuve": "4 commit(s) non poussé(s)",
+      "preuve": "8 commit(s) non poussé(s)",
       "fait": false,
       "auto": true,
       "fait_le": "2026-11-29T05:07:29.520Z"
@@ -119,7 +119,7 @@
       "texte": "N2 · SEO technique : robots.txt et sitemap.xml",
       "pour": "robots",
       "preuve": "robots.txt, sitemap.xml non servi(s)",
-      "fait": true,
+      "fait": false,
       "auto": true,
       "fait_le": "2026-11-29T05:07:29.520Z"
     },
@@ -128,7 +128,7 @@
       "texte": "N2 · page d’erreur 404 soignée (404.html)",
       "pour": "page404",
       "preuve": "adresse inconnue → 404 application/json",
-      "fait": true,
+      "fait": false,
       "auto": true,
       "fait_le": "2026-11-29T05:07:29.520Z"
     },
@@ -145,16 +145,18 @@
       "id": "auto-lighthouse",
       "texte": "N2 · Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
       "pour": "lighthouse",
-      "preuve": "mobile : perf 34, bonnes pratiques 96, SEO 100",
+      "preuve": "mobile : perf 46, bonnes pratiques 100, SEO 100",
       "fait": false,
       "auto": true
     }
   ],
   "etat": {
-    "date": "2026-11-29T05:15:51.539Z",
+    "date": "2026-11-29T05:50:44.834Z",
     "niveau": "N1",
     "prochain": "N2",
     "bloque": [
+      "robots",
+      "page404",
       "lighthouse",
       "mentions",
       "en-ligne",
@@ -164,15 +166,15 @@
     "humain": {},
     "criteres": {
       "git": {
-        "ok": false,
-        "preuve": "4 fichier(s) non commité(s)",
+        "ok": true,
+        "preuve": "propre",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "avert"
       },
       "github": {
         "ok": false,
-        "preuve": "4 commit(s) non poussé(s)",
+        "preuve": "8 commit(s) non poussé(s)",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "avert"
@@ -241,15 +243,15 @@
         "type": "auto"
       },
       "robots": {
-        "ok": true,
-        "preuve": "robots.txt, sitemap.xml servis",
+        "ok": false,
+        "preuve": "robots.txt, sitemap.xml non servi(s)",
         "niveau": "N2",
         "texte": "SEO technique : robots.txt et sitemap.xml",
         "type": "auto"
       },
       "page404": {
-        "ok": true,
-        "preuve": "page 404 HTML servie",
+        "ok": false,
+        "preuve": "adresse inconnue → 404 application/json",
         "niveau": "N2",
         "texte": "page d’erreur 404 soignée (404.html)",
         "type": "auto"
@@ -263,7 +265,7 @@
       },
       "lighthouse": {
         "ok": false,
-        "preuve": "mobile : perf 34, bonnes pratiques 96, SEO 100",
+        "preuve": "mobile : perf 46, bonnes pratiques 100, SEO 100",
         "niveau": "N2",
         "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
         "type": "auto"
@@ -346,6 +348,5 @@
         "type": "humain"
       }
     }
-  },
-  "url": "http://127.0.0.1:4029/"
+  }
 }
