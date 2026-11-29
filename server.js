@@ -13,6 +13,8 @@ const { get } = require("./src/lib/http");
 const PORT = +process.env.PORT || 4021;
 const PUBLIC = path.join(__dirname, "public");
 const REFRESH_EVERY = 3 * 3600 * 1000;
+// JCB_NO_REFRESH=1: serve the cached agenda only, never run on the sources (tests, second instances)
+const NO_REFRESH = process.env.JCB_NO_REFRESH === "1";
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2", ".png": "image/png" };
 
 let payload = readCached();
@@ -45,6 +47,30 @@ function refresh() {
   return refreshing;
 }
 
+// Security headers on every answer. Scripts only from the site (no inline script); styles allow inline
+// attributes (cards set colours per line); images come from the sources and the map tiles.
+// Umami (audience, see public/js/audience.js) and the feedback widget (Supabase) are the only outside calls.
+const SECURITY = {
+  "Content-Security-Policy": [
+    "default-src 'self'",
+    "script-src 'self' https://cloud.umami.is",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self'",
+    "connect-src 'self' https://tile.openstreetmap.org https://cloud.umami.is https://api-gateway.umami.dev https://*.supabase.co",
+    "worker-src 'self'",
+    "manifest-src 'self'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    "object-src 'none'",
+  ].join("; "),
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "geolocation=(self), camera=(), microphone=()",
+};
+
 // Text answers are gzipped when the browser accepts it: the agenda weighs ~900 KB raw, ~10x less compressed.
 function send(req, res, status, headers, data) {
   const text = /^(text|application\/(json|manifest|xml|javascript))|svg/.test(headers["Content-Type"] || "");
@@ -52,7 +78,7 @@ function send(req, res, status, headers, data) {
     data = zlib.gzipSync(data);
     headers = { ...headers, "Content-Encoding": "gzip", Vary: "Accept-Encoding" };
   }
-  res.writeHead(status, headers);
+  res.writeHead(status, { ...SECURITY, ...headers });
   res.end(data);
 }
 
@@ -67,7 +93,40 @@ const point = (v) => {
 // robots.txt and sitemap.xml name the address the site is reached at (no public address is fixed yet).
 const origin = (req) => `${req.headers["x-forwarded-proto"] || "http"}://${req.headers["x-forwarded-host"] || req.headers.host}`;
 
+// Health probe for monitoring: the server answers, and says how fresh the agenda is.
+// "fresh" turns false when the last run on the sources is older than 26 h (runs every 3 h).
+const STALE_AFTER = 26 * 3600 * 1000;
+function health(req, res) {
+  const at = payload?.generatedAt ? Date.parse(payload.generatedAt) : null;
+  const age = at ? Date.now() - at : null;
+  const sources = payload?.sources || [];
+  json(res, 200, {
+    status: "ok",
+    fresh: age != null && age < STALE_AFTER,
+    generatedAt: payload?.generatedAt || null,
+    ageHours: age != null ? Math.round(age / 360000) / 10 : null,
+    events: payload?.events?.length || 0,
+    sources: { total: sources.length, answering: sources.filter((s) => s.fetched > 0 && !s.error).length },
+    refreshing: !!refreshing,
+    lastError,
+    uptime: Math.round(process.uptime()),
+  });
+}
+
+// The agenda list carries the start of each description (enough for search and cards); the sheet asks
+// /api/event for the full text. It halves what the first paint downloads and parses.
+const SHORT = 220;
+function lite(e) {
+  const d = e.description || "";
+  if (d.length <= SHORT) return e;
+  const cut = d.slice(0, SHORT);
+  return { ...e, description: cut.slice(0, cut.lastIndexOf(" ") > 120 ? cut.lastIndexOf(" ") : SHORT) + "…", partial: true };
+}
+
 const routes = {
+  "GET /health": health,
+  "GET /api/health": health,
+
   "GET /robots.txt": (req, res) =>
     send(req, res, 200, { "Content-Type": "text/plain; charset=utf-8" }, Buffer.from(`User-agent: *
 Disallow: /api/
@@ -88,11 +147,17 @@ Sitemap: ${origin(req)}/sitemap.xml
       error: lastError,
       categories: CATEGORIES,
       sources: payload?.sources || [],
-      events: payload?.events || [],
+      events: (payload?.events || []).map(lite),
     }),
 
+  // One event in full (the agenda carries a short description only).
+  "GET /api/event": (req, res, q) => {
+    const e = (payload?.events || []).find((x) => String(x.id) === q.get("id"));
+    return e ? json(res, 200, e) : json(res, 404, { error: "introuvable" });
+  },
+
   "POST /api/refresh": (req, res) => {
-    refresh();
+    if (!NO_REFRESH) refresh();
     json(res, 202, { refreshing: true });
   },
 
@@ -131,7 +196,17 @@ Sitemap: ${origin(req)}/sitemap.xml
   },
 };
 
+// Interface texts (i18n/fr.json, i18n/en.json) live at the project root, next to the code that uses them.
+const I18N = path.join(__dirname, "i18n");
+function serveI18n(req, res, pathname) {
+  const code = pathname.match(/^\/i18n\/([a-z]{2})\.json$/)?.[1];
+  if (!code) return json(res, 404, { error: "introuvable" });
+  fs.readFile(path.join(I18N, `${code}.json`), (err, data) =>
+    err ? json(res, 404, { error: "introuvable" }) : send(req, res, 200, { "Content-Type": MIME[".json"], "Cache-Control": "no-cache" }, data));
+}
+
 function serveStatic(req, res, pathname) {
+  if (pathname.startsWith("/i18n/")) return serveI18n(req, res, pathname);
   const rel = pathname === "/" ? "index.html" : decodeURIComponent(pathname.slice(1));
   const file = path.join(PUBLIC, rel);
   if (!file.startsWith(PUBLIC)) return json(res, 403, { error: "interdit" });
@@ -164,6 +239,7 @@ http
       .then(() => withTransit(payload))
       .catch((err) => console.warn("Réseau Divia indisponible :", err.message));
     const age = payload ? Date.now() - Date.parse(payload.generatedAt) : Infinity;
+    if (NO_REFRESH) return;
     if (age > REFRESH_EVERY) refresh();
     setInterval(refresh, REFRESH_EVERY);
   });
