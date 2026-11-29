@@ -721,3 +721,4 @@ body[data-mode="explore"] .brand__bars i { height: 6px; }
 .sheet__privacy { margin: 0; padding: 12px 22px 18px; font-size: .82rem; color: var(--gris); border-top: 1px solid var(--trait); background: var(--papier); }
 .sheet__privacy a, .footer a { color: var(--accent-texte); }
 .linkish { padding: 0; border: 0; background: none; font: inherit; color: var(--accent-texte); text-decoration: underline; cursor: pointer; }
+.dock__cards > .xcard { content-visibility: auto; contain-intrinsic-block-size: auto 110px; } /* cards out of view are not laid out nor painted */
