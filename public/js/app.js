@@ -976,7 +976,7 @@
       <div class="field">
         <label for="placeName"><strong>${rows ? "Ajouter un lieu" : "Ton premier lieu"}</strong></label>
         <input id="placeName" type="text" placeholder="${rows ? "Travail, Atelier…" : "Maison"}" maxlength="30" aria-label="Nom du lieu">
-        <input id="addr" type="search" placeholder="12 rue de la Liberté, Dijon" autocomplete="street-address" style="margin-top:8px">
+        <input id="addr" type="search" placeholder="12 rue de la Liberté, Dijon" autocomplete="street-address" aria-label="Adresse du lieu" style="margin-top:8px">
         <ul class="suggestions" id="addrList"></ul>
         <p class="note">Donne un nom puis choisis l'adresse. Les lieux restent sur cet appareil ; une adresse n'est envoyée que pour calculer un trajet.</p>
       </div>
