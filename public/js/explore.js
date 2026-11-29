@@ -435,7 +435,7 @@
     map.invalidateSize();
     ui.base = base();
     // tastes and filters are evaluated once per render
-    ui.pool = J.state.events.filter((e) => e.status !== "Annulé" && J.matches(e));
+    ui.pool = J.state.events.filter((e) => !J.isCancelled(e) && J.matches(e));
     ui.starts = ui.pool
       .filter((e) => !e.period)
       .flatMap((e) => [e.start, ...e.occurrences.map((o) => o.start)])

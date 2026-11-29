@@ -84,7 +84,8 @@ function facets({ title = "", description = "", price = "", tags = [] }) {
   if (/\b(prix libre|participation libre)\b/.test(text)) out.priceLibre = true;
   // the status is read from the title only: "complet" in a description talks about something else
   const status = head.match(/\b(annule|complet|reporte)e?s?\b/);
-  if (status) out.status = { annule: "Annulé", complet: "Complet", reporte: "Reporté" }[status[1]];
+  // a stable key (annule, complet, reporte): the client shows it in the visitor's language
+  if (status) out.status = status[1];
   return out;
 }
 

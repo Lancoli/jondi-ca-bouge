@@ -10,8 +10,8 @@ const ESTIMATORS = [
       const v = profile?.vehicle;
       if (!v || !(v.consumption > 0) || !(v.price > 0)) return null;
       const litres = (trip.meters / 1000) * (v.consumption / 100);
-      // label and detail are visitor text (French)
-      return { id: "fuel", label: "Essence", value: +(litres * v.price).toFixed(2), unit: "€", detail: `${litres.toFixed(2)} L à ${v.price} €/L` };
+      // label and detail are the French fallback; the client rebuilds them by id from litres and price
+      return { id: "fuel", label: "Essence", value: +(litres * v.price).toFixed(2), unit: "€", litres: +litres.toFixed(2), price: v.price, detail: `${litres.toFixed(2)} L à ${v.price} €/L` };
     },
   },
 ];

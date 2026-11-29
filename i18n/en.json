@@ -404,6 +404,65 @@
       "history": "History: {title}",
       "you": "you",
       "created": "Created"
+    },
+    "api": {
+      "cats": {
+        "musique": "Music",
+        "spectacle": "Stage",
+        "expo": "Exhibitions & visual arts",
+        "cinema": "Cinema",
+        "livres": "Books & readings",
+        "jeux": "Games",
+        "patrimoine": "Heritage & history",
+        "gastronomie": "Food & wine",
+        "sport": "Sport",
+        "nature": "Nature & ecology",
+        "sciences": "Science",
+        "bienetre": "Health & well-being",
+        "militant": "Struggles & debates",
+        "solidaire": "Solidarity",
+        "pro": "Jobs & training",
+        "atelier": "Workshop",
+        "conference": "Talk & lecture",
+        "visite": "Tour & walk",
+        "fete": "Party & night out",
+        "festival": "Festival",
+        "marche": "Market & swap",
+        "famille": "Family & kids",
+        "etudiants": "Students",
+        "seniors": "Seniors",
+        "autre": "Other"
+      },
+      "statuses": {
+        "annule": "Cancelled",
+        "complet": "Sold out",
+        "reporte": "Postponed"
+      },
+      "kinds": {
+        "venue": "Venue",
+        "venueApi": "Venue · API",
+        "rss": "RSS feed",
+        "ical": "iCal feed",
+        "institutional": "Official website",
+        "communities": "Communities",
+        "localAgenda": "Local listings",
+        "openData": "Open data API",
+        "tourism": "Tourism",
+        "campus": "Campus",
+        "ticketing": "Ticketing"
+      },
+      "errors": {
+        "empty": "no event returned"
+      },
+      "modes": {
+        "walk": "On foot",
+        "bike": "By bike",
+        "transit": "Bus / tram",
+        "car": "By car"
+      },
+      "costDetail": {
+        "fuel": "{litres} L at €{price}/L"
+      }
     }
   }
 }

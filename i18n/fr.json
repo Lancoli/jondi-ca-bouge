@@ -404,6 +404,65 @@
       "history": "Historique : {title}",
       "you": "toi",
       "created": "Création"
+    },
+    "api": {
+      "cats": {
+        "musique": "Musique",
+        "spectacle": "Scène",
+        "expo": "Expo & arts visuels",
+        "cinema": "Cinéma",
+        "livres": "Livres & lectures",
+        "jeux": "Jeux",
+        "patrimoine": "Patrimoine & histoire",
+        "gastronomie": "Gastronomie & vin",
+        "sport": "Sport",
+        "nature": "Nature & écologie",
+        "sciences": "Sciences",
+        "bienetre": "Santé & bien-être",
+        "militant": "Luttes & débats",
+        "solidaire": "Solidarité",
+        "pro": "Emploi & formation",
+        "atelier": "Atelier",
+        "conference": "Rencontre & conférence",
+        "visite": "Visite & balade",
+        "fete": "Soirée & fête",
+        "festival": "Festival",
+        "marche": "Marché & troc",
+        "famille": "Famille & enfants",
+        "etudiants": "Étudiants",
+        "seniors": "Seniors",
+        "autre": "Autre"
+      },
+      "statuses": {
+        "annule": "Annulé",
+        "complet": "Complet",
+        "reporte": "Reporté"
+      },
+      "kinds": {
+        "venue": "Salle",
+        "venueApi": "Salle · API",
+        "rss": "Flux RSS",
+        "ical": "Flux iCal",
+        "institutional": "Site institutionnel",
+        "communities": "Communautés",
+        "localAgenda": "Agenda local",
+        "openData": "API open data",
+        "tourism": "Tourisme",
+        "campus": "Campus",
+        "ticketing": "Billetterie"
+      },
+      "errors": {
+        "empty": "aucun événement renvoyé"
+      },
+      "modes": {
+        "walk": "À pied",
+        "bike": "À vélo",
+        "transit": "Bus / tram",
+        "car": "En voiture"
+      },
+      "costDetail": {
+        "fuel": "{litres} L à {price} €/L"
+      }
     }
   }
 }

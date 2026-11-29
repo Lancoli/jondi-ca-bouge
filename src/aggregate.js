@@ -5,6 +5,8 @@ const path = require("path");
 const sources = require("./sources");
 const jondi = require("./sources/jondi");
 const { shape, dedupe, finalize, unifyVenues } = require("./normalize");
+// Stable keys for the source kinds: the client translates them (i18n, js.api.kinds).
+const KIND_KEYS = { "Salle": "venue", "Salle · API": "venueApi", "Flux RSS": "rss", "Flux iCal": "ical", "Site institutionnel": "institutional", "Communautés": "communities", "Agenda local": "localAgenda", "API open data": "openData", "Tourisme": "tourism", "Campus": "campus", "Billetterie": "ticketing" };
 const { enrich } = require("./enrich");
 const { geocodeEvents } = require("./geocode");
 const { openCache, DATA_DIR } = require("./lib/cache");
@@ -67,8 +69,10 @@ async function aggregate({ only } = {}) {
       name: r.source.name,
       site: r.source.site,
       kind: r.source.kind,
+      kindKey: KIND_KEYS[r.source.kind],
       fetched: r.raw.length,
       error: r.error || (r.raw.length ? null : "aucun événement renvoyé"),
+      errorKey: r.error ? undefined : r.raw.length ? undefined : "empty",
       cachedAt: r.cachedAt || undefined,
       ms: r.ms,
     });

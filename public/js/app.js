@@ -163,7 +163,22 @@
 
   // Starting point: one-off address > GPS (if chosen) > saved address > GPS.
   const origin = () => state.temp || (prefs.useGps && state.gps) || placeOrigin(activePlace()) || state.gps || null;
-  const cat = (id) => state.categories.find((c) => c.id === id) || { id, label: id, axis: "jaune" };
+  // Labels sent by the API (categories, statuses, source kinds, trip modes, costs) are resolved by key
+  // in the dictionaries (section js.api); the server's French label stays the fallback.
+  const api = (group, key, fallback) => {
+    const path = `js.api.${group}.${key}`;
+    const v = key == null ? path : I.t(path);
+    return v === path ? fallback : v;
+  };
+  const cat = (id) => {
+    const c = state.categories.find((x) => x.id === id) || { id, label: id, axis: "jaune" };
+    return { ...c, label: api("cats", c.id, c.label) };
+  };
+  // Status: the API sends a key (annule, complet, reporte); an older cache may still hold the French label.
+  const OLD_STATUS = { "Annulé": "annule", "Complet": "complet", "Reporté": "reporte" };
+  const statusKey = (e) => (e.status ? OLD_STATUS[e.status] || e.status : "");
+  const statusLabel = (e) => api("statuses", statusKey(e), e.status);
+  const isCancelled = (e) => statusKey(e) === "annule";
   const axisOf = (e) => cat(e.categories[0]).axis;
   const hueOf = (e) => look(e.categories[0])[0];
   const hasTastes = () => Object.values(prefs.tastes.cats).some((v) => v === 1) || prefs.tastes.like.length > 0;
@@ -411,7 +426,7 @@
     const tags = e.categories.slice(0, 2).map((c) => `<span class="tag tag--cat">${esc(cat(c).label)}</span>`);
     tags.push(priceTag(e));
     if (e.ageMin != null) tags.push(`<span class="tag">${tr("card.fromAge", { n: e.ageMin })}</span>`);
-    if (e.status) tags.unshift(`<span class="tag tag--status">${esc(e.status)}</span>`);
+    if (e.status) tags.unshift(`<span class="tag tag--status">${esc(statusLabel(e))}</span>`);
     if (hasTastes() && slot.score >= 3) tags.unshift(`<span class="tag tag--you">${tr("card.forYou")}</span>`);
     for (const l of (e.stop?.lines || []).slice(0, 2)) tags.push(`<span class="tag tag--line" style="--line:${esc(l.color)}" title="${esc(tr("card.stopTitle", { name: e.stop.name, d: e.stop.distance }))}">${esc(l.name)}</span>`);
     const more = e.occurrences.length ? `<span class="tag">${tr("card.moreDates", { n: e.occurrences.length })}</span>` : "";
@@ -448,7 +463,7 @@
     const o = origin();
     const d = o && e.precise && e.lat != null ? distance(o, e) : null;
     const tags = [];
-    if (e.status) tags.push(`<span class="tag tag--status">${esc(e.status)}</span>`);
+    if (e.status) tags.push(`<span class="tag tag--status">${esc(statusLabel(e))}</span>`);
     if (hasTastes() && slot.score >= 3) tags.push(`<span class="tag tag--you">${tr("card.forYou")}</span>`);
     tags.push(`<span class="tag tag--cat">${esc(cat(e.categories[0]).label)}</span>`, priceTag(e));
     const where = [e.venue, e.city && !fold(e.venue || "").includes(fold(e.city)) ? e.city : null].filter(Boolean).join(" · ") || tr("place.unknown");
@@ -470,7 +485,7 @@
   function renderSoon() {
     const now = nowParis();
     const t = dayOf(now);
-    const pool = slots("7j").filter((s) => !s.past && s.e.status !== "Annulé" && s.start.length > 10 && minutesBetween(now, s.start) > -30);
+    const pool = slots("7j").filter((s) => !s.past && !isCancelled(s.e) && s.start.length > 10 && minutesBetween(now, s.start) > -30);
     const mine = hasTastes();
     let picks = pool.filter((s) => s.day === t).sort(byTime);
     if (picks.length < 6) picks = pool.filter((s) => s.day <= addDays(t, 1)).sort(byTime);
@@ -509,7 +524,7 @@
       .sort((x, y) => (t.cats[y.id] === 1) - (t.cats[x.id] === 1) || counts[y.id] - counts[x.id]);
     // the row holds the themes and publics; the formats (workshop, tour…) are under "Type"
     $("#catChips").innerHTML = `<button class="chip" type="button" data-cat="" aria-pressed="${!state.cats.size}">${ICONS.all}${tr("controls.all")}</button>` + shown(["theme", "public"])
-      .map((c) => `<button class="chip${t.cats[c.id] === 1 ? " is-loved" : ""}" type="button" data-cat="${c.id}" aria-pressed="${state.cats.has(c.id)}" title="${tr("controls.catTitle", { n: counts[c.id] })}">${catIcon(c.id)}${esc(c.label)}</button>`).join("");
+      .map((c) => `<button class="chip${t.cats[c.id] === 1 ? " is-loved" : ""}" type="button" data-cat="${c.id}" aria-pressed="${state.cats.has(c.id)}" title="${tr("controls.catTitle", { n: counts[c.id] })}">${catIcon(c.id)}${esc(cat(c.id).label)}</button>`).join("");
 
     const o = origin();
     const tg = state.toggles;
@@ -523,7 +538,7 @@
     $("#fields").innerHTML = [
       field(ICONS.calendar, tr("controls.when"), RANGES.find((r) => r.id === state.range).label, "range", RANGES.map((r) => [r.id, r.label, r.id === state.range])),
       field(ICONS.pin, tr("controls.where"), tg.near ? tr("controls.near", { km: t.maxKm }) : tr("controls.dijon"), "near", [["", tr("controls.dijon"), !tg.near], ...radii.map((r) => [r, tr("controls.near", { km: r }), tg.near && r === t.maxKm])]),
-      field(ICONS.tag, tr("controls.type"), state.type ? cat(state.type).label : tr("controls.allTypes"), "type", [["", tr("controls.allTypes"), !state.type], ...types.map((c) => [c.id, `${c.label} (${counts[c.id]})`, c.id === state.type])]),
+      field(ICONS.tag, tr("controls.type"), state.type ? cat(state.type).label : tr("controls.allTypes"), "type", [["", tr("controls.allTypes"), !state.type], ...types.map((c) => [c.id, `${cat(c.id).label} (${counts[c.id]})`, c.id === state.type])]),
       field(ICONS.nodes, tr("controls.source"), state.source ? srcs.find((x) => x.id === state.source).name : tr("controls.allSources"), "source", [["", tr("controls.allSources"), !state.source], ...srcs.map((x) => [x.id, `${x.name} (${x.kept})`, x.id === state.source])]),
       `<button class="field-select field-switch" type="button" data-action="compact" aria-pressed="${!!prefs.compact}"><span class="field-switch__ico">${ICONS.bolt}</span><span class="field-select__txt"><small>${tr("controls.quick")}</small><b>${tr("controls.essentials")}</b></span><span class="switch"></span></button>`,
     ].join("");
@@ -648,7 +663,7 @@
         const down = !s.fetched;
         return `<article class="source${down ? " is-down" : ""}${off.includes(s.id) ? " is-off" : ""}">
           <h3><span>${esc(s.name)}</span><strong>${s.kept ?? 0}</strong></h3>
-          <p>${esc(s.kind)}${down ? ` · <span class="source__err">${esc(s.error || tr("sources.unavailable"))}</span>` : ` · ${tr("sources.fetched", { n: s.fetched })}`}</p>
+          <p>${esc(api("kinds", s.kindKey, s.kind))}${down ? ` · <span class="source__err">${esc(api("errors", s.errorKey, s.error) || tr("sources.unavailable"))}</span>` : ` · ${tr("sources.fetched", { n: s.fetched })}`}</p>
           <div class="source__row"><a href="${esc(s.site)}" target="_blank" rel="noopener">${tr("sources.site")}</a>
           <button class="btn btn--small" type="button" data-source="${s.id}" aria-pressed="${!off.includes(s.id)}">${off.includes(s.id) ? tr("sources.hidden") : tr("sources.shown")}</button></div>
         </article>`;
@@ -813,7 +828,7 @@
           ${e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer">` : ""}
           <form method="dialog"><button class="icon-btn modal__close" aria-label="${tr("sheet.close")}">✕</button></form>
           <div class="modal__head">
-            <p class="modal__when">${e.status ? `<span class="tag tag--status">${esc(e.status)}</span> ` : ""}${esc(when)}</p>
+            <p class="modal__when">${e.status ? `<span class="tag tag--status">${esc(statusLabel(e))}</span> ` : ""}${esc(when)}</p>
             <h2 class="modal__title" id="sheetTitle">${esc(e.title)}</h2>
           </div>
         </header>
@@ -937,8 +952,8 @@
     const ok = (r?.modes || []).filter((m) => m.ok);
     box.innerHTML = ok
       .map((m) => {
-        const cost = (m.costs || []).map((c) => ` · <span title="${esc(c.detail)}">${num2(c.value)} ${c.unit}</span>`).join("");
-        return `<div class="compare__m"><small>${esc(m.label)}</small><b>${m.minutes} min</b><span class="muted">${km(m.meters / 1000)}${cost}</span></div>`;
+        const cost = (m.costs || []).map((c) => ` · <span title="${esc(c.litres != null ? tr(`api.costDetail.${c.id}`, { litres: num2(c.litres), price: c.price }) : c.detail)}">${num2(c.value)} ${c.unit}</span>`).join("");
+        return `<div class="compare__m"><small>${esc(api("modes", m.mode, m.label))}</small><b>${m.minutes} min</b><span class="muted">${km(m.meters / 1000)}${cost}</span></div>`;
       })
       .join("");
   }
@@ -954,7 +969,7 @@
     const sortKey = (c) => {
       const v = t.cats[c.id] || 0;
       const b = (val, label) => `<button type="button" data-taste="${c.id}" data-v="${val}" aria-pressed="${v === val}">${label}</button>`;
-      return `<div class="taste" data-c="${look(c.id)[0]}"><span class="taste__name"><i></i>${esc(c.label)}</span><span class="tri">${b(1, tr("tastes.love"))}${b(0, tr("tastes.neutral"))}${b(-1, tr("tastes.hide"))}</span></div>`;
+      return `<div class="taste" data-c="${look(c.id)[0]}"><span class="taste__name"><i></i>${esc(cat(c.id).label)}</span><span class="tri">${b(1, tr("tastes.love"))}${b(0, tr("tastes.neutral"))}${b(-1, tr("tastes.hide"))}</span></div>`;
     };
     const words = (list, key) => (list.length ? list.map((w, i) => `<span class="word">${esc(w)}<button type="button" data-unword="${key}" data-i="${i}" aria-label="${esc(tr("tastes.removeWord", { w }))}">✕</button></span>`).join("") : `<span class="muted">${tr("tastes.noWord")}</span>`);
     const tg = state.toggles;
@@ -1335,7 +1350,7 @@
   window.addEventListener("appinstalled", () => ($("#installBtn").hidden = true));
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
-  window.JCB = { state, prefs, matches, isWished, origin, cat, axisOf, hueOf, catIcon, esc, km, distance, nowParis, hour, wishButton };
+  window.JCB = { state, prefs, matches, isWished, origin, cat, isCancelled, axisOf, hueOf, catIcon, esc, km, distance, nowParis, hour, wishButton };
   document.body.dataset.mode = prefs.mode === "list" ? "list" : "explore";
   for (const b of document.querySelectorAll(".modeswitch button")) b.setAttribute("aria-pressed", String(b.dataset.mode === document.body.dataset.mode));
   if (prefs.useGps) locate({ silent: true });

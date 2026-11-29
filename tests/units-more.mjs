@@ -31,7 +31,7 @@ verif(!categorize({ title: "Fête de la science" }).includes("fete"), "'Fête de
 eq(facets({ title: "Spectacle dès 6 ans" }).ageMin, 6, "facets: age minimum");
 eq(facets({ description: "Inscription obligatoire" }).booking, true, "facets: booking");
 eq(facets({ price: "Prix libre" }).priceLibre, true, "facets: free price");
-eq(facets({ title: "Concert annulé" }).status, "Annulé", "facets: status from the title");
+eq(facets({ title: "Concert annulé" }).status, "annule", "facets: status from the title");
 eq(facets({ title: "Concert", description: "la salle est complète" }).status, undefined, "facets: status ignored in description");
 eq(facets({ title: "Concert" }), {}, "facets: nothing to say gives {}");
 
