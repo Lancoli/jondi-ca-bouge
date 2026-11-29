@@ -1,0 +1,52 @@
+{
+  "skip": "Skip to the agenda",
+  "mode": {
+    "group": "View",
+    "explore": "Explore",
+    "list": "List"
+  },
+  "install": "Install the app",
+  "origin": {
+    "title": "Where do you start from?",
+    "privacy": "Your starting point stays on this device and is only used to compute the trip.",
+    "privacyLink": "Privacy"
+  },
+  "tagline": "Everything happening in Dijon, in one place — and how to get there.",
+  "explore": {
+    "label": "Explore around me",
+    "tastes": "My tastes",
+    "notebook": "Notebook",
+    "recenter": "Recenter",
+    "cards": "Events in this time slot",
+    "jumps": "Jump to",
+    "time": "Move forward in time",
+    "hint": "Tell us where you start from to see what is near you"
+  },
+  "onboard": {
+    "title": "Welcome to Jondi ça bouge",
+    "text": "To see the events near you and compute trips, tell us where you start from.",
+    "next": "OK, I'll choose my starting point"
+  },
+  "soon": {
+    "title": "Starting soon",
+    "rail": "Next events"
+  },
+  "filters": {
+    "label": "Filters",
+    "themes": "Themes",
+    "sheetTitle": "Filters and tastes"
+  },
+  "views": {
+    "label": "View"
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "Artist, venue, keyword…"
+  },
+  "footer": {
+    "independent": "Independent project, not affiliated with the City of Dijon or Keolis.",
+    "credits": "Timetables and real time: DiviaMobilités open data via transport.data.gouv.fr. Addresses: Base Adresse Nationale. Every event links back to its original source.",
+    "privacy": "Privacy and data",
+    "language": "Français"
+  }
+}

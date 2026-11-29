@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confidentialité — Jondi ça bouge</title>
+  <meta name="description" content="Ce que Jondi ça bouge garde sur toi : rien sur ses serveurs. Tes goûts et tes lieux restent sur ton appareil, sans cookie ni traqueur.">
+  <meta name="theme-color" content="#0a0913">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Confidentialité — Jondi ça bouge">
+  <meta property="og:description" content="Ce que Jondi ça bouge garde sur toi : rien sur ses serveurs. Tes goûts et tes lieux restent sur ton appareil.">
+  <meta property="og:image" content="assets/icons/icon-512.png">
+  <style>
+    :root { --fond: #0a0913; --papier: #100f1c; --encre: #f5f3fb; --gris: #a9a5bd; --trait: #262339; --accent: #a528f2; --accent-texte: #cf8dff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 16px 48px; background: var(--fond); color: var(--encre); font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 42rem; margin: 0 auto; padding: 28px 24px; background: var(--papier); border: 1px solid var(--trait); border-radius: 18px; }
+    h1 { margin: 0 0 .5em; font-size: 1.6rem; line-height: 1.2; }
+    h2 { margin: 1.6em 0 .4em; font-size: 1.05rem; color: var(--accent-texte); }
+    p, li { color: var(--gris); }
+    strong { color: var(--encre); }
+    a { color: var(--accent-texte); }
+    a:focus-visible { outline: 3px solid var(--accent-texte); outline-offset: 3px; }
+    .back { display: inline-block; margin-top: 20px; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Confidentialité</h1>
+    <p>Jondi ça bouge n'a <strong>ni compte, ni cookie, ni traqueur publicitaire</strong>. Le site ne garde rien sur toi de son côté.</p>
+
+    <h2>Ce qui reste sur ton appareil</h2>
+    <p>Tes goûts, tes filtres, ta liste, ton carnet, tes lieux de départ et les réglages de voiture sont enregistrés dans ton navigateur (stockage local). Ils ne quittent pas ton appareil. Pour tout effacer : supprime les données du site dans ton navigateur. Pour les goûts seuls : « Tout remettre à zéro » dans Filtres et goûts.</p>
+
+    <h2>Ce qui passe par le serveur sans y rester</h2>
+    <ul>
+      <li><strong>Ton point de départ</strong> (adresse ou position) sert au calcul du trajet, le temps de la demande : horaires Divia (open data), marche, vélo et voiture (Valhalla, OpenStreetMap).</li>
+      <li><strong>Une adresse tapée</strong> est envoyée à la Base Adresse Nationale pour te proposer des suggestions.</li>
+    </ul>
+
+    <h2>Ce que chargent d'autres sites</h2>
+    <p>Le fond de carte vient d'OpenStreetMap et les images des événements viennent de leurs sources : ces sites voient ton adresse IP, comme pour toute image. Les images sont chargées sans transmettre la page d'où tu viens.</p>
+
+    <h2>Mesure d'audience</h2>
+    <p>Si elle est activée, elle passe par Umami : sans cookie, en chiffres globaux, et <strong>jamais si ton navigateur envoie « Do Not Track »</strong>.</p>
+
+    <h2>Tes retours</h2>
+    <p>Si tu envoies un message avec le bouton de retour, il est conservé avec la page concernée et le type d'appareil, le temps de le traiter. Sur demande, il est supprimé.</p>
+
+    <a class="back" href="./">Retour à l'agenda</a>
+  </main>
+</body>
+</html>

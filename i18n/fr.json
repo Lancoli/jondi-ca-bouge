@@ -1,0 +1,52 @@
+{
+  "skip": "Aller à l'agenda",
+  "mode": {
+    "group": "Affichage",
+    "explore": "Explorer",
+    "list": "Liste"
+  },
+  "install": "Installer l'appli",
+  "origin": {
+    "title": "D'où pars-tu ?",
+    "privacy": "Ton point de départ reste sur cet appareil et ne sert qu'au calcul du trajet.",
+    "privacyLink": "Confidentialité"
+  },
+  "tagline": "Tout ce qui se passe à Dijon, au même endroit — et comment t'y rendre.",
+  "explore": {
+    "label": "Explorer autour de moi",
+    "tastes": "Mes goûts",
+    "notebook": "Carnet",
+    "recenter": "Recentrer",
+    "cards": "Événements du créneau",
+    "jumps": "Aller à",
+    "time": "Avancer dans le temps",
+    "hint": "Indique d'où tu pars pour voir ce qui est proche de toi"
+  },
+  "onboard": {
+    "title": "Bienvenue sur Jondi ça bouge",
+    "text": "Pour voir les événements proches de toi et calculer les trajets, indique d'où tu pars.",
+    "next": "D'accord, je choisis mon départ"
+  },
+  "soon": {
+    "title": "Ça commence bientôt",
+    "rail": "Prochains événements"
+  },
+  "filters": {
+    "label": "Filtres",
+    "themes": "Thèmes",
+    "sheetTitle": "Filtres et goûts"
+  },
+  "views": {
+    "label": "Vue"
+  },
+  "search": {
+    "label": "Rechercher",
+    "placeholder": "Artiste, lieu, mot-clé…"
+  },
+  "footer": {
+    "independent": "Projet indépendant, sans lien avec la Ville de Dijon ni Keolis.",
+    "credits": "Horaires et temps réel : open data DiviaMobilités via transport.data.gouv.fr. Adresses : Base Adresse Nationale. Chaque événement renvoie vers sa source d'origine.",
+    "privacy": "Confidentialité et données",
+    "language": "English"
+  }
+}
