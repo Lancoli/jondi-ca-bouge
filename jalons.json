@@ -73,7 +73,7 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "5 fichier(s) non commité(s)",
+      "preuve": "4 fichier(s) non commité(s)",
       "fait": false,
       "auto": true,
       "fait_le": "2026-11-29T04:56:25.130Z"
@@ -82,8 +82,8 @@
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
-      "preuve": "2 commit(s) non poussé(s)",
-      "fait": true,
+      "preuve": "4 commit(s) non poussé(s)",
+      "fait": false,
       "auto": true,
       "fait_le": "2026-11-29T05:07:29.520Z"
     },
@@ -145,13 +145,13 @@
       "id": "auto-lighthouse",
       "texte": "N2 · Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
       "pour": "lighthouse",
-      "preuve": "mobile : perf 50, bonnes pratiques 96, SEO 100",
+      "preuve": "mobile : perf 34, bonnes pratiques 96, SEO 100",
       "fait": false,
       "auto": true
     }
   ],
   "etat": {
-    "date": "2026-11-29T05:07:29.520Z",
+    "date": "2026-11-29T05:15:51.539Z",
     "niveau": "N1",
     "prochain": "N2",
     "bloque": [
@@ -165,14 +165,14 @@
     "criteres": {
       "git": {
         "ok": false,
-        "preuve": "5 fichier(s) non commité(s)",
+        "preuve": "4 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "avert"
       },
       "github": {
-        "ok": true,
-        "preuve": "Lancoli/jondi-ca-bouge.git",
+        "ok": false,
+        "preuve": "4 commit(s) non poussé(s)",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "avert"
@@ -263,7 +263,7 @@
       },
       "lighthouse": {
         "ok": false,
-        "preuve": "mobile : perf 50, bonnes pratiques 96, SEO 100",
+        "preuve": "mobile : perf 34, bonnes pratiques 96, SEO 100",
         "niveau": "N2",
         "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
         "type": "auto"
