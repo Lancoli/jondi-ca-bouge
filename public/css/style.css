@@ -468,8 +468,8 @@ p.desc.muted { font-size: .9rem; }
 .range { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
 .range input { width: 100%; accent-color: var(--accent); }
 .suggestions { list-style: none; padding: 0; margin: 6px 0 0; background: var(--papier); border-radius: var(--r-m); box-shadow: var(--shadow); overflow: hidden; }
-.suggestions button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--trait); background: none; padding: 11px 14px; }
-.suggestions li:last-child button { border-bottom: 0; }
+.suggestions li + li { border-top: 1px solid var(--trait); }
+.suggestions button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 11px 14px; }
 .suggestions button:hover, .suggestions button:focus-visible { background: var(--accent-pale); }
 .saved { background: var(--green-pale); color: var(--green-texte); border-radius: var(--r-m); padding: 12px 16px; font-weight: 700; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
 .note { font-size: .85rem; color: var(--gris); margin-top: 8px; }
