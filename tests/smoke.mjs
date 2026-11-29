@@ -37,7 +37,7 @@ if (!verif(
   api.code === 200 && hasStructure,
   `API /api/events : ${api.code} · categories: ${api.json?.categories?.length || 0} · sources: ${api.json?.sources?.length || 0} · events: ${api.json?.events?.length || 0}${api.json?.error ? ' · ' + api.json.error : api.err ? ' · ' + api.err : ''}`
 )) {
-  fin();
+  finish();
 }
 
 // 2. Main page loads without errors

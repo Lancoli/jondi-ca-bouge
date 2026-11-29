@@ -1,3 +1,4 @@
+/* global L */
 // "Explore" mode: the map around you, what happens in the chosen slot, and a timeline
 // you drag to see what comes next. Relies on the API exposed by app.js (window.JCB).
 (() => {
