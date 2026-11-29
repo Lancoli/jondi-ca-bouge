@@ -478,20 +478,24 @@
     const wished = pool.filter((s) => s.day <= addDays(t, 1) && isWished(s.e)).sort(byTime);
     picks = [...wished, ...picks.filter((s) => !wished.includes(s))];
     picks = picks.slice(0, 14);
-    $("#soonHint").textContent = picks.length ? (mine ? "Tes goûts d'abord, puis le reste par heure." : "Les prochains départs, toutes sources confondues.") : "";
-    $("#soonRail").innerHTML = picks.length
-      ? picks.map((s) => {
-          const l = soonLabel(s);
-          const img = s.e.image ? `<img src="${esc(s.e.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "";
-          return `<div class="herowrap${isWished(s.e) ? " is-wished" : ""}" data-c="${hueOf(s.e)}"><button class="hero" type="button" data-id="${s.e.id}" data-start="${s.start}">
-            ${img}<span class="hero__glyph" aria-hidden="true">${catIcon(s.e.categories[0])}</span>
-            <span class="hero__when${l.live ? " is-live" : ""}">${ICONS.calendar}${esc(l.text)}</span>
-            <span class="hero__tag">${esc(cat(s.e.categories[0]).label)}</span>
-            <span class="hero__title">${esc(s.e.title)}</span>
-            <span class="hero__meta">${ICONS.pin}<span>${placeLine(s.e)}</span></span>
-          </button>${wishButton(s.e)}</div>`;
-        }).join("")
-      : '<p class="rail__empty">Rien d\'imminent avec ces filtres. Élargis la période ou desserre tes goûts.</p>';
+    const section = document.querySelector(".soon");
+    if (!picks.length) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    $("#soonHint").textContent = mine ? "Tes goûts d'abord, puis le reste par heure." : "Les prochains départs, toutes sources confondues.";
+    $("#soonRail").innerHTML = picks.map((s) => {
+      const l = soonLabel(s);
+      const img = s.e.image ? `<img src="${esc(s.e.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "";
+      return `<div class="herowrap${isWished(s.e) ? " is-wished" : ""}" data-c="${hueOf(s.e)}"><button class="hero" type="button" data-id="${s.e.id}" data-start="${s.start}">
+        ${img}<span class="hero__glyph" aria-hidden="true">${catIcon(s.e.categories[0])}</span>
+        <span class="hero__when${l.live ? " is-live" : ""}">${ICONS.calendar}${esc(l.text)}</span>
+        <span class="hero__tag">${esc(cat(s.e.categories[0]).label)}</span>
+        <span class="hero__title">${esc(s.e.title)}</span>
+        <span class="hero__meta">${ICONS.pin}<span>${placeLine(s.e)}</span></span>
+      </button>${wishButton(s.e)}</div>`;
+    }).join("");
   }
 
   function renderControls() {
