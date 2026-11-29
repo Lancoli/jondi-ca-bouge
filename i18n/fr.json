@@ -48,5 +48,23 @@
     "credits": "Horaires et temps réel : open data DiviaMobilités via transport.data.gouv.fr. Adresses : Base Adresse Nationale. Chaque événement renvoie vers sa source d'origine.",
     "privacy": "Confidentialité et données",
     "language": "English"
+  },
+  "privacyPage": {
+    "address": "<strong>Une adresse tapée</strong> est envoyée à la Base Adresse Nationale pour te proposer des suggestions.",
+    "audience": "Si elle est activée, elle passe par Umami : sans cookie, en chiffres globaux, et <strong>jamais si ton navigateur envoie « Do Not Track »</strong>.",
+    "audienceTitle": "Mesure d'audience",
+    "back": "Retour à l'agenda",
+    "desc": "Ce que Jondi ça bouge garde sur toi : rien sur ses serveurs. Tes goûts et tes lieux restent sur ton appareil, sans cookie ni traqueur.",
+    "device": "Tes goûts, tes filtres, ta liste, ton carnet, tes lieux de départ et les réglages de voiture sont enregistrés dans ton navigateur (stockage local). Ils ne quittent pas ton appareil. Pour tout effacer : supprime les données du site dans ton navigateur. Pour les goûts seuls : « Tout remettre à zéro » dans Filtres et goûts.",
+    "deviceTitle": "Ce qui reste sur ton appareil",
+    "feedback": "Si tu envoies un message avec le bouton de retour, il est conservé avec la page concernée et le type d'appareil, le temps de le traiter. Sur demande, il est supprimé.",
+    "feedbackTitle": "Tes retours",
+    "h1": "Confidentialité",
+    "intro": "Jondi ça bouge n'a <strong>ni compte, ni cookie, ni traqueur publicitaire</strong>. Le site ne garde rien sur toi de son côté.",
+    "origin": "<strong>Ton point de départ</strong> (adresse ou position) sert au calcul du trajet, le temps de la demande : horaires Divia (open data), marche, vélo et voiture (Valhalla, OpenStreetMap).",
+    "others": "Le fond de carte vient d'OpenStreetMap et les images des événements viennent de leurs sources : ces sites voient ton adresse IP, comme pour toute image. Les images sont chargées sans transmettre la page d'où tu viens.",
+    "othersTitle": "Ce que chargent d'autres sites",
+    "serverTitle": "Ce qui passe par le serveur sans y rester",
+    "title": "Confidentialité — Jondi ça bouge"
   }
 }

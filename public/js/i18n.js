@@ -15,7 +15,11 @@
       const v = pick(dict, el.dataset.i18n);
       if (typeof v === "string") el.textContent = v;
     }
-    for (const [attr, data] of [["aria-label", "i18nAriaLabel"], ["placeholder", "i18nPlaceholder"]]) {
+    for (const el of document.querySelectorAll("[data-i18n-html]")) {
+      const v = pick(dict, el.dataset.i18nHtml); // own dictionary, trusted markup (<strong>)
+      if (typeof v === "string") el.innerHTML = v;
+    }
+    for (const [attr, data] of [["aria-label", "i18nAriaLabel"], ["placeholder", "i18nPlaceholder"], ["content", "i18nContent"]]) {
       for (const el of document.querySelectorAll(`[data-i18n-${attr}]`)) {
         const v = pick(dict, el.dataset[data]);
         if (typeof v === "string") el.setAttribute(attr, v);

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Confidentialité — Jondi ça bouge</title>
-  <meta name="description" content="Ce que Jondi ça bouge garde sur toi : rien sur ses serveurs. Tes goûts et tes lieux restent sur ton appareil, sans cookie ni traqueur.">
+  <title data-i18n="privacyPage.title">Confidentialité — Jondi ça bouge</title>
+  <meta name="description" data-i18n-content="privacyPage.desc" content="Ce que Jondi ça bouge garde sur toi : rien sur ses serveurs. Tes goûts et tes lieux restent sur ton appareil, sans cookie ni traqueur.">
   <meta name="theme-color" content="#0a0913">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Confidentialité — Jondi ça bouge">
@@ -26,28 +26,29 @@
 </head>
 <body>
   <main>
-    <h1>Confidentialité</h1>
-    <p>Jondi ça bouge n'a <strong>ni compte, ni cookie, ni traqueur publicitaire</strong>. Le site ne garde rien sur toi de son côté.</p>
+    <h1 data-i18n="privacyPage.h1">Confidentialité</h1>
+    <p data-i18n-html="privacyPage.intro">Jondi ça bouge n'a <strong>ni compte, ni cookie, ni traqueur publicitaire</strong>. Le site ne garde rien sur toi de son côté.</p>
 
-    <h2>Ce qui reste sur ton appareil</h2>
-    <p>Tes goûts, tes filtres, ta liste, ton carnet, tes lieux de départ et les réglages de voiture sont enregistrés dans ton navigateur (stockage local). Ils ne quittent pas ton appareil. Pour tout effacer : supprime les données du site dans ton navigateur. Pour les goûts seuls : « Tout remettre à zéro » dans Filtres et goûts.</p>
+    <h2 data-i18n="privacyPage.deviceTitle">Ce qui reste sur ton appareil</h2>
+    <p data-i18n="privacyPage.device">Tes goûts, tes filtres, ta liste, ton carnet, tes lieux de départ et les réglages de voiture sont enregistrés dans ton navigateur (stockage local). Ils ne quittent pas ton appareil. Pour tout effacer : supprime les données du site dans ton navigateur. Pour les goûts seuls : « Tout remettre à zéro » dans Filtres et goûts.</p>
 
-    <h2>Ce qui passe par le serveur sans y rester</h2>
+    <h2 data-i18n="privacyPage.serverTitle">Ce qui passe par le serveur sans y rester</h2>
     <ul>
-      <li><strong>Ton point de départ</strong> (adresse ou position) sert au calcul du trajet, le temps de la demande : horaires Divia (open data), marche, vélo et voiture (Valhalla, OpenStreetMap).</li>
-      <li><strong>Une adresse tapée</strong> est envoyée à la Base Adresse Nationale pour te proposer des suggestions.</li>
+      <li data-i18n-html="privacyPage.origin"><strong>Ton point de départ</strong> (adresse ou position) sert au calcul du trajet, le temps de la demande : horaires Divia (open data), marche, vélo et voiture (Valhalla, OpenStreetMap).</li>
+      <li data-i18n-html="privacyPage.address"><strong>Une adresse tapée</strong> est envoyée à la Base Adresse Nationale pour te proposer des suggestions.</li>
     </ul>
 
-    <h2>Ce que chargent d'autres sites</h2>
-    <p>Le fond de carte vient d'OpenStreetMap et les images des événements viennent de leurs sources : ces sites voient ton adresse IP, comme pour toute image. Les images sont chargées sans transmettre la page d'où tu viens.</p>
+    <h2 data-i18n="privacyPage.othersTitle">Ce que chargent d'autres sites</h2>
+    <p data-i18n="privacyPage.others">Le fond de carte vient d'OpenStreetMap et les images des événements viennent de leurs sources : ces sites voient ton adresse IP, comme pour toute image. Les images sont chargées sans transmettre la page d'où tu viens.</p>
 
-    <h2>Mesure d'audience</h2>
-    <p>Si elle est activée, elle passe par Umami : sans cookie, en chiffres globaux, et <strong>jamais si ton navigateur envoie « Do Not Track »</strong>.</p>
+    <h2 data-i18n="privacyPage.audienceTitle">Mesure d'audience</h2>
+    <p data-i18n-html="privacyPage.audience">Si elle est activée, elle passe par Umami : sans cookie, en chiffres globaux, et <strong>jamais si ton navigateur envoie « Do Not Track »</strong>.</p>
 
-    <h2>Tes retours</h2>
-    <p>Si tu envoies un message avec le bouton de retour, il est conservé avec la page concernée et le type d'appareil, le temps de le traiter. Sur demande, il est supprimé.</p>
+    <h2 data-i18n="privacyPage.feedbackTitle">Tes retours</h2>
+    <p data-i18n="privacyPage.feedback">Si tu envoies un message avec le bouton de retour, il est conservé avec la page concernée et le type d'appareil, le temps de le traiter. Sur demande, il est supprimé.</p>
 
-    <a class="back" href="./">Retour à l'agenda</a>
+    <a class="back" href="./" data-i18n="privacyPage.back">Retour à l'agenda</a>
   </main>
+  <script src="js/i18n.js" defer></script>
 </body>
 </html>

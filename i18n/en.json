@@ -48,5 +48,23 @@
     "credits": "Timetables and real time: DiviaMobilités open data via transport.data.gouv.fr. Addresses: Base Adresse Nationale. Every event links back to its original source.",
     "privacy": "Privacy and data",
     "language": "Français"
+  },
+  "privacyPage": {
+    "address": "<strong>A typed address</strong> is sent to the Base Adresse Nationale to offer you suggestions.",
+    "audience": "If enabled, it uses Umami: no cookie, overall figures only, and <strong>never if your browser sends “Do Not Track”</strong>.",
+    "audienceTitle": "Audience measurement",
+    "back": "Back to the agenda",
+    "desc": "What Jondi ça bouge keeps about you: nothing on its servers. Your tastes and places stay on your device, with no cookies or trackers.",
+    "device": "Your tastes, filters, list, notebook, departure places and car settings are saved in your browser (local storage). They never leave your device. To erase everything: delete the site data in your browser. For tastes only: “Reset everything” in Filters and tastes.",
+    "deviceTitle": "What stays on your device",
+    "feedback": "If you send a message with the feedback button, it is kept with the page concerned and the device type, for as long as it takes to handle it. On request, it is deleted.",
+    "feedbackTitle": "Your feedback",
+    "h1": "Privacy",
+    "intro": "Jondi ça bouge has <strong>no accounts, no cookies and no ad trackers</strong>. The site keeps nothing about you on its side.",
+    "origin": "<strong>Your starting point</strong> (address or position) is used to compute the trip, for the duration of the request only: Divia timetables (open data), walking, cycling and driving (Valhalla, OpenStreetMap).",
+    "others": "The map background comes from OpenStreetMap and event images come from their sources: those sites see your IP address, as with any image. Images are loaded without passing on the page you come from.",
+    "othersTitle": "What other sites load",
+    "serverTitle": "What goes through the server without staying there",
+    "title": "Privacy — Jondi ça bouge"
   }
 }
