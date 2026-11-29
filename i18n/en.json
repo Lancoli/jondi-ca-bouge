@@ -74,5 +74,336 @@
     "h1": "This page isn't moving anymore",
     "text": "The requested address does not exist, or no longer does. The agenda of what's on in Dijon is still there.",
     "back": "Back to the agenda"
+  },
+  "js": {
+    "time": {
+      "now": "just now",
+      "minAgo": "{n} min ago",
+      "hourAgo": "{n} h ago"
+    },
+    "day": {
+      "today": "Today",
+      "tomorrow": "Tomorrow"
+    },
+    "moments": {
+      "matin": "Morning",
+      "aprem": "Afternoon",
+      "soir": "Evening",
+      "nuit": "Night"
+    },
+    "kinds": {
+      "theme": "Themes",
+      "themeHint": "What it is about.",
+      "format": "Formats",
+      "formatHint": "How you take part.",
+      "public": "Audiences",
+      "publicHint": "Who it is meant for in particular."
+    },
+    "ranges": {
+      "auj": "Today",
+      "demain": "Tomorrow",
+      "we": "This weekend",
+      "7j": "Today → 7 days",
+      "30j": "Today → 30 days",
+      "tout": "All dates"
+    },
+    "sorts": {
+      "heure": "By time",
+      "pertinent": "Most relevant",
+      "proche": "Closest"
+    },
+    "events": "{n} event|{n} events",
+    "wish": {
+      "remove": "Remove from my list",
+      "add": "Add to my list",
+      "saved": "Saved",
+      "save": "Save"
+    },
+    "checkin": {
+      "doneTitle": "✓ In your logbook",
+      "doneText": "You were there.",
+      "title": "Outings logbook",
+      "later": "When the time comes, confirm you are there to add it to your logbook.",
+      "now": "It's happening now",
+      "needGps": "Turn on your location to confirm you are there.",
+      "enableGps": "Turn on my location",
+      "here": "You're here!",
+      "hereText": "{d} from the venue.",
+      "hereBtn": "I'm here — add to logbook",
+      "far": "You are {d} away. Get within 300 m to confirm you are there.",
+      "refreshGps": "Update my location"
+    },
+    "logbook": {
+      "count": "{n} event where you confirmed you were there.|{n} events where you confirmed you were there."
+    },
+    "source": {
+      "link": "Source ↗"
+    },
+    "when": {
+      "period": "{from} – {to}",
+      "allDay": "All day"
+    },
+    "soon": {
+      "live": "Ongoing",
+      "inMin": "In {n} min",
+      "tonight": "Tonight · {h}",
+      "today": "Today · {h}"
+    },
+    "place": {
+      "unknown": "Venue to be confirmed"
+    },
+    "card": {
+      "fromAge": "from age {n}|from age {n}",
+      "stopTitle": "Stop {name}, {d} m away",
+      "moreDates": "+{n} date|+{n} dates",
+      "sources": "{n} sources",
+      "past": "Finished · ",
+      "forYou": "For you"
+    },
+    "price": {
+      "free": "Free",
+      "pwyw": "Pay what you want",
+      "paid": "Paid"
+    },
+    "travel": {
+      "foot": "Walking estimate, based on the straight-line distance",
+      "bike": "Cycling estimate, based on the straight-line distance"
+    },
+    "soonbar": {
+      "mine": "Your tastes first, then the rest by time.",
+      "all": "What starts next, all sources combined."
+    },
+    "controls": {
+      "all": "All",
+      "catTitle": "{n} events",
+      "when": "When?",
+      "where": "Where?",
+      "near": "Around me ({km} km)",
+      "dijon": "Dijon and surroundings",
+      "type": "Type",
+      "allTypes": "All",
+      "source": "Source",
+      "allSources": "All sources",
+      "quick": "Quick access",
+      "essentials": "Essentials first",
+      "origin": "From: {label}",
+      "setOrigin": "Set my starting point"
+    },
+    "agenda": {
+      "firstRun": "First pass over the sources…",
+      "none": "No events in memory",
+      "wait": "Allow about thirty seconds, the page updates by itself.",
+      "refreshHint": "Start a refresh from the banner.",
+      "ongoingTitle": "Right now",
+      "ongoingHint": "Exhibitions, festivals and events under way, by end date.",
+      "yearTitle": "All year round",
+      "yearHint": "Permanent visits and offers: no rush, they will still be there.",
+      "search": "{n} event for “{q}”, all dates.|{n} events for “{q}”, all dates.",
+      "gone": "{n} already over|{n} already over",
+      "nothingLeft": "Nothing left to come that day.",
+      "pastLabel": "Already over",
+      "sortBy": "Sort by",
+      "more": "Show more ({n} left)"
+    },
+    "wishlist": {
+      "empty": "Your list is empty",
+      "emptyText": "Tap the ♥ on an event to set it aside. It stays here, saved on this device.",
+      "count": "{n} event set aside, from nearest to furthest.|{n} events set aside, from nearest to furthest.",
+      "byEnd": "by end date",
+      "goneTitle": "Over or removed",
+      "goneHint": "They are no longer in the sources.",
+      "remove": "Remove"
+    },
+    "empty": {
+      "title": "Nothing matches",
+      "text": "Try a wider period, remove a filter, or review the hidden categories in “My tastes”."
+    },
+    "sources": {
+      "title": "Sources",
+      "hint": "Where the events come from. Hide the ones you don't care about.",
+      "unavailable": "unavailable",
+      "fetched": "{n} records",
+      "site": "Visit the site",
+      "hidden": "Hidden",
+      "shown": "Shown"
+    },
+    "status": {
+      "none": "No data",
+      "offline": "Offline · {n} events · agenda updated {ago}",
+      "retry": "Try again",
+      "ok": "{n} events · {live} of {total} sources active · updated {ago}",
+      "refreshing": "Refreshing…",
+      "refresh": "Refresh",
+      "down": "Server unreachable: run “npm start” in the project folder."
+    },
+    "cal": {
+      "guessed": "End time not given by the source: one hour set by default.",
+      "booking": "Registration or booking required."
+    },
+    "sheet": {
+      "noAbout": "The source gives no description for this event.",
+      "readMore": "Read more",
+      "readLess": "Show less",
+      "until": "Until {d}",
+      "walk": "On foot",
+      "bike": "By bike",
+      "drive": "By car",
+      "otherRoutes": "Other Google Maps routes:",
+      "noPrecise": "The source does not give an address precise enough for this venue{only}. Rather than sending you to the town centre, no route is offered: the exact address is on the original page.",
+      "only": " (only “{name}”)",
+      "addAgenda": "Add to my calendar",
+      "googleCal": "Google Calendar",
+      "otherCal": "Other calendar (.ics)",
+      "noTimePeriod": "No exact time in the source: the whole period is added, as full days.",
+      "noTimeDay": "No time in the source: the event is added as a full day.",
+      "close": "Close",
+      "venueUnknown": "Venue not given by the source",
+      "priceUnknown": "Price not given",
+      "fromAge": "From age {n}|From age {n}",
+      "bookingTitle": "Registration or booking required",
+      "bookingText": "To be done on the original page.",
+      "stop": "Stop {name} · {d} m",
+      "about": "About",
+      "otherDates": "Other dates",
+      "getThere": "Getting there",
+      "announcedBy": "Announced by",
+      "route": "Directions",
+      "book": "Book",
+      "viewSource": "View the source",
+      "share": "Share",
+      "copied": "Link copied",
+      "copyFail": "Could not copy"
+    },
+    "trip": {
+      "noPrecise": "This venue has no precise address in the source: the Divia trip cannot be calculated. Google Maps will search for the venue by name.",
+      "needOrigin": "Tell us where you are leaving from to see the bus or tram trip, with the next departures.",
+      "arriveBy": "Arrive by {h}",
+      "leaveNow": "Leave now",
+      "from": "From",
+      "comparing": "Comparing trips…",
+      "computing": "Calculating the Divia trip…",
+      "error": "error",
+      "noAnswer": "The Divia network did not answer ({msg}). The Google Maps links still work.",
+      "transfer": "Change at {name}",
+      "legMeta": "· towards {head} · {n} stop|· towards {head} · {n} stops",
+      "realtime": "real time",
+      "headNow": "In {n} min at the stop{rt}",
+      "headLeave": "Leave at {h}",
+      "duration": "{n} min · arrive {arrive}",
+      "walkTo": "{m} m on foot to {name}",
+      "walkFrom": "{m} m on foot to the venue",
+      "notCovered": "The Divia timetables for this date are not published yet. Here are the stops closest to the venue.",
+      "noneArrive": "to arrive at that time",
+      "noneNow": "in the next hour and a half",
+      "none": "No bus or tram found {when} (service over, or more than one change). Stops near the venue:",
+      "footArrive": "Divia scheduled times, with a 5 min margin before the start.",
+      "footNow": "Next Divia departures; “real time” when the vehicle is tracked.",
+      "foot": "{foot} From: {label}.",
+      "noStop": "No Divia stop within 600 m."
+    },
+    "tastes": {
+      "quick": "Quick filters",
+      "tram": "Tram nearby",
+      "categories": "Categories",
+      "categoriesHint": "What you like comes first and gets the “For you” label. What you hide disappears everywhere.",
+      "love": "♥ Like",
+      "neutral": "Neutral",
+      "hide": "Hide",
+      "removeWord": "Remove {w}",
+      "noWord": "None yet.",
+      "likeTitle": "Keywords I like",
+      "likePlaceholder": "reforestation, jazz, Lentillères… then Enter",
+      "likeLabel": "Add a keyword you like",
+      "blockTitle": "Keywords to avoid",
+      "blockPlaceholder": "karaoke, afterwork… then Enter",
+      "blockLabel": "Add a keyword to avoid",
+      "moments": "Preferred times",
+      "radius": "“Near me” radius",
+      "radiusLabel": "Radius in kilometres",
+      "sources": "Sources",
+      "sourcesOff": "{n} source(s) hidden.",
+      "sourcesAll": "All sources are shown.",
+      "sourcesTab": "This is set in the “Sources” tab.",
+      "reset": "Reset everything"
+    },
+    "origin": {
+      "forget": "Forget",
+      "forgetLabel": "Forget {name}",
+      "addPlace": "Add a place",
+      "firstPlace": "Your first place",
+      "namePlaceholderMore": "Work, Studio…",
+      "namePlaceholderFirst": "Home",
+      "nameLabel": "Place name",
+      "addrPlaceholder": "12 rue de la Liberté, Dijon",
+      "addrLabel": "Place address",
+      "note": "Give it a name, then pick the address. Places stay on this device; an address is only sent to calculate a trip.",
+      "useGps": "Use my GPS position",
+      "gps": "GPS position: {label}",
+      "gpsUsed": " (used as starting point)",
+      "car": "My car",
+      "carOptional": "(optional, for the fuel cost)",
+      "consumption": "Consumption",
+      "price": "Price",
+      "save": "Save",
+      "defaultName": "Place {n}",
+      "homeName": "Home",
+      "myPosition": "my position",
+      "myPositionAt": "my position ({label})",
+      "noGeo": "This browser does not give access to your location.",
+      "denied": "Location access denied: allow it in the browser, or enter an address.",
+      "notFound": "Position not found for now. Try again or enter an address.",
+      "noAddress": "No address found",
+      "searchDown": "Address search unavailable",
+      "needFirst": "First tell us where you are leaving from to filter by distance.",
+      "carSaved": "Car saved: the fuel cost will show on trips.",
+      "carCleared": "Car cleared."
+    },
+    "share": {
+      "defaultWhere": "Dijon"
+    },
+    "ex": {
+      "now": "Right now",
+      "part": {
+        "night": "overnight",
+        "morning": "morning",
+        "afternoon": "afternoon",
+        "evening": "evening"
+      },
+      "thisNight": "Tonight, late",
+      "thisMorning": "This morning",
+      "thisAfternoon": "This afternoon",
+      "thisEvening": "This evening",
+      "tomorrowPart": "Tomorrow {part}",
+      "dayPart": "{day} {part}",
+      "until": "Until {d}",
+      "allDay": "All day",
+      "severalDays": "Over several days",
+      "liveUntil": "Ongoing · until {h}",
+      "startedAt": "Started at {h}",
+      "inMin": "In {n} min",
+      "at": "At {h}",
+      "venueUnknown": "Venue not given",
+      "walkMin": " · {n} min on foot",
+      "imprecise": " · imprecise address",
+      "nextTitle": "What next?",
+      "nextNone": "Nothing in this slot",
+      "jumpNow": "Now",
+      "jumpTonight": "Tonight",
+      "jumpTomorrow": "Tomorrow",
+      "jumpTomorrowEve": "Tomorrow evening",
+      "jumpSaturday": "Saturday",
+      "jumpWeekend": "This weekend",
+      "jumpExpos": "Ongoing exhibitions",
+      "todayShort": "Today",
+      "subNow": "{n} event under way or within 3 h{around}|{n} events under way or within 3 h{around}",
+      "around": " around you",
+      "subNone": "Nothing in the next 3 hours",
+      "subSlot": "{h} · {n} event in this slot|{h} · {n} events in this slot",
+      "logbook": "Logbook",
+      "logbookN": "Logbook · {n}",
+      "history": "History: {title}",
+      "you": "you",
+      "created": "Created"
+    }
   }
 }

@@ -5,6 +5,15 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const fold = (s) => String(s || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  // Interface texts: i18n/fr.json and en.json, section "js", read through window.jcbI18n (js/i18n.js).
+  const I = window.jcbI18n;
+  const tr = (key, vars) => I.t(`js.${key}`, vars);
+  const dtf = (opts) => {
+    const cache = {};
+    return { format: (d) => (cache[I.locale()] ||= new Intl.DateTimeFormat(I.locale(), opts)).format(d) };
+  };
+  const num1 = (n) => (I.lang === "en" ? n.toFixed(1) : n.toFixed(1).replace(".", ","));
+  const num2 = (n) => (I.lang === "en" ? n.toFixed(2) : n.toFixed(2).replace(".", ","));
   const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const ICONS = {
     pin: icon('<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6"/>'),
@@ -69,16 +78,16 @@
     return d.toISOString().slice(0, 10);
   };
   const minutesBetween = (a, b) => (Date.parse(`${b.padEnd(16, "T00:00")}:00Z`) - Date.parse(`${a.padEnd(16, "T00:00")}:00Z`)) / 60000;
-  const fmtLong = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-  const fmtShort = new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
-  const fmtWeekday = new Intl.DateTimeFormat("fr-FR", { weekday: "long", timeZone: "UTC" });
-  const fmtDayMonth = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" });
-  const fmtTiny = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" });
-  const hour = (s) => (s && s.length > 10 ? `${+s.slice(11, 13)}h${s.slice(14, 16) === "00" ? "" : s.slice(14, 16)}` : null);
+  const fmtLong = dtf({ weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  const fmtShort = dtf({ weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  const fmtWeekday = dtf({ weekday: "long", timeZone: "UTC" });
+  const fmtDayMonth = dtf({ day: "numeric", month: "long", timeZone: "UTC" });
+  const fmtTiny = dtf({ day: "numeric", month: "short", timeZone: "UTC" });
+  const hour = (s) => (s && s.length > 10 ? (I.lang === "en" ? s.slice(11, 16) : `${+s.slice(11, 13)}h${s.slice(14, 16) === "00" ? "" : s.slice(14, 16)}`) : null);
   const dayLabel = (day) => {
     const t = dayOf(nowParis());
-    if (day === t) return "Aujourd'hui";
-    if (day === addDays(t, 1)) return "Demain";
+    if (day === t) return tr("day.today");
+    if (day === addDays(t, 1)) return tr("day.tomorrow");
     return fmtLong.format(asDate(day));
   };
   const distance = (a, b) => {
@@ -86,12 +95,12 @@
     const h = Math.sin(((b.lat - a.lat) * rad) / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lng - a.lng) * rad) / 2) ** 2;
     return 2 * 6371 * Math.asin(Math.sqrt(h));
   };
-  const km = (d) => (d < 1 ? `${Math.round(d * 100) * 10} m` : `${d.toFixed(1).replace(".", ",")} km`);
+  const km = (d) => (d < 1 ? `${Math.round(d * 100) * 10} m` : `${num1(d)} km`);
   const ago = (iso) => {
     const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
-    if (m < 1) return "à l'instant";
-    if (m < 60) return `il y a ${m} min`;
-    return `il y a ${Math.round(m / 60)} h`;
+    if (m < 1) return tr("time.now");
+    if (m < 60) return tr("time.minAgo", { n: m });
+    return tr("time.hourAgo", { n: Math.round(m / 60) });
   };
 
   // ---------- Preferences (stored on the device) ----------
@@ -133,29 +142,22 @@
   };
 
   const MOMENTS = [
-    { id: "matin", label: "Matin", from: 6, to: 12 },
-    { id: "aprem", label: "Après-midi", from: 12, to: 18 },
-    { id: "soir", label: "Soirée", from: 18, to: 23 },
-    { id: "nuit", label: "Nuit", from: 23, to: 30 },
+    { id: "matin", get label() { return tr("moments.matin"); }, from: 6, to: 12 },
+    { id: "aprem", get label() { return tr("moments.aprem"); }, from: 12, to: 18 },
+    { id: "soir", get label() { return tr("moments.soir"); }, from: 18, to: 23 },
+    { id: "nuit", get label() { return tr("moments.nuit"); }, from: 23, to: 30 },
   ];
   // The three classification axes: what it is about, how one takes part, for whom.
   const KINDS = [
-    { id: "theme", label: "Thèmes", hint: "De quoi ça parle." },
-    { id: "format", label: "Formats", hint: "Comment on y prend part." },
-    { id: "public", label: "Publics", hint: "À qui ça s'adresse en particulier." },
+    { id: "theme", get label() { return tr("kinds.theme"); }, get hint() { return tr("kinds.themeHint"); } },
+    { id: "format", get label() { return tr("kinds.format"); }, get hint() { return tr("kinds.formatHint"); } },
+    { id: "public", get label() { return tr("kinds.public"); }, get hint() { return tr("kinds.publicHint"); } },
   ];
   const RANGES = [
-    { id: "auj", label: "Aujourd'hui" },
-    { id: "demain", label: "Demain" },
-    { id: "we", label: "Ce week-end" },
-    { id: "7j", label: "Aujourd'hui → 7 jours" },
-    { id: "30j", label: "Aujourd'hui → 30 jours" },
-    { id: "tout", label: "Toutes les dates" },
+    ...["auj", "demain", "we", "7j", "30j", "tout"].map((id) => ({ id, get label() { return tr(`ranges.${id}`); } })),
   ];
   const SORTS = [
-    { id: "heure", label: "Par heure" },
-    { id: "pertinent", label: "Plus pertinent" },
-    { id: "proche", label: "Plus proche" },
+    ...["heure", "pertinent", "proche"].map((id) => ({ id, get label() { return tr(`sorts.${id}`); } })),
   ];
   const RADII = [1, 2, 3, 5, 10, 20];
 
@@ -200,8 +202,8 @@
   }
   const wishButton = (e, cls = "wish") => {
     const on = isWished(e);
-    const label = on ? "Retirer de ma liste" : "Ajouter à ma liste";
-    const text = cls === "wish" ? ICONS.heart : `<span class="act__ico">${on ? "♥" : "♡"}</span><span>${on ? "Sauvegardé" : "Sauvegarder"}</span>`;
+    const label = on ? tr("wish.remove") : tr("wish.add");
+    const text = cls === "wish" ? ICONS.heart : `<span class="act__ico">${on ? "♥" : "♡"}</span><span>${on ? tr("wish.saved") : tr("wish.save")}</span>`;
     return `<button class="${cls}" type="button" data-wish="${e.id}" aria-pressed="${on}" aria-label="${label} : ${esc(e.title)}" title="${label}">${text}</button>`;
   };
 
@@ -210,24 +212,24 @@
   const CHECKIN_KM = 0.300;
   const isSeen = (e) => prefs.seen.some((w) => w.id === e.id || w.key === fold(e.title));
   function checkinBlock(e, slot) {
-    if (isSeen(e)) return `<div class="checkin is-done"><strong>✓ Dans ton carnet</strong><span>Tu y étais.</span></div>`;
+    if (isSeen(e)) return `<div class="checkin is-done"><strong>${tr("checkin.doneTitle")}</strong><span>${tr("checkin.doneText")}</span></div>`;
     if (!e.precise || e.lat == null) return "";
     const now = nowParis();
     const timed = slot.start.length > 10;
     const open = e.period ? e.period.start <= dayOf(now) && e.period.end >= dayOf(now)
       : timed ? minutesBetween(now, slot.start) <= 45 && minutesBetween(slot.end && slot.end > slot.start ? slot.end : slot.start, now) <= (slot.end && slot.end > slot.start ? 0 : 180)
       : dayOf(slot.start) === dayOf(now);
-    if (!open) return `<div class="checkin"><strong>Carnet de sorties</strong><span>Le moment venu, valide ta présence sur place pour l'ajouter à ton carnet.</span></div>`;
-    if (!state.gps) return `<div class="checkin"><strong>C'est maintenant</strong><span>Active ta position pour valider ta présence sur place.</span><button class="btn btn--green btn--small" type="button" data-action="gps">Activer ma position</button></div>`;
+    if (!open) return `<div class="checkin"><strong>${tr("checkin.title")}</strong><span>${tr("checkin.later")}</span></div>`;
+    if (!state.gps) return `<div class="checkin"><strong>${tr("checkin.now")}</strong><span>${tr("checkin.needGps")}</span><button class="btn btn--green btn--small" type="button" data-action="gps">${tr("checkin.enableGps")}</button></div>`;
     const d = distance(state.gps, e);
     return d <= CHECKIN_KM
-      ? `<div class="checkin is-here"><strong>Tu y es !</strong><span>À ${km(d)} du lieu.</span><button class="btn btn--rose btn--small" type="button" data-action="checkin">J'y suis — ajouter au carnet</button></div>`
-      : `<div class="checkin"><strong>C'est maintenant</strong><span>Tu es à ${km(d)}. Approche-toi à moins de 300 m pour valider ta présence.</span><button class="btn btn--small" type="button" data-action="gps">Actualiser ma position</button></div>`;
+      ? `<div class="checkin is-here"><strong>${tr("checkin.here")}</strong><span>${tr("checkin.hereText", { d: km(d) })}</span><button class="btn btn--rose btn--small" type="button" data-action="checkin">${tr("checkin.hereBtn")}</button></div>`
+      : `<div class="checkin"><strong>${tr("checkin.now")}</strong><span>${tr("checkin.far", { d: km(d) })}</span><button class="btn btn--small" type="button" data-action="gps">${tr("checkin.refreshGps")}</button></div>`;
   }
   function logbookHtml() {
     if (!prefs.seen.length) return "";
-    const rows = [...prefs.seen].sort((a, b) => b.at - a.at).map((w) => `<div class="gone__row"><span><strong>${esc(w.title)}</strong><small>${esc(fmtShort.format(asDate(w.start)))}${w.venue ? " · " + esc(w.venue) : ""}</small></span>${w.url ? `<a class="btn btn--small" href="${esc(w.url)}" target="_blank" rel="noopener">Source ↗</a>` : ""}</div>`).join("");
-    return `<div class="day panel"><div class="day__head">${ICONS.calendar}<h2>Carnet de sorties</h2><p class="muted">${prefs.seen.length} événement${prefs.seen.length > 1 ? "s" : ""} où tu as validé ta présence sur place.</p></div><div class="gone">${rows}</div></div>`;
+    const rows = [...prefs.seen].sort((a, b) => b.at - a.at).map((w) => `<div class="gone__row"><span><strong>${esc(w.title)}</strong><small>${esc(fmtShort.format(asDate(w.start)))}${w.venue ? " · " + esc(w.venue) : ""}</small></span>${w.url ? `<a class="btn btn--small" href="${esc(w.url)}" target="_blank" rel="noopener">${tr("source.link")}</a>` : ""}</div>`).join("");
+    return `<div class="day panel"><div class="day__head">${ICONS.calendar}<h2>${tr("checkin.title")}</h2><p class="muted">${tr("logbook.count", { n: prefs.seen.length })}</p></div><div class="gone">${rows}</div></div>`;
   }
 
   // Switches between the map (Explore) and the full agenda (List).
@@ -374,9 +376,9 @@
   // ---------- Rendering ----------
   function whenLabel(slot) {
     const { e, start, end } = slot;
-    if (e.period && start.length <= 10) return `Du ${fmtTiny.format(asDate(e.period.start))} au ${fmtTiny.format(asDate(e.period.end))}`;
+    if (e.period && start.length <= 10) return tr("when.period", { from: fmtTiny.format(asDate(e.period.start)), to: fmtTiny.format(asDate(e.period.end)) });
     const h = hour(start);
-    if (!h) return "Dans la journée";
+    if (!h) return tr("when.allDay");
     const endH = end && dayOf(end) === dayOf(start) ? hour(end) : null;
     return endH ? `${h} – ${endH}` : h;
   }
@@ -385,16 +387,16 @@
     const now = nowParis();
     const mins = minutesBetween(now, slot.start);
     const t = dayOf(now);
-    if (mins <= 0) return { text: "En cours", live: true };
-    if (mins < 60) return { text: `Dans ${Math.round(mins)} min`, live: false };
+    if (mins <= 0) return { text: tr("soon.live"), live: true };
+    if (mins < 60) return { text: tr("soon.inMin", { n: Math.round(mins) }), live: false };
     const h = hour(slot.start);
-    if (slot.day === t) return { text: `${+slot.start.slice(11, 13) >= 18 ? "Ce soir" : "Aujourd'hui"} · ${h}`, live: false };
+    if (slot.day === t) return { text: tr(+slot.start.slice(11, 13) >= 18 ? "soon.tonight" : "soon.today", { h }), live: false };
     return { text: `${dayLabel(slot.day)} · ${h}`, live: false };
   }
 
   function placeLine(e) {
     const o = origin();
-    const where = [e.venue, e.city && !fold(e.venue || "").includes(fold(e.city)) ? e.city : null].filter(Boolean).join(" · ") || "Lieu à préciser";
+    const where = [e.venue, e.city && !fold(e.venue || "").includes(fold(e.city)) ? e.city : null].filter(Boolean).join(" · ") || tr("place.unknown");
     const d = o && e.precise && e.lat != null ? ` · ${km(distance(o, e))}` : "";
     return esc(where) + d;
   }
@@ -408,17 +410,17 @@
     const { e } = slot;
     const tags = e.categories.slice(0, 2).map((c) => `<span class="tag tag--cat">${esc(cat(c).label)}</span>`);
     tags.push(priceTag(e));
-    if (e.ageMin != null) tags.push(`<span class="tag">dès ${e.ageMin} an${e.ageMin > 1 ? "s" : ""}</span>`);
+    if (e.ageMin != null) tags.push(`<span class="tag">${tr("card.fromAge", { n: e.ageMin })}</span>`);
     if (e.status) tags.unshift(`<span class="tag tag--status">${esc(e.status)}</span>`);
-    if (hasTastes() && slot.score >= 3) tags.unshift('<span class="tag tag--you">Pour toi</span>');
-    for (const l of (e.stop?.lines || []).slice(0, 2)) tags.push(`<span class="tag tag--line" style="--line:${esc(l.color)}" title="Arrêt ${esc(e.stop.name)} à ${e.stop.distance} m">${esc(l.name)}</span>`);
-    const more = e.occurrences.length ? `<span class="tag">+${e.occurrences.length} date${e.occurrences.length > 1 ? "s" : ""}</span>` : "";
-    const src = e.sources.length > 1 ? `<span class="tag" title="${esc(e.sources.map((s) => s.name).join(", "))}">${e.sources.length} sources</span>` : `<span class="tag">${esc(e.sources[0].name)}</span>`;
+    if (hasTastes() && slot.score >= 3) tags.unshift(`<span class="tag tag--you">${tr("card.forYou")}</span>`);
+    for (const l of (e.stop?.lines || []).slice(0, 2)) tags.push(`<span class="tag tag--line" style="--line:${esc(l.color)}" title="${esc(tr("card.stopTitle", { name: e.stop.name, d: e.stop.distance }))}">${esc(l.name)}</span>`);
+    const more = e.occurrences.length ? `<span class="tag">${tr("card.moreDates", { n: e.occurrences.length })}</span>` : "";
+    const src = e.sources.length > 1 ? `<span class="tag" title="${esc(e.sources.map((s) => s.name).join(", "))}">${tr("card.sources", { n: e.sources.length })}</span>` : `<span class="tag">${esc(e.sources[0].name)}</span>`;
     // the heart is a button next to the card: no button inside a button
     return `<div class="cardwrap${slot.past ? " is-past" : ""}${isWished(e) ? " is-wished" : ""}"><button class="card" type="button" data-id="${e.id}" data-start="${slot.start}" data-c="${hueOf(e)}">
       ${media(e)}
       <span class="card__body">
-        <span class="card__when">${slot.past ? "Terminé · " : ""}${esc(whenLabel(slot))}</span>
+        <span class="card__when">${slot.past ? tr("card.past") : ""}${esc(whenLabel(slot))}</span>
         <span class="card__title">${esc(e.title)}</span>
         <span class="card__place">${placeLine(e)}</span>
       </span>
@@ -427,18 +429,18 @@
   }
 
   // The price is labelled only if the source says so: neither "free" nor "paid" by default.
-  const priceTag = (e) => (e.free ? '<span class="tag tag--free">Gratuit</span>' : e.priceLibre ? '<span class="tag tag--free">Prix libre</span>' : e.price ? `<span class="tag tag--paid" title="${esc(e.price)}">Payant</span>` : "");
+  const priceTag = (e) => (e.free ? `<span class="tag tag--free">${tr("price.free")}</span>` : e.priceLibre ? `<span class="tag tag--free">${tr("price.pwyw")}</span>` : e.price ? `<span class="tag tag--paid" title="${esc(e.price)}">${tr("price.paid")}</span>` : "");
 
   // Travel time estimated from the starting point: on foot up to 2 km, by bike beyond.
   // The distance is as the crow flies, plus 30 % for the street detour.
   function travel(d) {
     const byFoot = d <= 2;
     const mins = Math.max(1, Math.round(((d * 1.300) / (byFoot ? 4.500 : 15)) * 60));
-    return { ico: byFoot ? ICONS.walk : ICONS.bike, text: `≈ ${mins} min`, title: `Estimation ${byFoot ? "à pied" : "à vélo"}, d'après la distance à vol d'oiseau` };
+    return { ico: byFoot ? ICONS.walk : ICONS.bike, text: `≈ ${mins} min`, title: tr(byFoot ? "travel.foot" : "travel.bike") };
   }
   const shortDay = (day) => {
     const l = dayLabel(day);
-    return l === "Aujourd'hui" || l === "Demain" ? l : fmtShort.format(asDate(day));
+    return l === tr("day.today") || l === tr("day.tomorrow") ? l : fmtShort.format(asDate(day));
   };
 
   function row(slot) {
@@ -447,9 +449,9 @@
     const d = o && e.precise && e.lat != null ? distance(o, e) : null;
     const tags = [];
     if (e.status) tags.push(`<span class="tag tag--status">${esc(e.status)}</span>`);
-    if (hasTastes() && slot.score >= 3) tags.push('<span class="tag tag--you">Pour toi</span>');
+    if (hasTastes() && slot.score >= 3) tags.push(`<span class="tag tag--you">${tr("card.forYou")}</span>`);
     tags.push(`<span class="tag tag--cat">${esc(cat(e.categories[0]).label)}</span>`, priceTag(e));
-    const where = [e.venue, e.city && !fold(e.venue || "").includes(fold(e.city)) ? e.city : null].filter(Boolean).join(" · ") || "Lieu à préciser";
+    const where = [e.venue, e.city && !fold(e.venue || "").includes(fold(e.city)) ? e.city : null].filter(Boolean).join(" · ") || tr("place.unknown");
     const img = e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer">` : "";
     const t = d != null ? travel(d) : null;
     const when = e.period && slot.start.length <= 10 ? whenLabel(slot) : `${shortDay(slot.day)} · ${whenLabel(slot)}`;
@@ -457,7 +459,7 @@
       <span class="row__media" aria-hidden="true">${catIcon(e.categories[0])}${img}</span>
       <span class="row__main"><span class="row__title">${esc(e.title)}</span><span class="row__place">${ICONS.pin}<span>${esc(where)}</span></span></span>
       <span class="row__tags">${tags.join("")}</span>
-      <span class="row__fact row__when">${ICONS.clock}<span>${slot.past ? "Terminé · " : ""}${esc(when)}</span></span>
+      <span class="row__fact row__when">${ICONS.clock}<span>${slot.past ? tr("card.past") : ""}${esc(when)}</span></span>
       ${d != null ? `<span class="row__fact row__dist">${ICONS.pin}<span>${km(d)}</span></span><span class="row__fact row__walk" title="${t.title}">${t.ico}<span>${t.text}</span></span>` : ""}
       <span class="row__go" aria-hidden="true">${ICONS.arrow}</span>
     </button>${wishButton(e)}</div>`;
@@ -484,7 +486,7 @@
       return;
     }
     section.hidden = false;
-    $("#soonHint").textContent = mine ? "Tes goûts d'abord, puis le reste par heure." : "Les prochains départs, toutes sources confondues.";
+    $("#soonHint").textContent = tr(mine ? "soonbar.mine" : "soonbar.all");
     $("#soonRail").innerHTML = picks.map((s) => {
       const l = soonLabel(s);
       const img = s.e.image ? `<img src="${esc(s.e.image)}" alt="" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer">` : "";
@@ -506,8 +508,8 @@
       .filter((c) => kinds.includes(c.kind) && counts[c.id] && t.cats[c.id] !== -1)
       .sort((x, y) => (t.cats[y.id] === 1) - (t.cats[x.id] === 1) || counts[y.id] - counts[x.id]);
     // the row holds the themes and publics; the formats (workshop, tour…) are under "Type"
-    $("#catChips").innerHTML = `<button class="chip" type="button" data-cat="" aria-pressed="${!state.cats.size}">${ICONS.all}Tout</button>` + shown(["theme", "public"])
-      .map((c) => `<button class="chip${t.cats[c.id] === 1 ? " is-loved" : ""}" type="button" data-cat="${c.id}" aria-pressed="${state.cats.has(c.id)}" title="${counts[c.id]} événements">${catIcon(c.id)}${esc(c.label)}</button>`).join("");
+    $("#catChips").innerHTML = `<button class="chip" type="button" data-cat="" aria-pressed="${!state.cats.size}">${ICONS.all}${tr("controls.all")}</button>` + shown(["theme", "public"])
+      .map((c) => `<button class="chip${t.cats[c.id] === 1 ? " is-loved" : ""}" type="button" data-cat="${c.id}" aria-pressed="${state.cats.has(c.id)}" title="${tr("controls.catTitle", { n: counts[c.id] })}">${catIcon(c.id)}${esc(c.label)}</button>`).join("");
 
     const o = origin();
     const tg = state.toggles;
@@ -519,11 +521,11 @@
     const srcs = state.sources.filter((x) => x.kept && !t.sourcesOff.includes(x.id));
     if (state.source && !srcs.some((x) => x.id === state.source)) state.source = "";
     $("#fields").innerHTML = [
-      field(ICONS.calendar, "Quand ?", RANGES.find((r) => r.id === state.range).label, "range", RANGES.map((r) => [r.id, r.label, r.id === state.range])),
-      field(ICONS.pin, "Où ?", tg.near ? `Autour de moi (${t.maxKm} km)` : "Dijon et alentours", "near", [["", "Dijon et alentours", !tg.near], ...radii.map((r) => [r, `Autour de moi (${r} km)`, tg.near && r === t.maxKm])]),
-      field(ICONS.tag, "Type", state.type ? cat(state.type).label : "Tous", "type", [["", "Tous", !state.type], ...types.map((c) => [c.id, `${c.label} (${counts[c.id]})`, c.id === state.type])]),
-      field(ICONS.nodes, "Source", state.source ? srcs.find((x) => x.id === state.source).name : "Toutes les sources", "source", [["", "Toutes les sources", !state.source], ...srcs.map((x) => [x.id, `${x.name} (${x.kept})`, x.id === state.source])]),
-      `<button class="field-select field-switch" type="button" data-action="compact" aria-pressed="${!!prefs.compact}"><span class="field-switch__ico">${ICONS.bolt}</span><span class="field-select__txt"><small>Accès rapide</small><b>Infos essentielles d'abord</b></span><span class="switch"></span></button>`,
+      field(ICONS.calendar, tr("controls.when"), RANGES.find((r) => r.id === state.range).label, "range", RANGES.map((r) => [r.id, r.label, r.id === state.range])),
+      field(ICONS.pin, tr("controls.where"), tg.near ? tr("controls.near", { km: t.maxKm }) : tr("controls.dijon"), "near", [["", tr("controls.dijon"), !tg.near], ...radii.map((r) => [r, tr("controls.near", { km: r }), tg.near && r === t.maxKm])]),
+      field(ICONS.tag, tr("controls.type"), state.type ? cat(state.type).label : tr("controls.allTypes"), "type", [["", tr("controls.allTypes"), !state.type], ...types.map((c) => [c.id, `${c.label} (${counts[c.id]})`, c.id === state.type])]),
+      field(ICONS.nodes, tr("controls.source"), state.source ? srcs.find((x) => x.id === state.source).name : tr("controls.allSources"), "source", [["", tr("controls.allSources"), !state.source], ...srcs.map((x) => [x.id, `${x.name} (${x.kept})`, x.id === state.source])]),
+      `<button class="field-select field-switch" type="button" data-action="compact" aria-pressed="${!!prefs.compact}"><span class="field-switch__ico">${ICONS.bolt}</span><span class="field-select__txt"><small>${tr("controls.quick")}</small><b>${tr("controls.essentials")}</b></span><span class="switch"></span></button>`,
     ].join("");
     const n = Object.values(t.cats).filter(Boolean).length + t.like.length + t.block.length + t.moments.length + t.sourcesOff.length + tg.free + tg.tram;
     $("#tastesCount").hidden = !n;
@@ -533,13 +535,13 @@
     $("#ongoingCount").textContent = `(${state.events.filter((e) => e.ongoing && matches(e)).length})`;
     $("#sourcesCount").textContent = `(${state.sources.filter((s) => s.kept).length}/${state.sources.length})`;
     $("#originBtn").classList.toggle("is-set", !!o);
-    $("#originLabel").textContent = o ? `Départ : ${o.label}` : "Définir mon point de départ";
+    $("#originLabel").textContent = o ? tr("controls.origin", { label: o.label }) : tr("controls.setOrigin");
   }
 
   function renderAgenda() {
     const root = $("#agenda");
     if (!state.events.length) {
-      root.innerHTML = `<div class="empty"><h3>${state.refreshing ? "Premier passage sur les sources…" : "Aucun événement en mémoire"}</h3><p class="muted">${state.refreshing ? "Compte une trentaine de secondes, la page se met à jour toute seule." : "Lance une actualisation depuis le bandeau."}</p></div>`;
+      root.innerHTML = `<div class="empty"><h3>${state.refreshing ? tr("agenda.firstRun") : tr("agenda.none")}</h3><p class="muted">${state.refreshing ? tr("agenda.wait") : tr("agenda.refreshHint")}</p></div>`;
       return;
     }
     if (state.view === "sources") return renderSources(root);
@@ -553,8 +555,8 @@
       const block = (title, hint, items) =>
         items.length ? `<div class="day panel">${dayHead(title, `<p class="muted">${hint}</p>`)}${listOf(items)}</div>` : "";
       root.innerHTML = list.length
-        ? block("En ce moment", "Expositions, festivals et rendez-vous en cours, par date de fin.", list.filter((s) => !s.e.permanent)) +
-          block("Toute l'année", "Visites et offres permanentes : pas d'urgence, elles seront encore là.", list.filter((s) => s.e.permanent))
+        ? block(tr("agenda.ongoingTitle"), tr("agenda.ongoingHint"), list.filter((s) => !s.e.permanent)) +
+          block(tr("agenda.yearTitle"), tr("agenda.yearHint"), list.filter((s) => s.e.permanent))
         : emptyState();
       return;
     }
@@ -566,7 +568,7 @@
       return;
     }
     const found = new Set(all.map((s) => s.e.id)).size;
-    let html = searching ? `<p class="muted" style="margin-bottom:16px">${found} événement${found > 1 ? "s" : ""} pour « ${esc(state.search.trim())} », toutes dates confondues.</p>` : "";
+    let html = searching ? `<p class="muted" style="margin-bottom:16px">${esc(tr("agenda.search", { n: found, q: state.search.trim() }))}</p>` : "";
     const days = new Map();
     for (const s of all) {
       if (!days.has(s.day)) days.set(s.day, []);
@@ -576,7 +578,7 @@
     const o = origin();
     const far = (x) => (o && x.e.precise && x.e.lat != null ? distance(o, x.e) : Infinity);
     const order = state.sort === "pertinent" ? (a, b) => b.score - a.score || byTime(a, b) : state.sort === "proche" ? (a, b) => far(a) - far(b) || byTime(a, b) : byTime;
-    const sorter = `<span class="sort">Trier par <label class="field-select"><b>${SORTS.find((x) => x.id === state.sort).label}</b>${ICONS.chevron}<select data-field="sort" aria-label="Trier par">${SORTS.map((x) => `<option value="${x.id}"${x.id === state.sort ? " selected" : ""}>${x.label}</option>`).join("")}</select></label></span>`;
+    const sorter = `<span class="sort">${tr("agenda.sortBy")} <label class="field-select"><b>${SORTS.find((x) => x.id === state.sort).label}</b>${ICONS.chevron}<select data-field="sort" aria-label="${tr("agenda.sortBy")}">${SORTS.map((x) => `<option value="${x.id}"${x.id === state.sort ? " selected" : ""}>${x.label}</option>`).join("")}</select></label></span>`;
     const today = dayOf(nowParis());
     let first = true;
     for (const day of [...days.keys()].sort()) {
@@ -587,20 +589,20 @@
       shown += list.length + gone.length;
       const near = day === today || day === addDays(today, 1);
       const title = `${esc(near ? dayLabel(day) : fmtWeekday.format(asDate(day)))} <i>•</i> ${esc(fmtDayMonth.format(asDate(day)))}`;
-      const hint = `<span class="day__count">${ahead.length} événement${ahead.length > 1 ? "s" : ""}</span>${gone.length ? `<span class="muted">${gone.length} déjà passé${gone.length > 1 ? "s" : ""}</span>` : ""}`;
+      const hint = `<span class="day__count">${tr("events", { n: ahead.length })}</span>${gone.length ? `<span class="muted">${tr("agenda.gone", { n: gone.length })}</span>` : ""}`;
       html += `<div class="day panel">${dayHead(title, hint, first ? sorter : "")}
-        ${list.length ? listOf(list) : `<p class="muted" style="padding:6px 0 12px">Plus rien à venir ce jour-là.</p>`}
-        ${gone.length ? `<p class="pastlabel">Déjà passé</p>${listOf(gone, true)}` : ""}</div>`;
+        ${list.length ? listOf(list) : `<p class="muted" style="padding:6px 0 12px">${tr("agenda.nothingLeft")}</p>`}
+        ${gone.length ? `<p class="pastlabel">${tr("agenda.pastLabel")}</p>${listOf(gone, true)}` : ""}</div>`;
       first = false;
     }
-    if (shown < all.length) html += `<div class="more"><button class="btn btn--ink" type="button" id="moreBtn">Afficher la suite (${all.length - shown} restants)</button></div>`;
+    if (shown < all.length) html += `<div class="more"><button class="btn btn--ink" type="button" id="moreBtn">${tr("agenda.more", { n: all.length - shown })}</button></div>`;
     root.innerHTML = html;
   }
 
   // My list ignores filters and tastes: what you saved is always shown.
   function renderWish(root) {
     if (!prefs.wish.length) {
-      root.innerHTML = `<div class="empty"><h3>Ta liste est vide</h3><p class="muted">Touche le ♥ d'un événement pour le mettre de côté. Il restera ici, enregistré sur cet appareil.</p></div>`;
+      root.innerHTML = `<div class="empty"><h3>${tr("wishlist.empty")}</h3><p class="muted">${tr("wishlist.emptyText")}</p></div>`;
       return;
     }
     const live = [];
@@ -616,39 +618,39 @@
       days.get(s.day).push(s);
     }
     const n = prefs.wish.length;
-    let html = `<p class="muted" style="margin-bottom:16px">${n} événement${n > 1 ? "s" : ""} mis de côté, du plus proche au plus lointain.</p>`;
+    let html = `<p class="muted" style="margin-bottom:16px">${tr("wishlist.count", { n })}</p>`;
     for (const day of [...days.keys()].sort()) {
       html += `<div class="day panel">${dayHead(esc(dayLabel(day)), `<p class="muted">${esc(fmtShort.format(asDate(day)))}</p>`)}${listOf(days.get(day))}</div>`;
     }
     const ongoing = live.filter((s) => s.e.ongoing).map((s) => ({ ...s, start: dayOf(s.e.start) }));
     if (ongoing.length) {
       ongoing.sort((a, b) => a.e.period.end.localeCompare(b.e.period.end));
-      html += `<div class="day panel">${dayHead("En ce moment", '<p class="muted">par date de fin</p>')}${listOf(ongoing)}</div>`;
+      html += `<div class="day panel">${dayHead(tr("agenda.ongoingTitle"), `<p class="muted">${tr("wishlist.byEnd")}</p>`)}${listOf(ongoing)}</div>`;
     }
     if (gone.length) {
       const rows = gone
         .sort((a, b) => b.start.localeCompare(a.start))
         .map((w) => `<div class="gone__row"><span><strong>${esc(w.title)}</strong><small>${esc(fmtShort.format(asDate(w.start)))}${w.venue ? " · " + esc(w.venue) : ""}</small></span>
-          <span class="linkrow">${w.url ? `<a class="btn btn--small" href="${esc(w.url)}" target="_blank" rel="noopener">Source ↗</a>` : ""}<button class="btn btn--small" type="button" data-wish="${esc(w.id)}">Retirer</button></span></div>`)
+          <span class="linkrow">${w.url ? `<a class="btn btn--small" href="${esc(w.url)}" target="_blank" rel="noopener">${tr("source.link")}</a>` : ""}<button class="btn btn--small" type="button" data-wish="${esc(w.id)}">${tr("wishlist.remove")}</button></span></div>`)
         .join("");
-      html += `<div class="day panel">${dayHead("Passés ou retirés", '<p class="muted">Ils ne sont plus dans les sources.</p>')}<div class="gone">${rows}</div></div>`;
+      html += `<div class="day panel">${dayHead(tr("wishlist.goneTitle"), `<p class="muted">${tr("wishlist.goneHint")}</p>`)}<div class="gone">${rows}</div></div>`;
     }
     root.innerHTML = html;
   }
 
   const emptyState = () =>
-    `<div class="empty"><h3>Rien ne correspond</h3><p class="muted">Essaie une période plus large, retire un filtre, ou revois les catégories masquées dans « Mes goûts ».</p></div>`;
+    `<div class="empty"><h3>${tr("empty.title")}</h3><p class="muted">${tr("empty.text")}</p></div>`;
 
   function renderSources(root) {
     const off = prefs.tastes.sourcesOff;
-    root.innerHTML = `<div class="day panel"><div class="day__head">${ICONS.nodes}<h2>Sources</h2><p class="muted">D'où viennent les événements. Masque celles qui ne t'intéressent pas.</p></div><div class="sources">${state.sources
+    root.innerHTML = `<div class="day panel"><div class="day__head">${ICONS.nodes}<h2>${tr("sources.title")}</h2><p class="muted">${tr("sources.hint")}</p></div><div class="sources">${state.sources
       .map((s) => {
         const down = !s.fetched;
         return `<article class="source${down ? " is-down" : ""}${off.includes(s.id) ? " is-off" : ""}">
           <h3><span>${esc(s.name)}</span><strong>${s.kept ?? 0}</strong></h3>
-          <p>${esc(s.kind)}${down ? ` · <span class="source__err">${esc(s.error || "indisponible")}</span>` : ` · ${s.fetched} relevés`}</p>
-          <div class="source__row"><a href="${esc(s.site)}" target="_blank" rel="noopener">Voir le site</a>
-          <button class="btn btn--small" type="button" data-source="${s.id}" aria-pressed="${!off.includes(s.id)}">${off.includes(s.id) ? "Masquée" : "Affichée"}</button></div>
+          <p>${esc(s.kind)}${down ? ` · <span class="source__err">${esc(s.error || tr("sources.unavailable"))}</span>` : ` · ${tr("sources.fetched", { n: s.fetched })}`}</p>
+          <div class="source__row"><a href="${esc(s.site)}" target="_blank" rel="noopener">${tr("sources.site")}</a>
+          <button class="btn btn--small" type="button" data-source="${s.id}" aria-pressed="${!off.includes(s.id)}">${off.includes(s.id) ? tr("sources.hidden") : tr("sources.shown")}</button></div>
         </article>`;
       })
       .join("")}</div></div>`;
@@ -657,18 +659,18 @@
   function renderStatus() {
     const el = $("#status");
     if (!state.generatedAt) {
-      el.textContent = state.refreshing ? "Premier passage sur les sources…" : "Aucune donnée";
+      el.textContent = state.refreshing ? tr("agenda.firstRun") : tr("status.none");
       return;
     }
     const live = state.sources.filter((s) => s.fetched).length;
     // offline, the service worker returns the last agenda received: say so, and do not offer to refresh
     if (state.offline) {
-      el.innerHTML = `<span>Hors connexion · ${state.events.length} événements · agenda mis à jour ${esc(ago(state.generatedAt))}</span>
-        <button type="button" data-action="reload">Réessayer</button>`;
+      el.innerHTML = `<span>${esc(tr("status.offline", { n: state.events.length, ago: ago(state.generatedAt) }))}</span>
+        <button type="button" data-action="reload">${tr("status.retry")}</button>`;
       return;
     }
-    el.innerHTML = `<span>${state.events.length} événements · ${live} sources actives sur ${state.sources.length} · mis à jour ${esc(ago(state.generatedAt))}</span>
-      <button type="button" id="refreshBtn" ${state.refreshing ? "disabled" : ""}>${state.refreshing ? "Actualisation…" : "Actualiser"}</button>`;
+    el.innerHTML = `<span>${esc(tr("status.ok", { n: state.events.length, live, total: state.sources.length, ago: ago(state.generatedAt) }))}</span>
+      <button type="button" id="refreshBtn" ${state.refreshing ? "disabled" : ""}>${state.refreshing ? tr("status.refreshing") : tr("status.refresh")}</button>`;
   }
 
   function render() {
@@ -716,12 +718,12 @@
       from = compact(e.period ? e.period.start : slot.day);
       to = compact(addDays(e.period ? e.period.end : slot.day, 1)); // end excluded
     }
-    const priceText = e.free ? "Gratuit" : e.priceLibre ? "Prix libre" : e.price || "";
+    const priceText = e.free ? tr("price.free") : e.priceLibre ? tr("price.pwyw") : e.price || "";
     const text = (e.description || "").replace(/\s+/g, " ").trim();
     const details = [
-      guessed ? "Heure de fin non indiquée par la source : une heure mise par défaut." : "",
+      guessed ? tr("cal.guessed") : "",
       priceText,
-      e.booking ? "Sur inscription ou réservation." : "",
+      e.booking ? tr("cal.booking") : "",
       text.length > 500 ? `${text.slice(0, 500)}…` : text,
       e.url,
     ].filter(Boolean).join("\n\n");
@@ -761,9 +763,9 @@
   // "À propos" block of the sheet (redrawn when the full description arrives)
   function aboutHtml(e) {
     const about = (e.description || "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
-    if (!about.length) return `<p class="desc muted">La source ne donne pas de présentation pour cet événement.</p>`;
+    if (!about.length) return `<p class="desc muted">${tr("sheet.noAbout")}</p>`;
     const long = about.join(" ").length > 420;
-    return `<div class="desc${long ? " is-clamped" : ""}" id="about">${about.map((p) => `<p>${esc(p)}</p>`).join("")}</div>${long ? `<button class="more-link" type="button" data-action="more" aria-expanded="false">Lire la suite</button>` : ""}`;
+    return `<div class="desc${long ? " is-clamped" : ""}" id="about">${about.map((p) => `<p>${esc(p)}</p>`).join("")}</div>${long ? `<button class="more-link" type="button" data-action="more" aria-expanded="false">${tr("sheet.readMore")}</button>` : ""}`;
   }
 
   function openEvent(id, start) {
@@ -787,29 +789,29 @@
     state.open = { e, slot, mode: null };
     const sheet = $("#eventSheet");
     const dates = [{ start: e.start }, ...e.occurrences].filter((o) => o.start !== slot.start).slice(0, 12);
-    const when = e.ongoing && slot.start.length <= 10 ? `Jusqu'au ${fmtLong.format(asDate(e.period.end))}` : `${dayLabel(slot.day)} · ${whenLabel(slot)}`;
+    const when = e.ongoing && slot.start.length <= 10 ? tr("sheet.until", { d: fmtLong.format(asDate(e.period.end)) }) : `${dayLabel(slot.day)} · ${whenLabel(slot)}`;
     const byKind = (k) => e.categories.filter((c) => cat(c).kind === k).map((c) => cat(c).label);
     const fact = (ico, main, sub = "") => `<div class="fact">${ico}<div>${main}${sub ? `<small>${sub}</small>` : ""}</div></div>`;
-    const priceText = e.free ? "Gratuit" : e.priceLibre ? "Prix libre" : e.price || "";
-    const modes = [["walking", "À pied"], ["bicycling", "À vélo"], ["driving", "En voiture"]];
+    const priceText = e.free ? tr("price.free") : e.priceLibre ? tr("price.pwyw") : e.price || "";
+    const modes = [["walking", tr("sheet.walk")], ["bicycling", tr("sheet.bike")], ["driving", tr("sheet.drive")]];
     const go = e.precise
       ? `<div class="trip" id="trip"></div>
-        <p class="modes">Autres itinéraires Google Maps : ${modes.map(([m, label]) => `<a target="_blank" rel="noopener" href="${esc(gmaps(e, m))}">${label}</a>`).join(" · ")}</p>`
-      : `<div class="trip"><p class="trip__note" style="margin:0">La source ne donne pas d'adresse assez précise pour ce lieu${e.city ? ` (seulement « ${esc(e.venue || e.city)} »)` : ""}. Plutôt que de t'envoyer au centre de la commune, aucun itinéraire n'est proposé : l'adresse exacte est sur la page d'origine.</p></div>`;
+        <p class="modes">${tr("sheet.otherRoutes")} ${modes.map(([m, label]) => `<a target="_blank" rel="noopener" href="${esc(gmaps(e, m))}">${label}</a>`).join(" · ")}</p>`
+      : `<div class="trip"><p class="trip__note" style="margin:0">${esc(tr("sheet.noPrecise", { only: e.city ? tr("sheet.only", { name: e.venue || e.city }) : "" }))}</p></div>`;
     const entry = calendarEntry(slot);
     const agenda = entry
-      ? `<h3>Ajouter à mon agenda</h3>
+      ? `<h3>${tr("sheet.addAgenda")}</h3>
           <div class="linkrow">
-            <a class="btn btn--small" target="_blank" rel="noopener" href="${esc(googleCalendar(entry))}">${ICONS.calendar} Google Agenda</a>
-            <button class="btn btn--small" type="button" data-action="ics">${ICONS.calendar} Autre agenda (.ics)</button>
+            <a class="btn btn--small" target="_blank" rel="noopener" href="${esc(googleCalendar(entry))}">${ICONS.calendar} ${tr("sheet.googleCal")}</a>
+            <button class="btn btn--small" type="button" data-action="ics">${ICONS.calendar} ${tr("sheet.otherCal")}</button>
           </div>
-          ${entry.timed ? "" : `<p class="modes">${e.period ? "Pas d'horaire précis dans la source : toute la période est inscrite, en journées entières." : "Pas d'heure dans la source : l'événement est inscrit sur la journée entière."}</p>`}`
+          ${entry.timed ? "" : `<p class="modes">${e.period ? tr("sheet.noTimePeriod") : tr("sheet.noTimeDay")}</p>`}`
       : "";
     sheet.innerHTML = `
       <div class="modal__scroll">
         <header class="modal__hero" data-c="${hueOf(e)}">
           ${e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer">` : ""}
-          <form method="dialog"><button class="icon-btn modal__close" aria-label="Fermer">✕</button></form>
+          <form method="dialog"><button class="icon-btn modal__close" aria-label="${tr("sheet.close")}">✕</button></form>
           <div class="modal__head">
             <p class="modal__when">${e.status ? `<span class="tag tag--status">${esc(e.status)}</span> ` : ""}${esc(when)}</p>
             <h2 class="modal__title" id="sheetTitle">${esc(e.title)}</h2>
@@ -822,32 +824,32 @@
           </div>
 
           <div class="facts facts--grid">
-            ${fact(ICONS.pin, esc(e.venue || e.city || "Lieu non précisé par la source"), esc(e.address || (e.venue ? e.city : "") || ""))}
-            ${fact(ICONS.euro, priceText ? esc(priceText) : "Tarif non indiqué", e.free && e.price && !/gratuit/i.test(e.price) ? esc(e.price) : "")}
-            ${e.ageMin != null ? fact(ICONS.age, `À partir de ${e.ageMin} an${e.ageMin > 1 ? "s" : ""}`) : byKind("public").length ? fact(ICONS.age, esc(byKind("public").join(", "))) : ""}
-            ${e.booking ? fact(ICONS.ticket, "Sur inscription ou réservation", "À faire sur la page d'origine.") : ""}
-            ${e.stop ? fact(ICONS.bus, `Arrêt ${esc(e.stop.name)} · ${e.stop.distance} m`, e.stop.lines.map((l) => `<span class="line" style="--line:${esc(l.color)}">${esc(l.name)}</span>`).join("")) : ""}
+            ${fact(ICONS.pin, esc(e.venue || e.city || tr("sheet.venueUnknown")), esc(e.address || (e.venue ? e.city : "") || ""))}
+            ${fact(ICONS.euro, priceText ? esc(priceText) : tr("sheet.priceUnknown"), e.free && e.price && !/gratuit/i.test(e.price) ? esc(e.price) : "")}
+            ${e.ageMin != null ? fact(ICONS.age, tr("sheet.fromAge", { n: e.ageMin })) : byKind("public").length ? fact(ICONS.age, esc(byKind("public").join(", "))) : ""}
+            ${e.booking ? fact(ICONS.ticket, tr("sheet.bookingTitle"), tr("sheet.bookingText")) : ""}
+            ${e.stop ? fact(ICONS.bus, esc(tr("sheet.stop", { name: e.stop.name, d: e.stop.distance })), e.stop.lines.map((l) => `<span class="line" style="--line:${esc(l.color)}">${esc(l.name)}</span>`).join("")) : ""}
           </div>
 
-          <h3>À propos</h3>
+          <h3>${tr("sheet.about")}</h3>
           <div id="aboutBox">${aboutHtml(e)}</div>
 
-          ${dates.length ? `<h3>Autres dates</h3><div class="dates">${dates.map((o) => `<span class="tag">${esc(fmtShort.format(asDate(o.start)))}${hour(o.start) ? " · " + hour(o.start) : ""}</span>`).join("")}</div>` : ""}
+          ${dates.length ? `<h3>${tr("sheet.otherDates")}</h3><div class="dates">${dates.map((o) => `<span class="tag">${esc(fmtShort.format(asDate(o.start)))}${hour(o.start) ? " · " + hour(o.start) : ""}</span>`).join("")}</div>` : ""}
 
           ${agenda}
 
-          <h3>S'y rendre</h3>
+          <h3>${tr("sheet.getThere")}</h3>
           ${go}
           ${checkinBlock(e, slot)}
 
-          ${e.sources.length > 1 ? `<h3>Annoncé par</h3><p class="modes">${e.sources.map((src) => `<a target="_blank" rel="noopener" href="${esc(src.url)}">${esc(src.name)}</a>`).join(" · ")}</p>` : ""}
+          ${e.sources.length > 1 ? `<h3>${tr("sheet.announcedBy")}</h3><p class="modes">${e.sources.map((src) => `<a target="_blank" rel="noopener" href="${esc(src.url)}">${esc(src.name)}</a>`).join(" · ")}</p>` : ""}
         </div>
       </div>
       <footer class="modal__actions">
         ${wishButton(e, "act wishbtn")}
-        ${e.precise ? `<a class="act act--main" target="_blank" rel="noopener" href="${esc(gmaps(e, "transit"))}"><span class="act__ico">${ICONS.route}</span><span>Itinéraire</span></a>` : ""}
-        <a class="act${e.precise ? "" : " act--main"}" target="_blank" rel="noopener" href="${esc(e.url)}"><span class="act__ico">${ICONS.out}</span><span>${e.booking ? "Réserver" : "Voir la source"}</span></a>
-        <button class="act" type="button" data-action="share"><span class="act__ico">${ICONS.share}</span><span>Partager</span></button>
+        ${e.precise ? `<a class="act act--main" target="_blank" rel="noopener" href="${esc(gmaps(e, "transit"))}"><span class="act__ico">${ICONS.route}</span><span>${tr("sheet.route")}</span></a>` : ""}
+        <a class="act${e.precise ? "" : " act--main"}" target="_blank" rel="noopener" href="${esc(e.url)}"><span class="act__ico">${ICONS.out}</span><span>${e.booking ? tr("sheet.book") : tr("sheet.viewSource")}</span></a>
+        <button class="act" type="button" data-action="share"><span class="act__ico">${ICONS.share}</span><span>${tr("sheet.share")}</span></button>
       </footer>`;
     if (!sheet.open) sheet.showModal();
     $(".modal__scroll", sheet).scrollTop = 0;
@@ -860,24 +862,24 @@
     const { e, slot } = state.open;
     const o = origin();
     if (!e.precise || e.lat == null) {
-      box.innerHTML = `<p class="trip__note">Ce lieu n'a pas d'adresse précise dans la source : le trajet Divia ne peut pas être calculé. Google Maps cherchera le lieu par son nom.</p>`;
+      box.innerHTML = `<p class="trip__note">${tr("trip.noPrecise")}</p>`;
       return;
     }
     if (!o) {
-      box.innerHTML = `<p>Indique d'où tu pars pour voir le trajet en bus ou en tram, avec les prochains passages.</p>
-        <div class="linkrow" style="margin-top:10px"><button class="btn btn--green btn--small" type="button" data-action="origin">Définir mon point de départ</button></div>`;
+      box.innerHTML = `<p>${tr("trip.needOrigin")}</p>
+        <div class="linkrow" style="margin-top:10px"><button class="btn btn--green btn--small" type="button" data-action="origin">${tr("controls.setOrigin")}</button></div>`;
       return;
     }
     const future = slot.start.length > 10 && minutesBetween(nowParis(), slot.start) > 25;
     if (!state.open.mode) state.open.mode = future ? "arrive" : "now";
     const mode = state.open.mode;
     const modes = future
-      ? `<div class="trip__modes"><button type="button" data-trip="arrive" aria-pressed="${mode === "arrive"}">Arriver pour ${hour(slot.start)}</button><button type="button" data-trip="now" aria-pressed="${mode === "now"}">Partir maintenant</button></div>`
+      ? `<div class="trip__modes"><button type="button" data-trip="arrive" aria-pressed="${mode === "arrive"}">${tr("trip.arriveBy", { h: hour(slot.start) })}</button><button type="button" data-trip="now" aria-pressed="${mode === "now"}">${tr("trip.leaveNow")}</button></div>`
       : "";
     const from = prefs.places.length > 1 && !state.temp && !(prefs.useGps && state.gps)
-      ? `<div class="trip__from"><span class="muted">Depuis</span>${prefs.places.map((p) => `<button type="button" class="chip" data-place="${esc(p.id)}" aria-pressed="${activePlace()?.id === p.id}">${esc(p.name)}</button>`).join("")}</div>`
+      ? `<div class="trip__from"><span class="muted">${tr("trip.from")}</span>${prefs.places.map((p) => `<button type="button" class="chip" data-place="${esc(p.id)}" aria-pressed="${activePlace()?.id === p.id}">${esc(p.name)}</button>`).join("")}</div>`
       : "";
-    box.innerHTML = `${from}<div class="compare" id="compare"><p class="trip__note">Comparaison des trajets…</p></div>${modes}<p class="trip__note">Calcul du trajet Divia…</p>`;
+    box.innerHTML = `${from}<div class="compare" id="compare"><p class="trip__note">${tr("trip.comparing")}</p></div>${modes}<p class="trip__note">${tr("trip.computing")}</p>`;
     loadCompare(o, e);
     const q = new URLSearchParams({ from: `${o.lat},${o.lng}`, to: `${e.lat},${e.lng}` });
     if (mode === "arrive") q.set("arriveBy", slot.start);
@@ -885,9 +887,9 @@
     try {
       const res = await fetch(`/api/route?${q}`);
       r = await res.json();
-      if (!res.ok) throw new Error(r.error || "erreur");
+      if (!res.ok) throw new Error(r.error || tr("trip.error"));
     } catch (err) {
-      box.innerHTML = `${from}${$("#compare")?.outerHTML || ""}${modes}<p class="trip__note">Le réseau Divia n'a pas répondu (${esc(err.message)}). Les liens Google Maps restent utilisables.</p>`;
+      box.innerHTML = `${from}${$("#compare")?.outerHTML || ""}${modes}<p class="trip__note">${esc(tr("trip.noAnswer", { msg: err.message }))}</p>`;
       return;
     }
     if (state.open?.e !== e) return; // another sheet was opened in the meantime
@@ -895,28 +897,27 @@
     const options = r.options
       .map((op) => {
         const legs = op.legs
-          .map((l, i) => `${i ? `<li class="walk"><time></time><span>Correspondance à ${esc(l.from)}</span></li>` : ""}
-            <li><time>${l.dep}</time><span><span class="line" style="--line:${esc(l.line.color)}">${esc(l.line.name)}</span>${esc(l.from)} → ${esc(l.to)} <span class="muted">· dir. ${esc(l.headsign)} · ${l.stops} arrêt${l.stops > 1 ? "s" : ""}</span></span></li>`)
+          .map((l, i) => `${i ? `<li class="walk"><time></time><span>${esc(tr("trip.transfer", { name: l.from }))}</span></li>` : ""}
+            <li><time>${l.dep}</time><span><span class="line" style="--line:${esc(l.line.color)}">${esc(l.line.name)}</span>${esc(l.from)} → ${esc(l.to)} <span class="muted">${esc(tr("trip.legMeta", { head: l.headsign, n: l.stops }))}</span></span></li>`)
           .join("");
-        const rt = op.realtime ? ` <span class="rt">temps réel${op.delayMin > 0 ? ` · +${op.delayMin} min` : ""}</span>` : "";
-        const head = r.mode === "now" ? `Dans ${op.inMin} min à l'arrêt${rt}` : `Pars à ${op.leaveAt}`;
+        const rt = op.realtime ? ` <span class="rt">${tr("trip.realtime")}${op.delayMin > 0 ? ` · +${op.delayMin} min` : ""}</span>` : "";
+        const head = r.mode === "now" ? tr("trip.headNow", { n: op.inMin, rt }) : tr("trip.headLeave", { h: op.leaveAt });
         return `<div class="option">
-          <div class="option__head"><span>${head}</span><span>${op.duration} min · arrivée ${op.arrive}</span></div>
+          <div class="option__head"><span>${head}</span><span>${tr("trip.duration", { n: op.duration, arrive: op.arrive })}</span></div>
           <ol class="steps">
-            <li class="walk"><time>${op.leaveAt}</time><span>${op.walkToStop} m à pied jusqu'à ${esc(op.legs[0].from)}</span></li>
+            <li class="walk"><time>${op.leaveAt}</time><span>${esc(tr("trip.walkTo", { m: op.walkToStop, name: op.legs[0].from }))}</span></li>
             ${legs}
-            <li class="walk"><time>${op.arrive}</time><span>${op.walkFromStop} m à pied jusqu'au lieu</span></li>
+            <li class="walk"><time>${op.arrive}</time><span>${tr("trip.walkFrom", { m: op.walkFromStop })}</span></li>
           </ol></div>`;
       })
       .join("");
 
-    const walkNote = false ? `<p class="trip__note">${ICONS.walk} À pied : ${r.walk.minutes} min environ (${km(r.walk.meters / 1000)}).</p>` : "";
     let body;
     if (options) body = options;
-    else if (!r.covered) body = `<p class="trip__note">Les horaires Divia de cette date ne sont pas encore publiés. Voici les arrêts les plus proches du lieu.</p>${stopsList(r.stopsTo)}`;
-    else body = `<p class="trip__note">Pas de bus ni de tram trouvé ${r.mode === "arriveBy" ? "pour arriver à cette heure" : "dans l'heure et demie qui vient"} (service terminé, ou plus d'une correspondance). Arrêts proches du lieu :</p>${stopsList(r.stopsTo)}`;
-    const foot = r.mode === "arriveBy" ? "Horaires théoriques Divia, avec 5 min de marge avant le début." : "Prochains passages Divia ; « temps réel » quand le véhicule est suivi.";
-    box.innerHTML = `${from}${$("#compare")?.outerHTML || ""}${modes}${body}${walkNote}<p class="trip__note">${foot} Départ : ${esc(o.label)}.</p>`;
+    else if (!r.covered) body = `<p class="trip__note">${tr("trip.notCovered")}</p>${stopsList(r.stopsTo)}`;
+    else body = `<p class="trip__note">${tr("trip.none", { when: tr(r.mode === "arriveBy" ? "trip.noneArrive" : "trip.noneNow") })}</p>${stopsList(r.stopsTo)}`;
+    const foot = tr(r.mode === "arriveBy" ? "trip.footArrive" : "trip.footNow");
+    box.innerHTML = `${from}${$("#compare")?.outerHTML || ""}${modes}${body}<p class="trip__note">${esc(tr("trip.foot", { foot, label: o.label }))}</p>`;
   }
 
   // On foot, by bike, by car on the real street network (OpenStreetMap). A mode without an answer is
@@ -936,7 +937,7 @@
     const ok = (r?.modes || []).filter((m) => m.ok);
     box.innerHTML = ok
       .map((m) => {
-        const cost = (m.costs || []).map((c) => ` · <span title="${esc(c.detail)}">${c.value.toFixed(2).replace(".", ",")} ${c.unit}</span>`).join("");
+        const cost = (m.costs || []).map((c) => ` · <span title="${esc(c.detail)}">${num2(c.value)} ${c.unit}</span>`).join("");
         return `<div class="compare__m"><small>${esc(m.label)}</small><b>${m.minutes} min</b><span class="muted">${km(m.meters / 1000)}${cost}</span></div>`;
       })
       .join("");
@@ -945,7 +946,7 @@
   const stopsList = (stops) =>
     stops.length
       ? `<div class="stops">${stops.map((s) => `<div>${esc(s.name)} <span class="muted">· ${s.distance} m</span> ${s.lines.map((l) => `<span class="line" style="--line:${esc(l.color)}">${esc(l.name)}</span>`).join("")}</div>`).join("")}</div>`
-      : `<p class="trip__note">Aucun arrêt Divia à moins de 600 m.</p>`;
+      : `<p class="trip__note">${tr("trip.noStop")}</p>`;
 
   // ---------- "My tastes" panel ----------
   function renderTastes() {
@@ -953,32 +954,32 @@
     const sortKey = (c) => {
       const v = t.cats[c.id] || 0;
       const b = (val, label) => `<button type="button" data-taste="${c.id}" data-v="${val}" aria-pressed="${v === val}">${label}</button>`;
-      return `<div class="taste" data-c="${look(c.id)[0]}"><span class="taste__name"><i></i>${esc(c.label)}</span><span class="tri">${b(1, "♥ J'aime")}${b(0, "Neutre")}${b(-1, "Masquer")}</span></div>`;
+      return `<div class="taste" data-c="${look(c.id)[0]}"><span class="taste__name"><i></i>${esc(c.label)}</span><span class="tri">${b(1, tr("tastes.love"))}${b(0, tr("tastes.neutral"))}${b(-1, tr("tastes.hide"))}</span></div>`;
     };
-    const words = (list, key) => (list.length ? list.map((w, i) => `<span class="word">${esc(w)}<button type="button" data-unword="${key}" data-i="${i}" aria-label="Retirer ${esc(w)}">✕</button></span>`).join("") : '<span class="muted">Aucun pour l\'instant.</span>');
+    const words = (list, key) => (list.length ? list.map((w, i) => `<span class="word">${esc(w)}<button type="button" data-unword="${key}" data-i="${i}" aria-label="${esc(tr("tastes.removeWord", { w }))}">✕</button></span>`).join("") : `<span class="muted">${tr("tastes.noWord")}</span>`);
     const tg = state.toggles;
     $("#tastesBody").innerHTML = `
-      <h3>Filtres rapides</h3>
+      <h3>${tr("tastes.quick")}</h3>
       <div class="toggles">
-        <button class="toggle" type="button" data-toggle="free" aria-pressed="${tg.free}">Gratuit</button>
-        <button class="toggle" type="button" data-toggle="tram" aria-pressed="${tg.tram}">Tram à côté</button>
+        <button class="toggle" type="button" data-toggle="free" aria-pressed="${tg.free}">${tr("price.free")}</button>
+        <button class="toggle" type="button" data-toggle="tram" aria-pressed="${tg.tram}">${tr("tastes.tram")}</button>
       </div>
-      <h3>Catégories</h3>
-      <p class="note" style="margin:0 0 8px">Ce que tu aimes passe devant et reçoit l'étiquette « Pour toi ». Ce que tu masques disparaît partout.</p>
+      <h3>${tr("tastes.categories")}</h3>
+      <p class="note" style="margin:0 0 8px">${tr("tastes.categoriesHint")}</p>
       ${KINDS.map((k) => `<p class="taste__group"><strong>${k.label}</strong> ${k.hint}</p>${state.categories.filter((c) => c.kind === k.id).map(sortKey).join("")}`).join("")}
-      <h3>Mots-clés que j'aime</h3>
-      <form class="field" data-words="like"><input type="text" placeholder="reforestation, jazz, Lentillères… puis Entrée" aria-label="Ajouter un mot-clé aimé"></form>
+      <h3>${tr("tastes.likeTitle")}</h3>
+      <form class="field" data-words="like"><input type="text" placeholder="${tr("tastes.likePlaceholder")}" aria-label="${tr("tastes.likeLabel")}"></form>
       <div class="words" style="margin-top:8px">${words(t.like, "like")}</div>
-      <h3>Mots-clés à éviter</h3>
-      <form class="field" data-words="block"><input type="text" placeholder="karaoké, afterwork… puis Entrée" aria-label="Ajouter un mot-clé à éviter"></form>
+      <h3>${tr("tastes.blockTitle")}</h3>
+      <form class="field" data-words="block"><input type="text" placeholder="${tr("tastes.blockPlaceholder")}" aria-label="${tr("tastes.blockLabel")}"></form>
       <div class="words" style="margin-top:8px">${words(t.block, "block")}</div>
-      <h3>Moments préférés</h3>
+      <h3>${tr("tastes.moments")}</h3>
       <div class="toggles">${MOMENTS.map((m) => `<button class="toggle" type="button" data-moment="${m.id}" aria-pressed="${t.moments.includes(m.id)}">${m.label}</button>`).join("")}</div>
-      <h3>Rayon « près de moi »</h3>
-      <div class="range"><input type="range" id="maxKm" min="1" max="20" step="1" value="${t.maxKm}" aria-label="Rayon en kilomètres"><strong id="maxKmOut">${t.maxKm} km</strong></div>
-      <h3>Sources</h3>
-      <p class="note" style="margin:0">${t.sourcesOff.length ? `${t.sourcesOff.length} source(s) masquée(s).` : "Toutes les sources sont affichées."} Le réglage se fait dans l'onglet « Sources ».</p>
-      <div class="linkrow" style="margin-top:26px"><button class="btn btn--small" type="button" data-action="resetTastes">Tout remettre à zéro</button></div>`;
+      <h3>${tr("tastes.radius")}</h3>
+      <div class="range"><input type="range" id="maxKm" min="1" max="20" step="1" value="${t.maxKm}" aria-label="${tr("tastes.radiusLabel")}"><strong id="maxKmOut">${t.maxKm} km</strong></div>
+      <h3>${tr("tastes.sources")}</h3>
+      <p class="note" style="margin:0">${t.sourcesOff.length ? tr("tastes.sourcesOff", { n: t.sourcesOff.length }) : tr("tastes.sourcesAll")} ${tr("tastes.sourcesTab")}</p>
+      <div class="linkrow" style="margin-top:26px"><button class="btn btn--small" type="button" data-action="resetTastes">${tr("tastes.reset")}</button></div>`;
   }
 
   // ---------- "Where are you leaving from?" panel ----------
@@ -987,28 +988,28 @@
     const rows = prefs.places
       .map((p) => {
         const on = active && active.id === p.id;
-        return `<div class="place${on ? " is-on" : ""}"><button class="place__pick" type="button" data-place="${esc(p.id)}" aria-pressed="${!!on}">${ICONS.pin}<span><b>${esc(p.name)}</b><small>${esc(p.label)}</small></span></button><button class="btn btn--small" type="button" data-forget="${esc(p.id)}" aria-label="Oublier ${esc(p.name)}">Oublier</button></div>`;
+        return `<div class="place${on ? " is-on" : ""}"><button class="place__pick" type="button" data-place="${esc(p.id)}" aria-pressed="${!!on}">${ICONS.pin}<span><b>${esc(p.name)}</b><small>${esc(p.label)}</small></span></button><button class="btn btn--small" type="button" data-forget="${esc(p.id)}" aria-label="${esc(tr("origin.forgetLabel", { name: p.name }))}">${tr("origin.forget")}</button></div>`;
       })
       .join("");
     const car = prefs.car || {};
     $("#originBody").innerHTML = `<div class="stack">
       ${rows ? `<div class="places">${rows}</div>` : ""}
       <div class="field">
-        <label for="placeName"><strong>${rows ? "Ajouter un lieu" : "Ton premier lieu"}</strong></label>
-        <input id="placeName" type="text" placeholder="${rows ? "Travail, Atelier…" : "Maison"}" maxlength="30" aria-label="Nom du lieu">
-        <input id="addr" type="search" placeholder="12 rue de la Liberté, Dijon" autocomplete="street-address" aria-label="Adresse du lieu" style="margin-top:8px">
+        <label for="placeName"><strong>${rows ? tr("origin.addPlace") : tr("origin.firstPlace")}</strong></label>
+        <input id="placeName" type="text" placeholder="${rows ? tr("origin.namePlaceholderMore") : tr("origin.namePlaceholderFirst")}" maxlength="30" aria-label="${tr("origin.nameLabel")}">
+        <input id="addr" type="search" placeholder="${tr("origin.addrPlaceholder")}" autocomplete="street-address" aria-label="${tr("origin.addrLabel")}" style="margin-top:8px">
         <ul class="suggestions" id="addrList"></ul>
-        <p class="note">Donne un nom puis choisis l'adresse. Les lieux restent sur cet appareil ; une adresse n'est envoyée que pour calculer un trajet.</p>
+        <p class="note">${tr("origin.note")}</p>
       </div>
       <div class="linkrow">
-        <button class="btn btn--green" type="button" data-action="gps">${ICONS.pin} Utiliser ma position GPS</button>
+        <button class="btn btn--green" type="button" data-action="gps">${ICONS.pin} ${tr("origin.useGps")}</button>
       </div>
-      ${state.gps ? `<p class="note">Position GPS : ${esc(state.gps.label)}${prefs.useGps ? " (utilisée comme départ)" : ""}.</p>` : ""}
-      <details class="car"${car.conso ? " open" : ""}><summary><strong>Ma voiture</strong> <span class="muted">(facultatif, pour le coût en essence)</span></summary>
+      ${state.gps ? `<p class="note">${esc(tr("origin.gps", { label: state.gps.label }))}${prefs.useGps ? tr("origin.gpsUsed") : ""}.</p>` : ""}
+      <details class="car"${car.conso ? " open" : ""}><summary><strong>${tr("origin.car")}</strong> <span class="muted">${tr("origin.carOptional")}</span></summary>
         <form class="car__row" data-car>
-          <label>Conso <input name="conso" type="text" inputmode="decimal" value="${car.conso || ""}" placeholder="6,5"> L/100 km</label>
-          <label>Prix <input name="prix" type="text" inputmode="decimal" value="${car.prix || ""}" placeholder="1,85"> €/L</label>
-          <button class="btn btn--small" type="submit">Enregistrer</button>
+          <label>${tr("origin.consumption")} <input name="conso" type="text" inputmode="decimal" value="${car.conso || ""}" placeholder="6,5"> L/100 km</label>
+          <label>${tr("origin.price")} <input name="prix" type="text" inputmode="decimal" value="${car.prix || ""}" placeholder="1,85"> €/L</label>
+          <button class="btn btn--small" type="submit">${tr("origin.save")}</button>
         </form>
       </details>
       ${message ? `<p class="note" role="alert">${esc(message)}</p>` : ""}
@@ -1017,7 +1018,7 @@
 
   function setAddress(place) {
     const typed = ($("#placeName")?.value || "").trim();
-    const name = typed || (prefs.places.length ? `Lieu ${prefs.places.length + 1}` : "Maison");
+    const name = typed || (prefs.places.length ? tr("origin.defaultName", { n: prefs.places.length + 1 }) : tr("origin.homeName"));
     const id = `${fold(name).replace(/[^a-z0-9]+/g, "-") || "lieu"}-${Date.now().toString(36)}`;
     prefs.places.push({ id, name, label: place.label, lat: place.lat, lng: place.lng });
     prefs.placeId = id;
@@ -1038,13 +1039,13 @@
   }
 
   function locate({ silent = false } = {}) {
-    if (!navigator.geolocation) return renderOrigin("Ce navigateur ne donne pas accès à la position.");
+    if (!navigator.geolocation) return renderOrigin(tr("origin.noGeo"));
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
-        const p = { lat: pos.coords.latitude, lng: pos.coords.longitude, label: "ma position" };
+        const p = { lat: pos.coords.latitude, lng: pos.coords.longitude, label: tr("origin.myPosition") };
         try {
           const r = await (await fetch(`/api/reverse?at=${p.lat},${p.lng}`)).json();
-          if (r.label) p.label = `ma position (${r.label})`;
+          if (r.label) p.label = tr("origin.myPositionAt", { label: r.label });
         } catch {
           /* the label stays "my position" */
         }
@@ -1055,7 +1056,7 @@
         afterOriginChange();
       },
       (err) => {
-        if (!silent) renderOrigin(err.code === 1 ? "Accès à la position refusé : autorise-le dans le navigateur, ou saisis une adresse." : "Position introuvable pour l'instant. Réessaie ou saisis une adresse.");
+        if (!silent) renderOrigin(tr(err.code === 1 ? "origin.denied" : "origin.notFound"));
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
     );
@@ -1072,10 +1073,10 @@
     try {
       const found = await (await fetch(`/api/geocode?q=${encodeURIComponent(q)}`)).json();
       list._found = found;
-      list.innerHTML = found.map((f, i) => `<li><button type="button" data-addr="${i}">${esc(f.label)}</button></li>`).join("") || '<li><button type="button" disabled>Aucune adresse trouvée</button></li>';
+      list.innerHTML = found.map((f, i) => `<li><button type="button" data-addr="${i}">${esc(f.label)}</button></li>`).join("") || `<li><button type="button" disabled>${tr("origin.noAddress")}</button></li>`;
       return found;
     } catch {
-      list.innerHTML = '<li><button type="button" disabled>Recherche d\'adresse indisponible</button></li>';
+      list.innerHTML = `<li><button type="button" disabled>${tr("origin.searchDown")}</button></li>`;
       return [];
     }
   }
@@ -1109,7 +1110,7 @@
     const d = el.dataset;
     if (d.action === "more") {
       const open = $("#about").classList.toggle("is-clamped") === false;
-      el.textContent = open ? "Réduire" : "Lire la suite";
+      el.textContent = open ? tr("sheet.readLess") : tr("sheet.readMore");
       el.setAttribute("aria-expanded", String(open));
       return;
     }
@@ -1123,11 +1124,11 @@
       const label = el.querySelector("span:last-child");
       const done = (msg) => {
         label.textContent = msg;
-        setTimeout(() => (label.textContent = "Partager"), 1800);
+        setTimeout(() => (label.textContent = tr("sheet.share")), 1800);
       };
       // native share on mobile; elsewhere, the source link is copied
-      if (navigator.share) navigator.share({ title: e.title, text: `${e.title} — ${e.venue || e.city || "Dijon"}`, url: e.url }).catch(() => {});
-      else navigator.clipboard?.writeText(e.url).then(() => done("Lien copié"), () => done("Copie impossible"));
+      if (navigator.share) navigator.share({ title: e.title, text: `${e.title} — ${e.venue || e.city || tr("share.defaultWhere")}`, url: e.url }).catch(() => {});
+      else navigator.clipboard?.writeText(e.url).then(() => done(tr("sheet.copied")), () => done(tr("sheet.copyFail")));
       return;
     }
     if (d.wish) {
@@ -1178,7 +1179,7 @@
     else if (d.cat) state.cats.has(d.cat) ? state.cats.delete(d.cat) : state.cats.add(d.cat);
     else if (d.toggle) {
       if (d.toggle === "near" && !origin()) {
-        renderOrigin("Indique d'abord d'où tu pars pour filtrer par distance.");
+        renderOrigin(tr("origin.needFirst"));
         return $("#originSheet").showModal();
       }
       state.toggles[d.toggle] = !state.toggles[d.toggle];
@@ -1247,7 +1248,7 @@
       const priceValue = num(carForm.prix.value);
       prefs.car = consumption > 0 && priceValue > 0 ? { conso: consumption, prix: priceValue } : null;
       save();
-      return renderOrigin(prefs.car ? "Voiture enregistrée : le coût en essence s'affichera sur les trajets." : "Voiture effacée.");
+      return renderOrigin(tr(prefs.car ? "origin.carSaved" : "origin.carCleared"));
     }
     const form = ev.target.closest("form[data-words]");
     if (!form) return;
@@ -1276,7 +1277,7 @@
         save();
         if (!origin()) {
           render();
-          renderOrigin("Indique d'abord d'où tu pars pour filtrer par distance.");
+          renderOrigin(tr("origin.needFirst"));
           return $("#originSheet").showModal();
         }
       }
@@ -1348,9 +1349,18 @@
     css.addEventListener("error", scripts, { once: true });
     document.head.insertBefore(css, document.querySelector('link[href="css/style.css"]')); // style.css keeps the last word
   }
-  load()
+  // a language switch redraws what scripts build (agenda, open sheets, panels)
+  document.addEventListener("jcb:lang", () => {
+    if (!state.generatedAt) return;
+    render();
+    if ($("#tastesSheet").open) renderTastes();
+    if ($("#originSheet").open) renderOrigin();
+    if ($("#eventSheet").open && state.open) openEvent(state.open.e.id, state.open.slot.start);
+  });
+  (I.ready || Promise.resolve())
+    .then(load)
     .catch(() => {
-      $("#status").textContent = "Serveur injoignable : lance « npm start » dans le dossier du projet.";
+      $("#status").textContent = tr("status.down");
     })
     .finally(() => requestAnimationFrame(() => setTimeout(loadMap, 0)));
 })();

@@ -7,6 +7,13 @@
   if (!J || !window.L) return;
 
   const $ = (sel) => document.querySelector(sel);
+  // Interface texts: i18n/*.json, section "js" (see js/i18n.js).
+  const I = window.jcbI18n;
+  const tr = (key, vars) => I.t(`js.${key}`, vars);
+  const dtf = (opts) => {
+    const cache = {};
+    return { format: (d) => (cache[I.locale()] ||= new Intl.DateTimeFormat(I.locale(), opts)).format(d) };
+  };
   const DIJON = { lat: 47.322, lng: 5.0415 };
   const STEP = 30; // minutes per timeline notch
   const STEPS = 7 * 48; // seven days
@@ -16,8 +23,8 @@
   const dayOf = (s) => s.slice(0, 10);
   const addMin = (wall, n) => new Date(Date.parse(`${wall.padEnd(16, "T00:00")}:00Z`) + n * 60000).toISOString().slice(0, 16);
   const minutes = (a, b) => (Date.parse(`${b}:00Z`) - Date.parse(`${a}:00Z`)) / 60000;
-  const fmtDay = new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", timeZone: "UTC" });
-  const fmtDayLong = new Intl.DateTimeFormat("fr-FR", { weekday: "long", timeZone: "UTC" });
+  const fmtDay = dtf({ weekday: "short", day: "numeric", timeZone: "UTC" });
+  const fmtDayLong = dtf({ weekday: "long", timeZone: "UTC" });
   const asDate = (wall) => new Date(`${dayOf(wall)}T12:00:00Z`);
   const walk = (km) => Math.max(1, Math.round((km * 1.3 * 60) / 4.5));
 
@@ -39,7 +46,7 @@
     const header = document.createElement('div');
     header.className = 'change-log-header';
     const h3 = document.createElement('h3');
-    h3.textContent = `Historique : ${e.title}`;
+    h3.textContent = tr("ex.history", { title: e.title });
     header.append(h3);
     const closeBtn = document.createElement('button');
     closeBtn.className = 'change-log-close';
@@ -51,7 +58,7 @@
 
     const history = logs.get(e.id) || [];
     if (!history.length) {
-      history.push({ date: new Date().toISOString().split('T')[0], auteur: 'toi', action: 'Création' });
+      history.push({ date: new Date().toISOString().split('T')[0], auteur: tr("ex.you"), action: tr("ex.created") });
     }
 
     const list = document.createElement('ul');
@@ -87,15 +94,15 @@
   const cursor = () => (ui.step === 0 ? J.nowParis() : addMin(ui.base, ui.step * STEP));
 
   function cursorLabel() {
-    if (ui.step === 0) return "En ce moment";
+    if (ui.step === 0) return tr("ex.now");
     const t = cursor();
     const today = dayOf(J.nowParis());
     const h = +t.slice(11, 13);
-    const part = h < 6 ? "dans la nuit" : h < 12 ? "matin" : h < 18 ? "après-midi" : "soir";
-    if (dayOf(t) === today) return h < 6 ? "Cette nuit" : h < 12 ? "Ce matin" : h < 18 ? "Cet après-midi" : "Ce soir";
-    if (dayOf(t) === dayOf(addMin(today, 1440))) return `Demain ${part}`;
+    const part = tr(`ex.part.${h < 6 ? "night" : h < 12 ? "morning" : h < 18 ? "afternoon" : "evening"}`);
+    if (dayOf(t) === today) return tr(h < 6 ? "ex.thisNight" : h < 12 ? "ex.thisMorning" : h < 18 ? "ex.thisAfternoon" : "ex.thisEvening");
+    if (dayOf(t) === dayOf(addMin(today, 1440))) return tr("ex.tomorrowPart", { part });
     const name = fmtDayLong.format(asDate(t));
-    return `${name[0].toUpperCase()}${name.slice(1)} ${part}`;
+    return tr("ex.dayPart", { day: `${name[0].toUpperCase()}${name.slice(1)}`, part });
   }
 
   // What is running or starts in the window after the cursor.
@@ -134,13 +141,13 @@
   }
 
   function whenText(x, t) {
-    if (x.kind === "period") return { text: `Jusqu'au ${fmtDay.format(asDate(x.e.period.end))}`, live: false };
-    if (x.kind === "day") return { text: "Dans la journée", live: false };
-    if (x.kind === "long") return { text: "Sur plusieurs jours", live: false };
+    if (x.kind === "period") return { text: tr("ex.until", { d: fmtDay.format(asDate(x.e.period.end)) }), live: false };
+    if (x.kind === "day") return { text: tr("ex.allDay"), live: false };
+    if (x.kind === "long") return { text: tr("ex.severalDays"), live: false };
     const now = ui.step === 0;
-    if (x.live) return { text: now ? `En cours · jusqu'à ${J.hour(x.end)}` : `Commencé à ${J.hour(x.start)}`, live: now };
+    if (x.live) return { text: now ? tr("ex.liveUntil", { h: J.hour(x.end) }) : tr("ex.startedAt", { h: J.hour(x.start) }), live: now };
     const m = Math.round(minutes(t, x.start));
-    return { text: now && m < 60 ? `Dans ${m} min` : `À ${J.hour(x.start)}`, live: false };
+    return { text: now && m < 60 ? tr("ex.inMin", { n: m }) : tr("ex.at", { h: J.hour(x.start) }), live: false };
   }
 
   // ---------- Map ----------
@@ -343,8 +350,8 @@
     const cards = ui.items.map((x) => {
       const { e } = x;
       const w = whenText(x, t);
-      const where = e.venue || e.city || "Lieu non précisé";
-      const far = x.km != null ? ` · ${J.km(x.km)}${x.km < 2.5 ? ` · ${walk(x.km)} min à pied` : ""}` : e.precise || !(e.venue || e.city) ? "" : " · adresse imprécise";
+      const where = e.venue || e.city || tr("ex.venueUnknown");
+      const far = x.km != null ? ` · ${J.km(x.km)}${x.km < 2.5 ? tr("ex.walkMin", { n: walk(x.km) }) : ""}` : e.precise || !(e.venue || e.city) ? "" : tr("ex.imprecise");
       const img = e.image ? `<img src="${J.esc(e.image)}" alt="" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer">` : "";
       return `<article class="xcard${J.isWished(e) ? " is-wished" : ""}" data-id="${e.id}" data-c="${J.hueOf(e)}">
         <button class="xcard__main" type="button" data-id="${e.id}" data-start="${x.start || e.start}">
@@ -360,7 +367,7 @@
 
     // the last card invites moving forward in time
     const next = nextWindow();
-    if (next) cards.push(`<button class="xcard xcard--next" type="button" data-ex-step="${next.step}"><span class="xcard__next"><strong>${ui.items.length ? "Et ensuite ?" : "Rien dans ce créneau"}</strong><span>${J.esc(next.label)} · ${next.count} événement${next.count > 1 ? "s" : ""}</span><b aria-hidden="true">→</b></span></button>`);
+    if (next) cards.push(`<button class="xcard xcard--next" type="button" data-ex-step="${next.step}"><span class="xcard__next"><strong>${ui.items.length ? tr("ex.nextTitle") : tr("ex.nextNone")}</strong><span>${J.esc(next.label)} · ${tr("events", { n: next.count })}</span><b aria-hidden="true">→</b></span></button>`);
     box.innerHTML = cards.join("");
     box.dataset.sig = sig;
     if (had) box.scrollLeft = keep;
@@ -387,20 +394,20 @@
     const now = J.nowParis();
     const today = dayOf(now);
     const stepOf = (wall) => Math.round(minutes(ui.base, wall) / STEP);
-    const jumps = [{ label: "Maintenant", step: 0 }];
-    if (now.slice(11, 13) < "18") jumps.push({ label: "Ce soir", step: stepOf(`${today}T19:00`) });
+    const jumps = [{ label: tr("ex.jumpNow"), step: 0 }];
+    if (now.slice(11, 13) < "18") jumps.push({ label: tr("ex.jumpTonight"), step: stepOf(`${today}T19:00`) });
     const tomorrow = dayOf(addMin(today, 1440));
-    jumps.push({ label: "Demain", step: stepOf(`${tomorrow}T10:00`) }, { label: "Demain soir", step: stepOf(`${tomorrow}T19:00`) });
+    jumps.push({ label: tr("ex.jumpTomorrow"), step: stepOf(`${tomorrow}T10:00`) }, { label: tr("ex.jumpTomorrowEve"), step: stepOf(`${tomorrow}T19:00`) });
     // next Saturday, unless "tomorrow" already covers it
     for (let d = 2; d < 7; d++) {
       const day = dayOf(addMin(today, d * 1440));
-      if (asDate(day).getUTCDay() === 6) jumps.push({ label: "Samedi", step: stepOf(`${day}T14:00`) });
+      if (asDate(day).getUTCDay() === 6) jumps.push({ label: tr("ex.jumpSaturday"), step: stepOf(`${day}T14:00`) });
     }
     $("#exJumps").innerHTML =
       jumps.map((j) => `<button class="jump" type="button" data-ex-step="${j.step}" aria-pressed="${Math.abs(ui.step - j.step) < 2}">${j.label}</button>`).join("") +
       // the whole weekend is a range, not a moment: it opens the list filtered on it (handled by app.js)
-      `<button class="jump" type="button" data-range="we">Ce week-end</button>` +
-      `<button class="jump jump--toggle" type="button" data-ex="expos" aria-pressed="${ui.expos}">Expos en cours</button>`;
+      `<button class="jump" type="button" data-range="we">${tr("ex.jumpWeekend")}</button>` +
+      `<button class="jump jump--toggle" type="button" data-ex="expos" aria-pressed="${ui.expos}">${tr("ex.jumpExpos")}</button>`;
   }
 
   // Histogram: how many events start in each 3 h slice of the next seven days.
@@ -414,7 +421,7 @@
     const at = Math.floor(ui.step / BUCKET);
     $("#exBars").innerHTML = counts.map((n, i) => `<i style="height:${n ? 12 + Math.round((88 * n) / max) : 4}%" class="${i === at ? "is-on" : i < at ? "is-past" : ""}"></i>`).join("");
     const days = [];
-    for (let d = 0; d < 7; d++) days.push(d === 0 ? "Auj." : fmtDay.format(asDate(addMin(dayOf(ui.base), d * 1440))));
+    for (let d = 0; d < 7; d++) days.push(d === 0 ? tr("ex.todayShort") : fmtDay.format(asDate(addMin(dayOf(ui.base), d * 1440))));
     $("#exDays").innerHTML = days.map((d) => `<span>${d}</span>`).join("");
     const input = $("#exTime");
     input.max = STEPS;
@@ -439,8 +446,8 @@
     const n = ui.items.length;
     const o = J.origin();
     $("#exTitle").textContent = cursorLabel();
-    $("#exSub").textContent = ui.step === 0 ? (n ? `${n} événement${n > 1 ? "s" : ""} en cours ou dans les 3 h${o ? " autour de toi" : ""}` : "Rien dans les 3 prochaines heures") : `${J.hour(t)} · ${n} événement${n > 1 ? "s" : ""} dans ce créneau`;
-    $("#exCarnet").textContent = J.prefs.seen.length ? `Carnet · ${J.prefs.seen.length}` : "Carnet";
+    $("#exSub").textContent = ui.step === 0 ? (n ? tr("ex.subNow", { n, around: o ? tr("ex.around") : "" }) : tr("ex.subNone")) : tr("ex.subSlot", { h: J.hour(t), n });
+    $("#exCarnet").textContent = J.prefs.seen.length ? tr("ex.logbookN", { n: J.prefs.seen.length }) : tr("ex.logbook");
     $("#exWish").textContent = J.prefs.wish.length ? `♥ ${J.prefs.wish.length}` : "♥";
     // Onboarding: show welcome message first time, then hint if no origin set
     if (!o && !ui.onboardDismissed && ui.onboardStep === 0 && !J.prefs.places.length && !sessionStorage.getItem("jcb-onboard-seen")) {

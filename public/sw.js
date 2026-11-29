@@ -2,9 +2,9 @@
 // Network first everywhere, so as never to show an old version when the server answers;
 // the cache is only a fallback. Trips, geocoding and refresh stay online only:
 // a trip computed yesterday would be wrong today.
-const CACHE = "jcb-v3"; // v3: map loaded after the agenda, tiles darkened in a worker; a new name purges the old cache
+const CACHE = "jcb-v4"; // v4: interface texts (i18n/*.json) cached with the shell; v3: map loaded after the agenda, tiles darkened in a worker; a new name purges the old cache
 const SHELL = [
-  "./", "index.html", "css/style.css", "js/app.js", "js/explore.js", "js/onboard.js", "js/i18n.js", "js/audience.js", "js/tiles-worker.js", "manifest.webmanifest", "favicon.svg",
+  "./", "index.html", "css/style.css", "js/app.js", "js/explore.js", "js/onboard.js", "js/i18n.js", "i18n/fr.json", "i18n/en.json", "js/audience.js", "js/tiles-worker.js", "manifest.webmanifest", "favicon.svg",
   "vendor/leaflet/leaflet.css", "vendor/leaflet/leaflet.js", "vendor/fonts/outfit-latin.woff2",
   "assets/icons/icon-192.png", "assets/icons/icon.svg",
 ];
