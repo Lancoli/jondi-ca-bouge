@@ -31,6 +31,7 @@
   --g-green: linear-gradient(135deg, var(--green), var(--green-2));
   --g-honey: linear-gradient(135deg, var(--honey), var(--honey-2));
   --g-encre: linear-gradient(135deg, #f5f3fb, #d9d2ea);
+  --tap: 44px; /* minimum touch target */
   --r-s: 10px;
   --r-m: 14px;
   --r-l: 18px;
@@ -722,3 +723,22 @@ body[data-mode="explore"] .brand__bars i { height: 6px; }
 .sheet__privacy a, .footer a { color: var(--accent-texte); }
 .linkish { padding: 0; border: 0; background: none; font: inherit; color: var(--accent-texte); text-decoration: underline; cursor: pointer; }
 .dock__cards > .xcard { content-visibility: auto; contain-intrinsic-block-size: auto 110px; } /* cards out of view are not laid out nor painted */
+
+/* Touch targets: at least var(--tap) on phones and tablets (arc "mobile"). The visible box can stay
+   smaller (the wish heart): the hit area grows, the layout does not move. */
+@media (max-width: 1100px) {
+  .modeswitch button, body[data-mode="explore"] .modeswitch button,
+  .views button, .origin, .tool { min-height: var(--tap); }
+  .modeswitch button, body[data-mode="explore"] .modeswitch button { min-width: var(--tap); }
+  .tool { min-width: var(--tap); }
+  .jump, .explore__onboard button { min-height: var(--tap); }
+  .timeline, body[data-mode="explore"] .timeline { height: calc(var(--tap) + 20px); } /* the slider fills all but the day labels */
+  .leaflet-bar a { width: var(--tap); height: var(--tap); line-height: var(--tap); }
+  .wish::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: var(--tap); height: var(--tap); transform: translate(-50%, -50%); }
+}
+/* Very narrow phones: the origin shares the map header row with the logo and the mode switch, and its label
+   was cut to "D…". Icon only (the text stays for screen readers); green pin = origin set. */
+@media (max-width: 420px) {
+  body[data-mode="explore"] .origin { flex: none; width: var(--tap); padding: 0; justify-content: center; }
+  body[data-mode="explore"] .origin span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
