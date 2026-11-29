@@ -758,9 +758,31 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+  // "À propos" block of the sheet (redrawn when the full description arrives)
+  function aboutHtml(e) {
+    const about = (e.description || "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+    if (!about.length) return `<p class="desc muted">La source ne donne pas de présentation pour cet événement.</p>`;
+    const long = about.join(" ").length > 420;
+    return `<div class="desc${long ? " is-clamped" : ""}" id="about">${about.map((p) => `<p>${esc(p)}</p>`).join("")}</div>${long ? `<button class="more-link" type="button" data-action="more" aria-expanded="false">Lire la suite</button>` : ""}`;
+  }
+
   function openEvent(id, start) {
     const e = state.events.find((x) => x.id === id);
     if (!e) return;
+    // the agenda holds a shortened description: fetch the full event, then draw the sheet again
+    if (e.partial && !e.loading) {
+      e.loading = true;
+      fetch(`/api/event?id=${encodeURIComponent(e.id)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((full) => {
+          if (!full) return;
+          Object.assign(e, full, { partial: false, _text: undefined });
+          const box = $("#aboutBox");
+          if (state.open?.e === e && box) box.innerHTML = aboutHtml(e);
+        })
+        .catch(() => {})
+        .finally(() => { e.loading = false; });
+    }
     const slot = { e, start: start || e.start, end: start && start !== e.start ? (e.occurrences.find((o) => o.start === start) || {}).end : e.end, day: dayOf(start || e.start) };
     state.open = { e, slot, mode: null };
     const sheet = $("#eventSheet");
@@ -769,7 +791,6 @@
     const byKind = (k) => e.categories.filter((c) => cat(c).kind === k).map((c) => cat(c).label);
     const fact = (ico, main, sub = "") => `<div class="fact">${ico}<div>${main}${sub ? `<small>${sub}</small>` : ""}</div></div>`;
     const priceText = e.free ? "Gratuit" : e.priceLibre ? "Prix libre" : e.price || "";
-    const about = (e.description || "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
     const modes = [["walking", "À pied"], ["bicycling", "À vélo"], ["driving", "En voiture"]];
     const go = e.precise
       ? `<div class="trip" id="trip"></div>
@@ -784,8 +805,6 @@
           </div>
           ${entry.timed ? "" : `<p class="modes">${e.period ? "Pas d'horaire précis dans la source : toute la période est inscrite, en journées entières." : "Pas d'heure dans la source : l'événement est inscrit sur la journée entière."}</p>`}`
       : "";
-    const text = about.join(" ");
-    const long = text.length > 420;
     sheet.innerHTML = `
       <div class="modal__scroll">
         <header class="modal__hero" data-c="${hueOf(e)}">
@@ -811,9 +830,7 @@
           </div>
 
           <h3>À propos</h3>
-          ${about.length
-            ? `<div class="desc${long ? " is-clamped" : ""}" id="about">${about.map((p) => `<p>${esc(p)}</p>`).join("")}</div>${long ? `<button class="more-link" type="button" data-action="more" aria-expanded="false">Lire la suite</button>` : ""}`
-            : `<p class="desc muted">La source ne donne pas de présentation pour cet événement.</p>`}
+          <div id="aboutBox">${aboutHtml(e)}</div>
 
           ${dates.length ? `<h3>Autres dates</h3><div class="dates">${dates.map((o) => `<span class="tag">${esc(fmtShort.format(asDate(o.start)))}${hour(o.start) ? " · " + hour(o.start) : ""}</span>`).join("")}</div>` : ""}
 
@@ -1065,12 +1082,22 @@
 
   // ---------- Data ----------
   let pollTimer;
+  const pause = () => new Promise((ok) => setTimeout(ok, 0));
   async function load() {
     const res = await fetch("/api/events");
     const data = await res.json();
     Object.assign(state, { events: data.events, categories: data.categories, sources: data.sources, generatedAt: data.generatedAt, refreshing: data.refreshing, offline: !!data.offline });
     relinkWish();
-    render();
+    // drawn in short steps, so the page stays responsive while the agenda arrives
+    renderStatus();
+    renderControls();
+    await pause();
+    if (document.body.dataset.mode === "list") {
+      renderSoon();
+      renderAgenda();
+      await pause();
+    }
+    window.JCBExplore?.render();
     clearTimeout(pollTimer);
     if (data.refreshing) pollTimer = setTimeout(load, 4000);
   }
@@ -1312,7 +1339,18 @@
   for (const b of document.querySelectorAll(".modeswitch button")) b.setAttribute("aria-pressed", String(b.dataset.mode === document.body.dataset.mode));
   if (prefs.useGps) locate({ silent: true });
   setInterval(() => document.visibilityState === "visible" && (renderSoon(), renderStatus()), 60000);
-  load().catch(() => {
-    $("#status").textContent = "Serveur injoignable : lance « npm start » dans le dossier du projet.";
-  });
+  // The map (Leaflet, then explore.js) comes after the agenda: the first paint and the data go first.
+  function loadMap() {
+    if (document.querySelector('script[src="js/explore.js"]')) return;
+    const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "vendor/leaflet/leaflet.css" });
+    const scripts = () => { for (const src of ["vendor/leaflet/leaflet.js", "js/explore.js"]) document.body.append(Object.assign(document.createElement("script"), { src, async: false })); };
+    css.addEventListener("load", scripts, { once: true });
+    css.addEventListener("error", scripts, { once: true });
+    document.head.insertBefore(css, document.querySelector('link[href="css/style.css"]')); // style.css keeps the last word
+  }
+  load()
+    .catch(() => {
+      $("#status").textContent = "Serveur injoignable : lance « npm start » dans le dossier du projet.";
+    })
+    .finally(() => requestAnimationFrame(() => setTimeout(loadMap, 0)));
 })();

@@ -145,12 +145,37 @@
 
   // ---------- Map ----------
   const DARK = "invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)";
+  // Tiles are darkened in a worker when the browser can (OffscreenCanvas), else on the main thread as before.
+  let worker = null;
+  const waiting = new Map();
+  try {
+    if (window.Worker && window.OffscreenCanvas && window.createImageBitmap) {
+      worker = new Worker("js/tiles-worker.js");
+      worker.onmessage = ({ data }) => {
+        const job = waiting.get(data.id);
+        if (!job) return;
+        waiting.delete(data.id);
+        if (data.error) return job.done(new Error(data.error), job.canvas);
+        job.canvas.getContext("bitmaprenderer").transferFromImageBitmap(data.bitmap);
+        if (!data.filtered) job.canvas.style.filter = DARK;
+        job.done(null, job.canvas);
+      };
+      worker.onerror = () => { worker = null; };
+    }
+  } catch { worker = null; }
+  let jobs = 0;
   const DarkTiles = L.TileLayer.extend({
     createTile(coords, done) {
       const size = this.getTileSize();
       const canvas = document.createElement("canvas");
       canvas.width = size.x;
       canvas.height = size.y;
+      if (worker) {
+        const id = ++jobs;
+        waiting.set(id, { canvas, done });
+        worker.postMessage({ id, url: this.getTileUrl(coords), w: size.x, h: size.y, filter: DARK });
+        return canvas;
+      }
       const img = new Image();
       img.crossOrigin = "anonymous"; // OSM tiles send CORS headers: the canvas stays readable
       img.onload = () => {
@@ -311,8 +336,10 @@
   // ---------- Bottom strip ----------
   function renderCards(t) {
     const box = $("#exCards");
-    const keep = box.scrollLeft;
-    const sameSet = box.dataset.sig === ui.items.map((x) => x.e.id).join(",");
+    const sig = ui.items.map((x) => x.e.id).join(",");
+    const had = box.dataset.sig != null;
+    const sameSet = box.dataset.sig === sig;
+    const keep = sameSet ? box.scrollLeft : 0; // reading the scroll forces a layout: only when it is kept
     const cards = ui.items.map((x) => {
       const { e } = x;
       const w = whenText(x, t);
@@ -335,36 +362,8 @@
     const next = nextWindow();
     if (next) cards.push(`<button class="xcard xcard--next" type="button" data-ex-step="${next.step}"><span class="xcard__next"><strong>${ui.items.length ? "Et ensuite ?" : "Rien dans ce créneau"}</strong><span>${J.esc(next.label)} · ${next.count} événement${next.count > 1 ? "s" : ""}</span><b aria-hidden="true">→</b></span></button>`);
     box.innerHTML = cards.join("");
-    box.dataset.sig = ui.items.map((x) => x.e.id).join(",");
-    box.scrollLeft = sameSet ? keep : 0;
-
-    // Add the handlers that show the log
-    requestAnimationFrame(() => {
-      box.querySelectorAll('.xcard[data-id]').forEach((card) => {
-        const id = card.dataset.id;
-        const item = ui.items.find(x => x.e.id === id);
-        if (!item) return;
-
-        let longPressTimer = null;
-        card.addEventListener('contextmenu', (ev) => {
-          ev.preventDefault();
-          showLog(item.e);
-        });
-
-        card.addEventListener('pointerdown', (ev) => {
-          if (ev.target.closest('button')) return;
-          longPressTimer = setTimeout(() => showLog(item.e), 500);
-        });
-
-        card.addEventListener('pointerup', () => {
-          if (longPressTimer) clearTimeout(longPressTimer);
-        });
-
-        card.addEventListener('pointercancel', () => {
-          if (longPressTimer) clearTimeout(longPressTimer);
-        });
-      });
-    });
+    box.dataset.sig = sig;
+    if (had) box.scrollLeft = keep;
   }
 
   // Next non-empty slot after the current window.
@@ -454,6 +453,15 @@
     renderCards(t);
     renderJumps();
     renderTimeline();
+    // the first drawing with the agenda goes in two steps (cards, then pins and tiles): no long task
+    if (!ui.drawn && J.state.events.length) {
+      ui.drawn = true;
+      return setTimeout(drawMap, 0);
+    }
+    drawMap();
+  }
+
+  function drawMap() {
     drawMe();
     drawPins();
     fit();
@@ -565,6 +573,15 @@
     }, true);
     el.addEventListener("dragstart", (ev) => ev.preventDefault());
   }
+  // Long press or right click on a card shows its change log (one delegated set of handlers).
+  {
+    const box = $("#exCards");
+    const itemOf = (el) => { const c = el.closest(".xcard[data-id]"); return c && ui.items.find((x) => x.e.id === c.dataset.id); };
+    let press = null;
+    box.addEventListener("contextmenu", (ev) => { const it = itemOf(ev.target); if (!it) return; ev.preventDefault(); showLog(it.e); });
+    box.addEventListener("pointerdown", (ev) => { if (ev.target.closest("button")) return; const it = itemOf(ev.target); if (it) press = setTimeout(() => showLog(it.e), 500); });
+    for (const t of ["pointerup", "pointercancel"]) box.addEventListener(t, () => clearTimeout(press));
+  }
   dragScroll($("#exCards"), { settle: true });
   for (const row of document.querySelectorAll("#soonRail, #exJumps, #catChips")) dragScroll(row);
 
@@ -572,5 +589,7 @@
   setInterval(() => document.visibilityState === "visible" && ui.step === 0 && render(), 60000);
 
   window.JCBExplore = { render, map: () => map };
-  render();
+  // the map itself first, the agenda drawn on it in the next task
+  if (document.body.dataset.mode === "explore") initMap();
+  setTimeout(render, 0);
 })();
