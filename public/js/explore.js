@@ -373,6 +373,8 @@
     }
     $("#exJumps").innerHTML =
       jumps.map((j) => `<button class="jump" type="button" data-ex-step="${j.step}" aria-pressed="${Math.abs(ui.step - j.step) < 2}">${j.label}</button>`).join("") +
+      // the whole weekend is a range, not a moment: it opens the list filtered on it (handled by app.js)
+      `<button class="jump" type="button" data-range="we">Ce week-end</button>` +
       `<button class="jump jump--toggle" type="button" data-ex="expos" aria-pressed="${ui.expos}">Expos en cours</button>`;
   }
 

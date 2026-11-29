@@ -1139,6 +1139,11 @@
       state.range = d.range;
       state.view = "agenda";
       state.limit = 120;
+      // from the map ("Ce week-end" shortcut): one click opens the list already filtered
+      if (document.body.dataset.mode !== "list") {
+        setMode("list");
+        return $("#agenda").scrollIntoView({ block: "start" });
+      }
     } else if (d.cat === "") state.cats.clear();
     else if (d.cat) state.cats.has(d.cat) ? state.cats.delete(d.cat) : state.cats.add(d.cat);
     else if (d.toggle) {
