@@ -543,10 +543,11 @@ body[data-mode="explore"] .brand__bars i { height: 6px; }
 
 .explore__map { position: absolute; inset: 0; background: var(--fond); z-index: 0; }
 .leaflet-container { font: inherit; background: var(--fond); }
-.leaflet-control-attribution { font-size: .65rem; background: color-mix(in srgb, var(--papier) 75%, transparent) !important; color: var(--gris); border-radius: var(--r-s) 0 0 0; }
+/* Leaflet overrides win by specificity (container prefix), not by !important. */
+.leaflet-container .leaflet-control-attribution { font-size: .65rem; background: color-mix(in srgb, var(--papier) 75%, transparent); color: var(--gris); border-radius: var(--r-s) 0 0 0; }
 .leaflet-control-attribution a { color: inherit; }
-.leaflet-bar { border: 0 !important; border-radius: var(--r-m) !important; overflow: hidden; box-shadow: var(--shadow) !important; }
-.leaflet-bar a { background: var(--papier) !important; color: var(--encre) !important; border-color: var(--trait) !important; }
+.leaflet-container .leaflet-bar { border: 0; border-radius: var(--r-m); overflow: hidden; box-shadow: var(--shadow); }
+.leaflet-container .leaflet-bar a, .leaflet-container .leaflet-bar a:hover, .leaflet-container .leaflet-bar a:focus { background: var(--papier); color: var(--encre); border-color: var(--trait); }
 .leaflet-top.leaflet-right { top: 54px; }
 
 .explore__tools { position: absolute; top: 12px; left: 16px; right: 16px; z-index: 3; display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none; }
@@ -680,8 +681,8 @@ body[data-mode="explore"] .brand__bars i { height: 6px; }
 
 /* rows grabbed with the mouse */
 .dock__cards, .rail, .chips { cursor: grab; }
-.is-dragging { cursor: grabbing !important; scroll-snap-type: none !important; user-select: none; scroll-behavior: auto; }
-.is-dragging * { cursor: grabbing !important; }
+.is-dragging.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; scroll-behavior: auto; }
+.is-dragging.is-dragging * { cursor: grabbing; }
 .dock__cards img, .rail img { -webkit-user-drag: none; }
 
 .field-switch small { color: var(--encre); font-weight: 500; font-size: .88rem; }
