@@ -53,7 +53,12 @@
         <button class="tool" type="button" data-action="wishlist" id="exCarnet">Carnet</button>
         <button class="tool tool--accent" type="button" data-ex="recenter" id="exRecenter" hidden>Recentrer</button>
       </div>
-      <button class="explore__hint" type="button" data-action="origin" id="exHint">Indique d'où tu pars pour voir ce qui est proche de toi</button>
+      <div class="explore__onboard" id="exOnboard" hidden>
+        <strong>Bienvenue sur Jondi ça bouge</strong>
+        <p>Pour voir les événements proches de toi et calculer les trajets, indique d'où tu pars.</p>
+        <button type="button" data-onboard="next">D'accord, je choisis mon départ</button>
+      </div>
+      <button class="explore__hint" type="button" data-action="origin" id="exHint" hidden>Indique d'où tu pars pour voir ce qui est proche de toi</button>
       <div class="dock">
         <div class="dock__head">
           <h2 id="exTitle">En ce moment</h2>

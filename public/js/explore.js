@@ -20,7 +20,7 @@
   const asDate = (wall) => new Date(`${dayOf(wall)}T12:00:00Z`);
   const walk = (km) => Math.max(1, Math.round((km * 1.3 * 60) / 4.5));
 
-  const ui = { mapQuiet: 0, listQuiet: 0, step: 0, expos: false, autoFit: true, active: null, items: [], base: null, lastCenter: null };
+  const ui = { mapQuiet: 0, listQuiet: 0, step: 0, expos: false, autoFit: true, active: null, items: [], base: null, lastCenter: null, onboardStep: 0, onboardDismissed: false };
   let map, pins, me, tiles;
   const markers = new Map();
 
@@ -415,7 +415,14 @@
     $("#exSub").textContent = ui.step === 0 ? (n ? `${n} événement${n > 1 ? "s" : ""} en cours ou dans les 3 h${o ? " autour de toi" : ""}` : "Rien dans les 3 prochaines heures") : `${J.hour(t)} · ${n} événement${n > 1 ? "s" : ""} dans ce créneau`;
     $("#exCarnet").textContent = J.prefs.seen.length ? `Carnet · ${J.prefs.seen.length}` : "Carnet";
     $("#exWish").textContent = J.prefs.wish.length ? `♥ ${J.prefs.wish.length}` : "♥";
-    $("#exHint").hidden = !!o;
+    // Onboarding: show welcome message first time, then hint if no origin set
+    if (!o && !ui.onboardDismissed && ui.onboardStep === 0 && !J.prefs.places.length && !sessionStorage.getItem("jcb-onboard-seen")) {
+      $("#exOnboard").hidden = false;
+      $("#exHint").hidden = true;
+    } else {
+      $("#exOnboard").hidden = true;
+      $("#exHint").hidden = !!o || ui.onboardDismissed;
+    }
     renderCards(t);
     renderJumps();
     renderTimeline();
@@ -436,8 +443,16 @@
 
   // ---------- Interactions ----------
   document.addEventListener("click", (ev) => {
-    const el = ev.target.closest("[data-ex-step], [data-ex]");
+    const el = ev.target.closest("[data-ex-step], [data-ex], [data-onboard]");
     if (!el) return;
+    if (el.dataset.onboard === "next") {
+      ui.onboardStep = 1;
+      ui.onboardDismissed = true;
+      sessionStorage.setItem("jcb-onboard-seen", "1");
+      $("#exOnboard").hidden = true;
+      $("#exHint").hidden = false;
+      return;
+    }
     if (el.dataset.exStep != null) return goTo(+el.dataset.exStep);
     if (el.dataset.ex === "expos") {
       ui.expos = !ui.expos;
