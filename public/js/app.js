@@ -950,6 +950,10 @@
     const box = $("#compare");
     if (!box || state.open?.e !== e) return;
     const ok = (r?.modes || []).filter((m) => m.ok);
+    if (!ok.length) {
+      box.innerHTML = `<p class="trip__note">${tr("trip.compareDown")}</p>`;
+      return;
+    }
     box.innerHTML = ok
       .map((m) => {
         const cost = (m.costs || []).map((c) => ` · <span title="${esc(c.litres != null ? tr(`api.costDetail.${c.id}`, { litres: num2(c.litres), price: c.price }) : c.detail)}">${num2(c.value)} ${c.unit}</span>`).join("");
@@ -1098,9 +1102,15 @@
 
   // ---------- Data ----------
   let pollTimer;
+  // first load failed: say so in the agenda, with a retry (nothing to show otherwise)
+  function loadFailed() {
+    if (state.events?.length) return;
+    $("#agenda").innerHTML = `<div class="empty"><h3>${tr("agenda.downTitle")}</h3><p class="muted">${tr("agenda.downText")}</p><div class="linkrow"><button class="btn btn--small" type="button" data-action="reload">${tr("status.retry")}</button></div></div>`;
+  }
   const pause = () => new Promise((ok) => setTimeout(ok, 0));
   async function load() {
     const res = await fetch("/api/events");
+    if (!res.ok) throw new Error(`events ${res.status}`);
     const data = await res.json();
     Object.assign(state, { events: data.events, categories: data.categories, sources: data.sources, generatedAt: data.generatedAt, refreshing: data.refreshing, offline: !!data.offline });
     relinkWish();
@@ -1156,7 +1166,7 @@
     }
     if (d.mode) return setMode(d.mode);
     if (d.action === "seeall") return $("#agenda").scrollIntoView({ block: "start" });
-    if (d.action === "reload") return load().catch(() => {});
+    if (d.action === "reload") return load().catch(() => { $("#status").textContent = tr("status.down"); loadFailed(); });
     if (el.id === "installBtn" && installPrompt) {
       installPrompt.prompt();
       installPrompt = null;
@@ -1376,6 +1386,7 @@
     .then(load)
     .catch(() => {
       $("#status").textContent = tr("status.down");
+      loadFailed();
     })
     .finally(() => requestAnimationFrame(() => setTimeout(loadMap, 0)));
 })();

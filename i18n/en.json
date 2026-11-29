@@ -192,6 +192,8 @@
     "agenda": {
       "firstRun": "First pass over the sources…",
       "none": "No events in memory",
+      "downTitle": "Could not load the events",
+      "downText": "Check your connection, then try again.",
       "wait": "Allow about thirty seconds, the page updates by itself.",
       "refreshHint": "Start a refresh from the banner.",
       "ongoingTitle": "Right now",
@@ -281,6 +283,7 @@
       "leaveNow": "Leave now",
       "from": "From",
       "comparing": "Comparing trips…",
+      "compareDown": "Comparison unavailable right now.",
       "computing": "Calculating the Divia trip…",
       "error": "error",
       "noAnswer": "The Divia network did not answer ({msg}). The Google Maps links still work.",

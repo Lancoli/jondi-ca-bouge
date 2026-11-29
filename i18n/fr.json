@@ -192,6 +192,8 @@
     "agenda": {
       "firstRun": "Premier passage sur les sources…",
       "none": "Aucun événement en mémoire",
+      "downTitle": "Impossible de charger les événements",
+      "downText": "Vérifie ta connexion, puis réessaie.",
       "wait": "Compte une trentaine de secondes, la page se met à jour toute seule.",
       "refreshHint": "Lance une actualisation depuis le bandeau.",
       "ongoingTitle": "En ce moment",
@@ -281,6 +283,7 @@
       "leaveNow": "Partir maintenant",
       "from": "Depuis",
       "comparing": "Comparaison des trajets…",
+      "compareDown": "Comparaison indisponible pour le moment.",
       "computing": "Calcul du trajet Divia…",
       "error": "erreur",
       "noAnswer": "Le réseau Divia n'a pas répondu ({msg}). Les liens Google Maps restent utilisables.",
