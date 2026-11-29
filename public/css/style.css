@@ -36,8 +36,8 @@
   --r-l: 18px;
   --pill: 999px;
   --fs-base: 1rem;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 26px -14px rgba(0, 0, 0, .9);
-  --shadow-up: 0 2px 4px rgba(0, 0, 0, .45), 0 22px 44px -16px rgba(0, 0, 0, 1);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 12px -6px rgba(0, 0, 0, .8);
+  --shadow-up: 0 2px 4px rgba(0, 0, 0, .45), 0 10px 20px -8px rgba(0, 0, 0, 1);
   --font: "Outfit", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   /* Fixed tones (white, black, translucent layers, theme hues): one name each, used outside :root. */
   --blanc: #fff;
