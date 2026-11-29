@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page introuvable — Jondi ça bouge</title>
-  <meta name="description" content="Cette adresse ne mène nulle part : l'agenda de tout ce qui se passe à Dijon est sur l'accueil de Jondi ça bouge.">
+  <title data-i18n="notFound.title">Page introuvable — Jondi ça bouge</title>
+  <meta name="description" data-i18n-content="notFound.desc" content="Cette adresse ne mène nulle part : l'agenda de tout ce qui se passe à Dijon est sur l'accueil de Jondi ça bouge.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0a0913">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Page introuvable — Jondi ça bouge">
   <meta property="og:description" content="Cette adresse ne mène nulle part : l'agenda de tout ce qui se passe à Dijon est sur l'accueil de Jondi ça bouge.">
-  <meta property="og:image" content="assets/icons/icon-512.png">
+  <meta property="og:image" content="/assets/icons/icon-512.png">
   <style>
     :root { --fond: #0a0913; --papier: #100f1c; --encre: #f5f3fb; --gris: #a9a5bd; --accent: #a528f2; --accent-texte: #cf8dff; }
     * { box-sizing: border-box; }
@@ -25,10 +25,11 @@
 </head>
 <body>
   <main>
-    <p class="code">Erreur 404</p>
-    <h1>Cette page ne bouge plus</h1>
-    <p>L'adresse demandée n'existe pas, ou plus. L'agenda de ce qui se passe à Dijon, lui, est toujours là.</p>
-    <a href="./">Retour à l'agenda</a>
+    <p class="code" data-i18n="notFound.code">Erreur 404</p>
+    <h1 data-i18n="notFound.h1">Cette page ne bouge plus</h1>
+    <p data-i18n="notFound.text">L'adresse demandée n'existe pas, ou plus. L'agenda de ce qui se passe à Dijon, lui, est toujours là.</p>
+    <a href="/" data-i18n="notFound.back">Retour à l'agenda</a>
   </main>
+  <script src="/js/i18n.js" defer></script>
 </body>
 </html>

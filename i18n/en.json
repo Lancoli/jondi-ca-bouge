@@ -66,5 +66,13 @@
     "othersTitle": "What other sites load",
     "serverTitle": "What goes through the server without staying there",
     "title": "Privacy — Jondi ça bouge"
+  },
+  "notFound": {
+    "title": "Page not found — Jondi ça bouge",
+    "desc": "This address leads nowhere: the agenda of everything happening in Dijon is on the Jondi ça bouge home page.",
+    "code": "Error 404",
+    "h1": "This page isn't moving anymore",
+    "text": "The requested address does not exist, or no longer does. The agenda of what's on in Dijon is still there.",
+    "back": "Back to the agenda"
   }
 }

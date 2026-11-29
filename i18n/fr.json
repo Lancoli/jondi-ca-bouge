@@ -66,5 +66,13 @@
     "othersTitle": "Ce que chargent d'autres sites",
     "serverTitle": "Ce qui passe par le serveur sans y rester",
     "title": "Confidentialité — Jondi ça bouge"
+  },
+  "notFound": {
+    "title": "Page introuvable — Jondi ça bouge",
+    "desc": "Cette adresse ne mène nulle part : l'agenda de tout ce qui se passe à Dijon est sur l'accueil de Jondi ça bouge.",
+    "code": "Erreur 404",
+    "h1": "Cette page ne bouge plus",
+    "text": "L'adresse demandée n'existe pas, ou plus. L'agenda de ce qui se passe à Dijon, lui, est toujours là.",
+    "back": "Retour à l'agenda"
   }
 }

@@ -1,6 +1,6 @@
 // Interface language. French is the page as written; English swaps the texts marked data-i18n
 // (text), data-i18n-aria-label and data-i18n-placeholder with i18n/en.json. Choice kept on the device.
-// Texts built by app.js and explore.js (agenda, cards, sheet) stay in French for now.
+// Texts built by app.js and explore.js are read with window.jcbT (same dictionaries).
 (() => {
   const KEY = "jcb:lang";
   let lang = "fr";
@@ -8,7 +8,7 @@
   const pick = (dict, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), dict);
 
   async function apply(code) {
-    const dict = await fetch(`i18n/${code}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const dict = await fetch(`/i18n/${code}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     if (!dict) return;
     document.documentElement.lang = code;
     for (const el of document.querySelectorAll("[data-i18n]")) {
