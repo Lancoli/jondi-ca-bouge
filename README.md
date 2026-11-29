@@ -126,13 +126,18 @@ src/geocode.js       Jondi venues, Base Adresse Nationale, OpenStreetMap
 src/divia.js         Divia network: nearby stops, routes, real time
 src/trips/           trip comparison (walk, bike, transit, car) and costs
 src/sources/         one adapter per source
-public/              interface: index.html, sw.js and the manifest at the root (their scope),
-  css/ js/             the stylesheet and the scripts (no dependency)
+src/lib/             shared helpers (HTTP, cache, dates, geo, iCal, text)
+public/              interface: index.html, 404.html, confidentialite.html, sw.js and the manifest at the root (their scope),
+  css/ js/             the stylesheet and the scripts (app, explore, onboard, audience, i18n, tiles worker; no dependency)
   assets/icons/        icons of the installed app
   vendor/              Leaflet and the font, served locally
   retours/             the "Dire à Claude" widget (copied by retours/installer.mjs)
-docs/                work notes (NOTES.md) and data providers (PROVIDERS.md)
+i18n/                interface texts (fr.json default, en.json)
+docs/                NOTES.md, PROVIDERS.md (data providers), OPERATIONS.md, PRODUCT.md, RGPD.md, design system
+tests/               unit, links, smoke and end-to-end tests (`npm test`, `npm run test:e2e`)
+scripts/             backup.mjs (`npm run backup`)
 data/                caches (created on first run, not versioned)
+backups/             copies made by `npm run backup`
 ```
 
 ## Known limits
