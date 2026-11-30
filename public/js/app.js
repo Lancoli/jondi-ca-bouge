@@ -545,7 +545,11 @@
     const n = Object.values(t.cats).filter(Boolean).length + t.like.length + t.block.length + t.moments.length + t.sourcesOff.length + tg.free + tg.tram;
     $("#tastesCount").hidden = !n;
     $("#tastesCount").textContent = n;
-    for (const tab of document.querySelectorAll(".views button")) tab.setAttribute("aria-selected", String(tab.dataset.view === state.view));
+    for (const tab of document.querySelectorAll(".views button")) {
+      const on = tab.dataset.view === state.view;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1; // a single tab stop for the tab bar; arrows move inside it
+    }
     $("#wishCount").textContent = prefs.wish.length ? `(${prefs.wish.length})` : "";
     $("#ongoingCount").textContent = `(${state.events.filter((e) => e.ongoing && matches(e)).length})`;
     $("#sourcesCount").textContent = `(${state.sources.filter((s) => s.kept).length}/${state.sources.length})`;
@@ -1336,6 +1340,18 @@
     clearTimeout(addrTimer);
     const found = await suggestAddress(ev.target.value);
     if (found[0]) setAddress(found[0]);
+  });
+
+  // Tab bar: arrows, Home and End move the focus and activate the neighbouring tab.
+  document.querySelector(".views").addEventListener("keydown", (ev) => {
+    const tabs = [...document.querySelectorAll(".views button")];
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    const to = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[ev.key];
+    if (to === undefined) return;
+    ev.preventDefault();
+    tabs[to].focus();
+    tabs[to].click();
   });
 
   // A source image that fails to load gives way to the flat colour.
