@@ -239,7 +239,7 @@
       const live = list.some((x) => x.live && ui.step === 0);
       const label = list.length > 1 ? list.length : J.esc(J.cat(first.e.categories[0]).label[0]);
       const icon = L.divIcon({
-        className: "",
+        className: "pin-hit",
         html: `<span class="pin${live ? " is-live" : ""}" data-c="${J.hueOf(first.e)}"><b>${label}</b></span>`,
         iconSize: [38, 38],
         iconAnchor: [19, 19],

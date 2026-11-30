@@ -733,7 +733,9 @@ body[data-mode="explore"] .brand__bars i { height: 6px; }
   .tool { min-width: var(--tap); }
   .jump, .explore__onboard button { min-height: var(--tap); }
   .timeline, body[data-mode="explore"] .timeline { height: calc(var(--tap) + 20px); } /* the slider fills all but the day labels */
-  .leaflet-bar a { width: var(--tap); height: var(--tap); line-height: var(--tap); }
+  .leaflet-touch .leaflet-bar a { width: var(--tap); height: var(--tap); line-height: var(--tap); }
+  /* map pin: 38 px visible, 44 px hit area (invisible, centred) */
+  .pin-hit::before { content: ""; position: absolute; left: calc((38px - var(--tap)) / 2); top: calc((38px - var(--tap)) / 2); width: var(--tap); height: var(--tap); }
   .wish::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: var(--tap); height: var(--tap); transform: translate(-50%, -50%); }
 }
 /* Very narrow phones: the origin shares the map header row with the logo and the mode switch, and its label
