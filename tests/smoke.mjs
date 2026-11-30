@@ -49,8 +49,11 @@ try {
   const { dirname, join } = await import('node:path');
   const { fileURLToPath } = await import('node:url');
   const ICI = dirname(fileURLToPath(import.meta.url));
-  // Try to load playwright from the parent package.json (Hal has it, jondi_ca_boouge might not)
-  playwright = createRequire(join(ICI, '..', 'package.json'))('playwright-core');
+  // playwright-core: the app, the portfolio root, then Hal (which installs it, like tests/e2e.mjs)
+  for (const base of ['..', join('..', '..'), join('..', '..', 'Hal')]) {
+    try { playwright = createRequire(join(ICI, base, 'package.json'))('playwright-core'); break; } catch { /* next */ }
+  }
+  if (!playwright) throw new Error('playwright-core not found');
 } catch {
   // playwright not available: fallback to fetch-only test
   const page = await fetch(URL_ + '/')
