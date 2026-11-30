@@ -78,5 +78,5 @@ function currentSeasonStart() {
 }
 
 module.exports = {
-  TZ, pad, strip, toLocal, nowLocal, today, addDays, monthNumber, parseFrDate, parseFrTime, seasonYear, currentSeasonStart,
+  pad, strip, toLocal, nowLocal, today, addDays, monthNumber, parseFrDate, parseFrTime, seasonYear, currentSeasonStart,
 };
