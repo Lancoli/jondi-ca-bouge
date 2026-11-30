@@ -238,7 +238,7 @@ svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-wi
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex: none; display: inline-flex; gap: 10px; align-items: center; height: 44px; padding: 0 17px 0 14px; border: 1px solid var(--trait-fort); border-radius: var(--pill); background: var(--papier-2); font-size: .92rem; font-weight: 500; white-space: nowrap; transition: border-color .15s ease, background .15s ease; }
 .chip svg { width: 19px; height: 19px; }
-.chip:hover { border-color: color-mix(in srgb, var(--accent) 70%, var(--trait-fort)); }
+.chip:hover { border-color: color-mix(in srgb, var(--accent) 75%, transparent); }
 .chip[aria-pressed="true"] { background: var(--g-accent); border-color: transparent; color: var(--blanc); box-shadow: var(--shadow-glow); }
 .chip.is-loved::after { content: "♥"; color: var(--accent-texte); font-size: .75rem; }
 .chip.is-loved[aria-pressed="true"]::after { color: var(--blanc); }
@@ -248,7 +248,7 @@ svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-wi
 
 .fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.18fr); gap: 10px; }
 .field-select { position: relative; display: flex; align-items: center; gap: 13px; min-width: 0; height: 60px; padding: 0 14px; border: 1px solid var(--trait); border-radius: var(--r-m); background: color-mix(in srgb, var(--papier-2) 80%, transparent); transition: border-color .15s ease; }
-.field-select:hover, .field-select:focus-within { border-color: color-mix(in srgb, var(--accent) 70%, var(--trait)); }
+.field-select:hover, .field-select:focus-within { border-color: color-mix(in srgb, var(--accent) 75%, transparent); }
 .field-select > svg { width: 21px; height: 21px; }
 .field-select > svg:last-of-type { width: 15px; height: 15px; color: var(--gris); margin-left: auto; }
 .field-select__txt { display: grid; min-width: 0; line-height: 1.25; }
