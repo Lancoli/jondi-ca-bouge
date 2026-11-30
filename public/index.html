@@ -66,7 +66,7 @@
       <div id="map" class="explore__map"></div>
       <div class="explore__tools">
         <button class="tool" type="button" data-action="tastes" data-i18n="explore.tastes">Mes goûts</button>
-        <button class="tool" type="button" data-action="wishlist" id="exWish" aria-label="Ma liste">♥</button>
+        <button class="tool" type="button" data-action="wishlist" id="exWish" aria-label="Ma liste" data-i18n-aria-label="explore.wishList">♥</button>
         <button class="tool" type="button" data-action="wishlist" id="exCarnet">Carnet</button>
         <button class="tool tool--accent" type="button" data-ex="recenter" id="exRecenter" hidden data-i18n="explore.recenter">Recentrer</button>
       </div>
@@ -147,7 +147,7 @@
   <dialog class="sheet sheet--narrow" id="tastesSheet" aria-labelledby="tastesTitle">
     <form method="dialog" class="sheet__bar">
       <h2 id="tastesTitle" data-i18n="filters.sheetTitle">Filtres et goûts</h2>
-      <button class="icon-btn" aria-label="Fermer">✕</button>
+      <button class="icon-btn" aria-label="Fermer" data-i18n-aria-label="js.sheet.close">✕</button>
     </form>
     <div class="sheet__body" id="tastesBody"></div>
   </dialog>
@@ -155,7 +155,7 @@
   <dialog class="sheet sheet--narrow" id="originSheet" aria-labelledby="originTitle">
     <form method="dialog" class="sheet__bar">
       <h2 id="originTitle" data-i18n="origin.title">D'où pars-tu ?</h2>
-      <button class="icon-btn" aria-label="Fermer">✕</button>
+      <button class="icon-btn" aria-label="Fermer" data-i18n-aria-label="js.sheet.close">✕</button>
     </form>
     <div class="sheet__body" id="originBody"></div>
     <p class="sheet__privacy"><span data-i18n="origin.privacy">Ton point de départ reste sur cet appareil et ne sert qu'au calcul du trajet.</span> <a href="confidentialite.html" data-i18n="origin.privacyLink">Confidentialité</a></p>
