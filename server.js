@@ -206,6 +206,12 @@ function serveI18n(req, res, pathname) {
     err ? json(res, 404, { error: "introuvable" }) : send(req, res, 200, { "Content-Type": MIME[".json"], "Cache-Control": "no-cache" }, data));
 }
 
+// Third-party bundles (Leaflet, the font) and icons never change under the same name: cached a month.
+// Everything else is revalidated on each visit (no-cache), so a deploy shows up at once.
+function cacheFor(rel) {
+  return /^(vendor|assets)\//.test(rel) ? "public, max-age=2592000" : "no-cache";
+}
+
 function serveStatic(req, res, pathname) {
   if (pathname.startsWith("/i18n/")) return serveI18n(req, res, pathname);
   const rel = pathname === "/" ? "index.html" : decodeURIComponent(pathname.slice(1));
@@ -218,7 +224,7 @@ function serveStatic(req, res, pathname) {
       return fs.readFile(path.join(PUBLIC, "404.html"), (e, page) =>
         e ? json(res, 404, { error: "introuvable" }) : send(req, res, 404, { "Content-Type": MIME[".html"], "Cache-Control": "no-cache" }, page));
     }
-    send(req, res, 200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-cache" }, data);
+    send(req, res, 200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream", "Cache-Control": cacheFor(rel) }, data);
   });
 }
 
