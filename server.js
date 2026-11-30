@@ -137,6 +137,7 @@ Sitemap: ${origin(req)}/sitemap.xml
     send(req, res, 200, { "Content-Type": "application/xml; charset=utf-8" }, Buffer.from(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${origin(req)}/</loc><changefreq>daily</changefreq></url>
+  <url><loc>${origin(req)}/confidentialite.html</loc><changefreq>yearly</changefreq></url>
 </urlset>
 `)),
 
