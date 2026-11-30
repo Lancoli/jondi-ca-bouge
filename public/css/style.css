@@ -556,6 +556,11 @@ body[data-mode="explore"] .brand__bars i { height: 6px; }
 /* Leaflet overrides win by specificity (container prefix), not by !important. */
 .leaflet-container .leaflet-control-attribution { font-size: .65rem; background: color-mix(in srgb, var(--papier) 75%, transparent); color: var(--gris); border-radius: var(--r-s) 0 0 0; }
 .leaflet-control-attribution a { color: inherit; }
+/* Touch: attribution stays visible (license) and compact; the hit area grows to 44 px
+   through padding offset by a negative margin, so the map is not made heavier. */
+@media (pointer: coarse), (max-width: 720px) {
+  .leaflet-control-attribution a { display: inline-block; min-width: 44px; min-height: 44px; box-sizing: border-box; padding: 16px 6px; margin: -16px 0; line-height: 12px; text-align: center; }
+}
 .leaflet-container .leaflet-bar { border: 0; border-radius: var(--r-m); overflow: hidden; box-shadow: var(--shadow); }
 .leaflet-container .leaflet-bar a, .leaflet-container .leaflet-bar a:hover, .leaflet-container .leaflet-bar a:focus { background: var(--papier); color: var(--encre); border-color: var(--trait); }
 .leaflet-top.leaflet-right { top: 54px; }
