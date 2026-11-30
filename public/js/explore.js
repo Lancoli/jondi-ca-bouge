@@ -197,6 +197,10 @@
       maxZoom: 19,
       attribution: '© contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     });
+    // tiles unreachable (offline, blocked): pins stay usable, a short note tells why the background is blank
+    let tileErrors = 0;
+    tiles.on("tileerror", () => { if (++tileErrors === 4) $("#map").insertAdjacentHTML("beforeend", `<p class="map__down" role="status">${tr("ex.mapDown")}</p>`); });
+    tiles.on("tileload", () => { tileErrors = 0; $("#map .map__down")?.remove(); });
     setTimeout(() => tiles.addTo(map), 4000); // agenda slow or unreachable: show the map anyway
     L.control.zoom({ position: "topright" }).addTo(map);
     pins = L.layerGroup().addTo(map);
@@ -358,6 +362,8 @@
     // the last card invites moving forward in time
     const next = nextWindow();
     if (next) cards.push(`<button class="xcard xcard--next" type="button" data-ex-step="${next.step}"><span class="xcard__next"><strong>${ui.items.length ? tr("ex.nextTitle") : tr("ex.nextNone")}</strong><span>${J.esc(next.label)} · ${tr("events", { n: next.count })}</span><b aria-hidden="true">→</b></span></button>`);
+    // nothing now and nothing later: say so instead of leaving an empty strip
+    if (!cards.length) cards.push(`<div class="empty empty--inline"><h3>${tr("ex.emptyTitle")}</h3><p class="muted">${tr("ex.emptyText")}</p></div>`);
     box.innerHTML = cards.join("");
     box.dataset.sig = sig;
     if (had) box.scrollLeft = keep;

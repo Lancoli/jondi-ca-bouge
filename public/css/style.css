@@ -749,3 +749,7 @@ body[data-mode="explore"] .brand__bars i { height: 6px; }
   body[data-mode="explore"] .origin { flex: none; width: var(--tap); padding: 0; justify-content: center; }
   body[data-mode="explore"] .origin span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+
+/* explore: empty strip and blank-map note */
+.empty--inline { flex: 1 0 100%; padding: 22px 18px; }
+.map__down { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 500; margin: 0; padding: 6px 12px; max-width: calc(100% - 24px); font-size: .8rem; text-align: center; background: var(--papier); border: 1px solid var(--trait); border-radius: var(--r-l); }
