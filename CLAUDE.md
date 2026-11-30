@@ -18,4 +18,4 @@ Shared rules: [../CLAUDE.md](../CLAUDE.md). Notes: [docs/NOTES.md](docs/NOTES.md
 
 ## Check
 
-`npm start` then http://localhost:4021 · `lancer ci` (image, health) · `node tools/jalons.mjs jondi_ca_boouge` (root).
+`npm start` then http://localhost:4021 · `npm test` (unit, links, smoke) · `npm run test:e2e` · `lancer ci` (image, health) · `node tools/jalons.mjs jondi_ca_boouge` (root).

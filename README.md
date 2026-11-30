@@ -27,7 +27,7 @@ The interface's "Actualiser" button forces a run.
 
 The server sends its own security headers (CSP without inline scripts, HSTS, nosniff, Referrer-Policy).
 Personal data: [docs/RGPD.md](docs/RGPD.md). Interface texts: `i18n/fr.json` (default) and `i18n/en.json`
-(English switch in the footer; texts built by the scripts are still French).
+(English switch in the footer; the texts built by `app.js` / `explore.js` are in the `js` section, read through `public/js/i18n.js`).
 
 ## Sources
 
@@ -90,6 +90,7 @@ and switchable directly on the sheet. Everything stays in the browser (`localSto
 
 The calculation lives in `src/trips/` (`GET /api/trips?from=lat,lng&to=lat,lng&modes=walk,bike,transit,car`):
 - `index.js`: the mode registry `{ id, label, plan(from, to) }`; adding one = one entry;
+- `valhalla.js`: street-network routes (walk, bike, car), cached 10 min;
 - `costs.js`: cost estimators per mode. Fuel is wired (`consumption` and `price`, entered in "Ma voiture");
   a possible next step: read the pump price from prix-carburants.gouv.fr.
 
