@@ -199,8 +199,8 @@
     });
     // tiles unreachable (offline, blocked): pins stay usable, a short note tells why the background is blank
     let tileErrors = 0;
-    tiles.on("tileerror", () => { if (++tileErrors === 4) $("#map").insertAdjacentHTML("beforeend", `<p class="map__down" role="status">${tr("ex.mapDown")}</p>`); });
-    tiles.on("tileload", () => { tileErrors = 0; $("#map .map__down")?.remove(); });
+    tiles.on("tileerror", () => { if (++tileErrors === 4) $("#explore").insertAdjacentHTML("beforeend", `<p class="map__down" role="status">${tr("ex.mapDown")}</p>`); });
+    tiles.on("tileload", () => { tileErrors = 0; $("#explore .map__down")?.remove(); });
     setTimeout(() => tiles.addTo(map), 4000); // agenda slow or unreachable: show the map anyway
     L.control.zoom({ position: "topright" }).addTo(map);
     pins = L.layerGroup().addTo(map);
