@@ -591,7 +591,7 @@ body[data-mode="explore"] .brand__bars i { height: 6px; }
 .dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 26px 0 calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--fond) 88%, transparent) 26px, var(--fond) 60%); pointer-events: none; }
 .dock > * { pointer-events: auto; }
 .dock__head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 0 18px 8px; }
-.dock__head h2 { font-size: clamp(1.3rem, 3.4vw, 1.8rem); font-weight: 700; letter-spacing: -.02em; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dock__head h2 { font-size: clamp(1.3rem, 3.4vw, 1.8rem); font-weight: 700; letter-spacing: -.02em; background: linear-gradient(135deg, var(--marque-1), var(--marque-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .dock__cards { min-height: 126px; display: grid; grid-auto-flow: column; grid-auto-columns: min(340px, 84vw); gap: 12px; overflow-x: auto; padding: 4px 18px 12px; scroll-snap-type: x mandatory; scroll-padding-inline: 18px; scrollbar-width: none; }
 .dock__cards::-webkit-scrollbar { display: none; }
 
