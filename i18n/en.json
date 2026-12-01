@@ -218,7 +218,8 @@
     },
     "empty": {
       "title": "Nothing matches",
-      "text": "Try a wider period, remove a filter, or review the hidden categories in “My tastes”."
+      "text": "Try a wider period, remove a filter, or review the hidden categories in “My tastes”.",
+      "clear": "Clear all"
     },
     "sources": {
       "title": "Sources",
@@ -244,6 +245,7 @@
     },
     "sheet": {
       "noAbout": "The source gives no description for this event.",
+      "aboutDown": "The full description could not be loaded: the text above is an excerpt. Try again later or open the source.",
       "readMore": "Read more",
       "readLess": "Show less",
       "until": "Until {d}",

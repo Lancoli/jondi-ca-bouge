@@ -218,7 +218,8 @@
     },
     "empty": {
       "title": "Rien ne correspond",
-      "text": "Essaie une période plus large, retire un filtre, ou revois les catégories masquées dans « Mes goûts »."
+      "text": "Essaie une période plus large, retire un filtre, ou revois les catégories masquées dans « Mes goûts ».",
+      "clear": "Tout effacer"
     },
     "sources": {
       "title": "Sources",
@@ -244,6 +245,7 @@
     },
     "sheet": {
       "noAbout": "La source ne donne pas de présentation pour cet événement.",
+      "aboutDown": "La présentation complète n'a pas pu être chargée : le texte ci-dessus est un extrait. Réessaie plus tard ou ouvre la source.",
       "readMore": "Lire la suite",
       "readLess": "Réduire",
       "until": "Jusqu'au {d}",

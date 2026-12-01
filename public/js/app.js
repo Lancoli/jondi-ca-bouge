@@ -657,8 +657,10 @@
     root.innerHTML = html;
   }
 
+  const filtersOn = () => searchTerms().length > 0 || state.cats.size > 0 || !!state.type || !!state.source || Object.values(state.toggles).some(Boolean);
+  // an empty list always offers the way out: clear the filters that emptied it
   const emptyState = () =>
-    `<div class="empty"><h3>${tr("empty.title")}</h3><p class="muted">${tr("empty.text")}</p></div>`;
+    `<div class="empty"><h3>${tr("empty.title")}</h3><p class="muted">${tr("empty.text")}</p>${filtersOn() ? `<div class="linkrow"><button class="btn btn--small" type="button" data-action="clearFilters">${tr("empty.clear")}</button></div>` : ""}</div>`;
 
   function renderSources(root) {
     const off = prefs.tastes.sourcesOff;
@@ -801,7 +803,7 @@
           const box = $("#aboutBox");
           if (state.open?.e === e && box) box.innerHTML = aboutHtml(e);
         })
-        .catch(() => {})
+        .catch(() => { const box = $("#aboutBox"); if (state.open?.e === e && box) box.insertAdjacentHTML("beforeend", `<p class="trip__note">${tr("sheet.aboutDown")}</p>`); })
         .finally(() => { e.loading = false; });
     }
     const slot = { e, start: start || e.start, end: start && start !== e.start ? (e.occurrences.find((o) => o.start === start) || {}).end : e.end, day: dayOf(start || e.start) };
@@ -1170,6 +1172,16 @@
     }
     if (d.mode) return setMode(d.mode);
     if (d.action === "seeall") return $("#agenda").scrollIntoView({ block: "start" });
+    if (d.action === "clearFilters") {
+      Object.assign(state, { search: "", type: "", source: "", limit: 120 });
+      state.cats.clear();
+      for (const k of Object.keys(state.toggles)) state.toggles[k] = false;
+      const box = $("#search");
+      if (box) box.value = "";
+      renderControls();
+      renderSoon();
+      return render();
+    }
     if (d.action === "reload") return load().catch(() => { $("#status").textContent = tr("status.down"); loadFailed(); });
     if (el.id === "installBtn" && installPrompt) {
       installPrompt.prompt();
