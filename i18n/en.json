@@ -15,7 +15,6 @@
   "explore": {
     "label": "Explore around me",
     "tastes": "My tastes",
-    "notebook": "Notebook",
     "wishList": "My list",
     "recenter": "Recenter",
     "cards": "Events in this time slot",
@@ -471,5 +470,9 @@
         "fuel": "{litres} L at €{price}/L"
       }
     }
+  },
+  "home": {
+    "title": "Jondi ça bouge — everything happening in Dijon",
+    "desc": "Events in Dijon gathered from about fifteen sources, filtered to your tastes, with the Divia trip to get there."
   }
 }

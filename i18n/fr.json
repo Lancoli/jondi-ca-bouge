@@ -15,7 +15,6 @@
   "explore": {
     "label": "Explorer autour de moi",
     "tastes": "Mes goûts",
-    "notebook": "Carnet",
     "wishList": "Ma liste",
     "recenter": "Recentrer",
     "cards": "Événements du créneau",
@@ -471,5 +470,9 @@
         "fuel": "{litres} L à {price} €/L"
       }
     }
+  },
+  "home": {
+    "title": "Jondi ça bouge — tout ce qui se passe à Dijon",
+    "desc": "Les événements à Dijon agrégés depuis une quinzaine de sources, filtrés selon tes goûts, avec le trajet Divia pour t'y rendre."
   }
 }
