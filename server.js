@@ -212,6 +212,16 @@ function cacheFor(rel) {
   return /^(vendor|assets)\//.test(rel) ? "public, max-age=2592000" : "no-cache";
 }
 
+// Crawlers need absolute addresses: og:image is made absolute and og:url / canonical added, from the address served.
+function absoluteMeta(html, req, rel) {
+  const base = origin(req);
+  const page = rel === "index.html" ? "/" : `/${rel}`;
+  html = html.replace(/(<meta property="og:image" content=")\/?([^"]+)"/, (_, a, p) => `${a}${base}/${p}"`);
+  return html.replace("</head>", `  <meta property="og:url" content="${base}${page}">
+  <link rel="canonical" href="${base}${page}">
+</head>`);
+}
+
 function serveStatic(req, res, pathname) {
   if (pathname.startsWith("/i18n/")) return serveI18n(req, res, pathname);
   const rel = pathname === "/" ? "index.html" : decodeURIComponent(pathname.slice(1));
@@ -224,6 +234,7 @@ function serveStatic(req, res, pathname) {
       return fs.readFile(path.join(PUBLIC, "404.html"), (e, page) =>
         e ? json(res, 404, { error: "introuvable" }) : send(req, res, 404, { "Content-Type": MIME[".html"], "Cache-Control": "no-cache" }, page));
     }
+    if (path.extname(file) === ".html") data = Buffer.from(absoluteMeta(data.toString("utf8"), req, rel));
     send(req, res, 200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream", "Cache-Control": cacheFor(rel) }, data);
   });
 }
