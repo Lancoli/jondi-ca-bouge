@@ -3,6 +3,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
+const crypto = require("crypto");
 const { aggregate, readCached } = require("./src/aggregate");
 const { CATEGORIES } = require("./src/categories");
 const { suggest } = require("./src/geocode");
@@ -235,7 +236,13 @@ function serveStatic(req, res, pathname) {
         e ? json(res, 404, { error: "introuvable" }) : send(req, res, 404, { "Content-Type": MIME[".html"], "Cache-Control": "no-cache" }, page));
     }
     if (path.extname(file) === ".html") data = Buffer.from(absoluteMeta(data.toString("utf8"), req, rel));
-    send(req, res, 200, { "Content-Type": MIME[path.extname(file)] || "application/octet-stream", "Cache-Control": cacheFor(rel) }, data);
+    // Revalidated files carry an ETag: an unchanged file answers 304, nothing is downloaded again.
+    const headers = { "Content-Type": MIME[path.extname(file)] || "application/octet-stream", "Cache-Control": cacheFor(rel) };
+    if (headers["Cache-Control"] === "no-cache") {
+      headers.ETag = `"${crypto.createHash("sha1").update(data).digest("base64url")}"`;
+      if (req.headers["if-none-match"] === headers.ETag) return send(req, res, 304, { ETag: headers.ETag, "Cache-Control": "no-cache" }, Buffer.alloc(0));
+    }
+    send(req, res, 200, headers, data);
   });
 }
 
