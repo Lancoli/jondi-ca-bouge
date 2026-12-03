@@ -14,6 +14,7 @@ const tests = [
   { name: "Unit tests (categories, costs, ical)", script: join(ICI, "units-more.mjs") },
   { name: "Unit tests (normalize: shape, dedupe, finalize, venues)", script: join(ICI, "normalize.mjs") },
   { name: "i18n dictionaries (fr/en parity, HTML keys)", script: join(ICI, "i18n.mjs") },
+  { name: "Infra (script syntax, pmap, disk cache)", script: join(ICI, "infra.mjs") },
   { name: "Link checks", script: join(ICI, "links.mjs") },
   { name: "Smoke test", script: join(ICI, "smoke.mjs"), needsServer: true },
 ];
