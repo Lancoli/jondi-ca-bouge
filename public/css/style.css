@@ -740,6 +740,9 @@ body[data-mode="explore"] .brand__bars i { height: 6px; }
   .modeswitch button, body[data-mode="explore"] .modeswitch button { min-width: var(--tap); }
   .tool { min-width: var(--tap); }
   .jump, .explore__onboard button { min-height: var(--tap); }
+  /* list view: refresh, "Voir tout", search, sort and footer links reach the same minimum */
+  .status button, .ghost, .search, .search input, .sort .field-select, .sort select { min-height: var(--tap); }
+  .footer a, .footer .linkish { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); justify-content: center; }
   .timeline, body[data-mode="explore"] .timeline { height: calc(var(--tap) + 20px); } /* the slider fills all but the day labels */
   .leaflet-touch .leaflet-bar a { width: var(--tap); height: var(--tap); line-height: var(--tap); }
   /* map pin: 38 px visible, 44 px hit area (invisible, centred) */
