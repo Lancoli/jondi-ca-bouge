@@ -210,7 +210,7 @@ function serveI18n(req, res, pathname) {
 // Third-party bundles (Leaflet, the font) and icons never change under the same name: cached a month.
 // Everything else is revalidated on each visit (no-cache), so a deploy shows up at once.
 function cacheFor(rel) {
-  return /^(vendor|assets)\//.test(rel) ? "public, max-age=2592000" : "no-cache";
+  return /^(vendor|assets)\//.test(rel) ? "public, max-age=2592000, immutable" : "no-cache";
 }
 
 // Crawlers need absolute addresses: og:image is made absolute and og:url / canonical added, from the address served.
