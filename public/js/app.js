@@ -549,6 +549,7 @@
       const on = tab.dataset.view === state.view;
       tab.setAttribute("aria-selected", String(on));
       tab.tabIndex = on ? 0 : -1; // a single tab stop for the tab bar; arrows move inside it
+      if (on) $("#agenda").setAttribute("aria-labelledby", tab.id); // the panel is named by the active tab
     }
     $("#wishCount").textContent = prefs.wish.length ? `(${prefs.wish.length})` : "";
     $("#ongoingCount").textContent = `(${state.events.filter((e) => e.ongoing && matches(e)).length})`;
