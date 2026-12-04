@@ -13,6 +13,7 @@ const tests = [
   { name: "Unit tests", script: join(ICI, "units.mjs") },
   { name: "Unit tests (categories, costs, ical)", script: join(ICI, "units-more.mjs") },
   { name: "Unit tests (normalize: shape, dedupe, finalize, venues)", script: join(ICI, "normalize.mjs") },
+  { name: "Geocoding (slug, gazetteer lookup)", script: join(ICI, "geocode.mjs") },
   { name: "i18n dictionaries (fr/en parity, HTML keys)", script: join(ICI, "i18n.mjs") },
   { name: "SEO basics (title, description, h1, og, alt)", script: join(ICI, "seo.mjs") },
   { name: "Infra (script syntax, pmap, disk cache)", script: join(ICI, "infra.mjs") },
