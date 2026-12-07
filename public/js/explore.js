@@ -188,6 +188,7 @@
     },
   });
 
+  const osmCredit = () => `${tr("ex.mapCredit")} <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>`;
   function initMap() {
     map = L.map("map", { zoomControl: false, attributionControl: true, zoomSnap: 0.5 }).setView([DIJON.lat, DIJON.lng], 14);
     // OpenStreetMap base, no key, darkened once per tile in a canvas: a CSS filter on the whole pane was
@@ -195,7 +196,14 @@
     // The layer is added once the agenda has framed the map (see render): tiles load once, at the right zoom.
     tiles = new DarkTiles("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      attribution: '© contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      attribution: osmCredit(),
+    });
+    // language switch: redo the credit line
+    document.addEventListener("jcb:lang", () => {
+      const ctl = map.attributionControl, old = tiles.options.attribution;
+      tiles.options.attribution = osmCredit();
+      ctl.removeAttribution(old);
+      ctl.addAttribution(tiles.options.attribution);
     });
     // tiles unreachable (offline, blocked): pins stay usable, a short note tells why the background is blank
     let tileErrors = 0;
