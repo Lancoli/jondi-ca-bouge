@@ -1238,7 +1238,8 @@
     } else if (el.id === "moreBtn") state.limit += 150;
     else if (el.id === "refreshBtn") {
       state.refreshing = true;
-      fetch("/api/refresh", { method: "POST" }).then(() => setTimeout(load, 2500));
+      // the server flags `refreshing` before answering 202: load sees it and polls by itself, no fixed delay
+      fetch("/api/refresh", { method: "POST" }).then(load);
     } else if (el.id === "tastesBtn") {
       renderTastes();
       return $("#tastesSheet").showModal();
