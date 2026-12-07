@@ -665,6 +665,10 @@
 
   function renderSources(root) {
     const off = prefs.tastes.sourcesOff;
+    if (!state.sources.length) {
+      root.innerHTML = `<div class="empty"><h3>${tr("sources.noneTitle")}</h3><p class="muted">${tr("sources.noneText")}</p></div>`;
+      return;
+    }
     root.innerHTML = `<div class="day panel"><div class="day__head">${ICONS.nodes}<h2>${tr("sources.title")}</h2><p class="muted">${tr("sources.hint")}</p></div><div class="sources">${state.sources
       .map((s) => {
         const down = !s.fetched;

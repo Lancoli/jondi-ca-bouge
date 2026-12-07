@@ -224,6 +224,8 @@
     },
     "sources": {
       "title": "Sources",
+      "noneTitle": "No source yet",
+      "noneText": "The list of sources appears after the first fetch. Come back in a few minutes.",
       "hint": "Where the events come from. Hide the ones you don't care about.",
       "unavailable": "unavailable",
       "fetched": "{n} records",

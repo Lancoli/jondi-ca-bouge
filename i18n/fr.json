@@ -224,6 +224,8 @@
     },
     "sources": {
       "title": "Sources",
+      "noneTitle": "Aucune source pour le moment",
+      "noneText": "La liste des sources arrive avec le premier relevé. Reviens dans quelques minutes.",
       "hint": "D'où viennent les événements. Masque celles qui ne t'intéressent pas.",
       "unavailable": "indisponible",
       "fetched": "{n} relevés",
