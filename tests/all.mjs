@@ -16,6 +16,7 @@ const tests = [
   { name: "Geocoding (slug, gazetteer lookup)", script: join(ICI, "geocode.mjs") },
   { name: "i18n dictionaries (fr/en parity, HTML keys)", script: join(ICI, "i18n.mjs") },
   { name: "SEO basics (title, description, h1, og, alt)", script: join(ICI, "seo.mjs") },
+  { name: "Trips (valhalla, compare) and i18n helper", script: join(ICI, "trips.mjs") },
   { name: "Infra (script syntax, pmap, disk cache)", script: join(ICI, "infra.mjs") },
   { name: "Link checks", script: join(ICI, "links.mjs") },
   { name: "Smoke test", script: join(ICI, "smoke.mjs"), needsServer: true },

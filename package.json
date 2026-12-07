@@ -12,6 +12,7 @@
     "test:units": "node tests/units.mjs",
     "test:units-more": "node tests/units-more.mjs",
     "test:normalize": "node tests/normalize.mjs",
+    "test:trips": "node tests/trips.mjs",
     "test:infra": "node tests/infra.mjs",
     "test:geocode": "node tests/geocode.mjs",
     "test:i18n": "node tests/i18n.mjs",
