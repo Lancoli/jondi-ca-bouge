@@ -764,4 +764,6 @@ body[data-mode="explore"] .brand__bars i { height: 6px; }
 @media (forced-colors: active) {
   :focus-visible { outline: 2px solid Highlight; }
   .chip, .tool, .jump, .btn, .card, .row, .hero { border: 1px solid ButtonText; }
+  /* Gradient text is transparent: give it back a system colour so it stays readable. */
+  .brand__sub, .dock__head h2 { background: none; color: CanvasText; }
 }
