@@ -18,6 +18,7 @@ const tests = [
   { name: "SEO basics (title, description, h1, og, alt)", script: join(ICI, "seo.mjs") },
   { name: "Trips (valhalla, compare) and i18n helper", script: join(ICI, "trips.mjs") },
   { name: "Infra (script syntax, pmap, disk cache)", script: join(ICI, "infra.mjs") },
+  { name: "Enrichment (detail pages) and PWA manifest", script: join(ICI, "enrich.mjs") },
   { name: "Link checks", script: join(ICI, "links.mjs") },
   { name: "Smoke test", script: join(ICI, "smoke.mjs"), needsServer: true },
 ];

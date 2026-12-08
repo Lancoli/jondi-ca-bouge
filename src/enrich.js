@@ -89,4 +89,4 @@ async function enrich(events, cache) {
   cache.save();
 }
 
-module.exports = { enrich };
+module.exports = { enrich, readPage, timeNearDate };
