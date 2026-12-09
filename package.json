@@ -17,6 +17,7 @@
     "test:geocode": "node tests/geocode.mjs",
     "test:i18n": "node tests/i18n.mjs",
     "test:enrich": "node tests/enrich.mjs",
+    "test:api": "node tests/api.mjs",
     "test:links": "node tests/links.mjs",
     "test:source": "node src/aggregate.js --only",
     "backup": "node scripts/backup.mjs",
