@@ -219,7 +219,8 @@
     const on = isWished(e);
     const label = on ? tr("wish.remove") : tr("wish.add");
     const text = cls === "wish" ? ICONS.heart : `<span class="act__ico">${on ? "♥" : "♡"}</span><span>${on ? tr("wish.saved") : tr("wish.save")}</span>`;
-    return `<button class="${cls}" type="button" data-wish="${e.id}" aria-pressed="${on}" aria-label="${label} : ${esc(e.title)}" title="${label}">${text}</button>`;
+    const overlay = cls === "wish" ? " data-overlay" : ""; // sits on the card on purpose (rule L1)
+    return `<button class="${cls}" type="button"${overlay} data-wish="${e.id}" aria-pressed="${on}" aria-label="${label} : ${esc(e.title)}" title="${label}">${text}</button>`;
   };
 
   // ---------- Attendance logbook ----------
