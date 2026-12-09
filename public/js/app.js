@@ -1240,7 +1240,13 @@
     else if (el.id === "refreshBtn") {
       state.refreshing = true;
       // the server flags `refreshing` before answering 202: load sees it and polls by itself, no fixed delay
-      fetch("/api/refresh", { method: "POST" }).then(load);
+      fetch("/api/refresh", { method: "POST" })
+        .then(load)
+        .catch(() => {
+          // network cut: leave the "refreshing" state so the button works again; the agenda already shown stays usable
+          state.refreshing = false;
+          renderStatus();
+        });
     } else if (el.id === "tastesBtn") {
       renderTastes();
       return $("#tastesSheet").showModal();
