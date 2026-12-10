@@ -23,7 +23,7 @@ The interface's "Actualiser" button forces a run.
 | `JCB_NO_REFRESH=1 npm start` | serve the cached agenda only, never run on the sources (tests, a second instance) |
 | `GET /health` (or `/api/health`) | monitoring probe: 200 with the agenda freshness (`fresh`, `ageHours`, sources answering) |
 | `npm run backup` | gzipped copy of `data/*.json` into `backups/<date>/`; restore: `npm run backup -- --restore <dir>` ([docs/OPERATIONS.md](docs/OPERATIONS.md)) |
-| `npm test` · `npm run test:e2e` | unit, links and smoke tests · end-to-end critical path (starts its own server, Edge via Playwright from `../Hal`) |
+| `npm test` · `npm run test:e2e` | all suites (units, normalize, geocode, i18n, SEO, trips, infra, enrich, API, links, smoke) · end-to-end critical path (starts its own server, Edge via Playwright from `../Hal`) |
 
 The server sends its own security headers (CSP without inline scripts, HSTS, nosniff, Referrer-Policy).
 Personal data: [docs/RGPD.md](docs/RGPD.md). Interface texts: `i18n/fr.json` (default) and `i18n/en.json`
@@ -132,12 +132,13 @@ public/              interface: index.html, 404.html, confidentialite.html, sw.j
   css/ js/             the stylesheet and the scripts (app, explore, onboard, audience, i18n, tiles worker; no dependency)
   assets/icons/        icons of the installed app
   vendor/              Leaflet and the font, served locally
-  retours/             the "Dire à Claude" widget (copied by retours/installer.mjs)
+  retours/             the "Dire à Claude" widget (copied by `retours/installer.mjs` from the portfolio root)
 i18n/                interface texts (fr.json default, en.json)
-docs/                NOTES.md, PROVIDERS.md (data providers), OPERATIONS.md, PRODUCT.md, RGPD.md, design system
-tests/               unit, links, smoke and end-to-end tests (`npm test`, `npm run test:e2e`)
+docs/                NOTES.md, PROVIDERS.md (data providers), OPERATIONS.md, PRODUCT.md, RGPD.md, design-system.md and its baseline
+tests/               unit, API, i18n, SEO, links, smoke and end-to-end tests (`all.mjs` runs the unit-level ones) (`npm test`, `npm run test:e2e`)
+Dockerfile           image used by `lancer ci`; CHANGELOG.md, SECURITY.md, jalons.json: release notes, policy, milestones
 scripts/             backup.mjs (`npm run backup`)
-data/                caches (created on first run, not versioned)
+data/                caches: events, raw, details, geocache, GTFS zip, venue leads (created on first run, not versioned)
 backups/             copies made by `npm run backup`
 ```
 
