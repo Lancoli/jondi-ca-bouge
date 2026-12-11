@@ -33,9 +33,10 @@
     "rail": "Next events"
   },
   "filters": {
+    "advanced": "Advanced filters",
     "label": "Filters",
-    "themes": "Themes",
-    "sheetTitle": "Filters and tastes"
+    "sheetTitle": "Filters and tastes",
+    "themes": "Themes"
   },
   "views": {
     "label": "View"
