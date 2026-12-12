@@ -12,10 +12,10 @@ Shared rules: [../CLAUDE.md](../CLAUDE.md). Notes: [docs/NOTES.md](docs/NOTES.md
 - Runs on the sources are limited (every 3 h = 8 a day, `REFRESH_EVERY` in `server.js`; the venue directory once a
   week): do not add more runs on the sources.
 - **Languages**: code, comments, docs and the API (`/api/trips`, mode ids, fields) in English. The interface is
-  French (local audience) and moving to `i18n/` (`fr.json` default, `en.json`, same keys): static texts of `index.html` (`data-i18n`) and the texts built by
-  `app.js` / `explore.js` (section `js`, read with `window.jcbI18n.t`, see `js/i18n.js`) are there; the 404 page too. Keys stored on visitors' devices
+  French (local audience), texts in `i18n/` (`fr.json` default, `en.json`, same keys): static texts of `index.html` (`data-i18n`) and the texts built by
+  `app.js` / `explore.js` (section `js`, read with `window.jcbI18n.t`, see `public/js/i18n.js`); the 404 page too. Keys stored on visitors' devices
   (`jcb:v1`, `prefs.car.conso` / `prix`) are kept as they are.
 
 ## Check
 
-`npm start` then http://localhost:4021 · `npm test` (units, i18n, SEO, trips, API, links, smoke) · `npm run test:e2e` · `lancer ci` (image, health) · `node tools/jalons.mjs jondi_ca_boouge` (root).
+`npm start` then http://localhost:4021 · `npm test` (units, normalize, geocode, i18n, SEO, trips, infra, enrich, API, links, smoke) · `npm run test:e2e` · `lancer ci` (image, health) · `node tools/jalons.mjs jondi_ca_boouge` (root).
