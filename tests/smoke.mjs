@@ -15,6 +15,13 @@ const arg = (n, d) => {
 const URL_ = arg('url', 'http://127.0.0.1:4021');
 
 const failures = [], ok = [];
+
+// Watchdog: never hang the CI (a slow machine or a stuck browser): fail clearly instead of waiting forever.
+const WATCHDOG_MS = Number(arg('timeout', 240000));
+setTimeout(() => {
+  failures.push(`watchdog: smoke test not finished after ${WATCHDOG_MS / 1000} s (slow machine or stuck browser)`);
+  finish();
+}, WATCHDOG_MS).unref();
 const verif = (cond, msg) => {
   (cond ? ok : failures).push(msg);
   return cond;
@@ -100,7 +107,8 @@ verif(state.filters, `filters panel: ${state.filters ? 'present' : 'missing'}`);
 verif(state.search, `search field: ${state.search ? 'present' : 'missing'}`);
 verif(state.footer, `footer: ${state.footer ? 'present' : 'missing'}`);
 
-await b.close();
+// close the browser, but never wait on it more than 10 s (finish() exits the process anyway)
+await Promise.race([b.close().catch(() => {}), new Promise((r) => setTimeout(r, 10000))]);
 finish();
 
 function finish() {
