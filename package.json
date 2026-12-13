@@ -11,6 +11,7 @@
     "test:smoke": "node tests/smoke.mjs",
     "test:units": "node tests/units.mjs",
     "test:units-more": "node tests/units-more.mjs",
+    "test:edges": "node tests/edges.mjs",
     "test:normalize": "node tests/normalize.mjs",
     "test:trips": "node tests/trips.mjs",
     "test:infra": "node tests/infra.mjs",

@@ -12,6 +12,7 @@ const ICI = dirname(fileURLToPath(import.meta.url));
 const tests = [
   { name: "Unit tests", script: join(ICI, "units.mjs") },
   { name: "Unit tests (categories, costs, ical)", script: join(ICI, "units-more.mjs") },
+  { name: "Edge cases (dates, text, geo, ical)", script: join(ICI, "edges.mjs") },
   { name: "Unit tests (normalize: shape, dedupe, finalize, venues)", script: join(ICI, "normalize.mjs") },
   { name: "Geocoding (slug, gazetteer lookup)", script: join(ICI, "geocode.mjs") },
   { name: "i18n dictionaries (fr/en parity, HTML keys)", script: join(ICI, "i18n.mjs") },
