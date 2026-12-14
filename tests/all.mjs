@@ -21,6 +21,7 @@ const tests = [
   { name: "Infra (script syntax, pmap, disk cache)", script: join(ICI, "infra.mjs") },
   { name: "Enrichment (detail pages) and PWA manifest", script: join(ICI, "enrich.mjs") },
   { name: "HTTP API (health, validation, 404, ETag, headers)", script: join(ICI, "api.mjs") },
+  { name: "Source registry (contract, unique ids, cached agenda shape)", script: join(ICI, "sources.mjs") },
   { name: "Link checks", script: join(ICI, "links.mjs") },
   { name: "Smoke test", script: join(ICI, "smoke.mjs"), needsServer: true },
 ];
