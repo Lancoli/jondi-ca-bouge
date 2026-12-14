@@ -1,7 +1,7 @@
 // Generic adapter: any page exposing schema.org events as JSON-LD (Eventbrite, Meetup…).
 const { get, pmap } = require("../lib/http");
 const { toLocal } = require("../lib/dates");
-const { jsonLd, clean } = require("../lib/text");
+const { jsonLd, clean, absolute } = require("../lib/text");
 const { DIJON, distance } = require("../lib/geo");
 
 // These platforms' "Dijon" searches also bring up Paris or Belgium.
@@ -34,7 +34,8 @@ function fromLd(e) {
     city: addr.addressLocality || null,
     lat: place.geo ? +place.geo.latitude : undefined,
     lng: place.geo ? +place.geo.longitude : undefined,
-    image: [].concat(e.image || [])[0]?.url || [].concat(e.image || [])[0] || null,
+    // Meetup serves its placeholder covers as site-relative paths: resolve them against the event page.
+    image: absolute([].concat(e.image || [])[0]?.url || [].concat(e.image || [])[0] || null, e.url),
     description: clean(e.description),
     price: price != null && price !== "" ? (+price === 0 ? "Gratuit" : `${price} ${offer.priceCurrency || "€"}`) : null,
     free: price != null && price !== "" ? +price === 0 : null,
