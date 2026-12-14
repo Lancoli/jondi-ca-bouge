@@ -45,6 +45,7 @@
     closeBtn.className = 'change-log-close';
     closeBtn.type = 'button';
     closeBtn.textContent = '×';
+    closeBtn.setAttribute('aria-label', tr("sheet.close"));
     closeBtn.addEventListener('click', () => modal.close());
     header.append(closeBtn);
     modal.append(header);
