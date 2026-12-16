@@ -22,8 +22,9 @@ The interface's "Actualiser" button forces a run.
 | `PORT=4321 npm start` | another port (default 4021) |
 | `JCB_NO_REFRESH=1 npm start` | serve the cached agenda only, never run on the sources (tests, a second instance) |
 | `GET /health` (or `/api/health`) | monitoring probe: 200 with the agenda freshness (`fresh`, `ageHours`, sources answering) |
+| `npm run scrape` | one run on every source, writes `data/events.json` without starting the server (`npm run test:source -- <id>`: one source only) |
 | `npm run backup` | gzipped copy of `data/*.json` into `backups/<date>/`; restore: `npm run backup -- --restore <dir>` ([docs/OPERATIONS.md](docs/OPERATIONS.md)) |
-| `npm test` · `npm run test:e2e` | all suites (units, normalize, geocode, i18n, SEO, trips, infra, enrich, API, links, smoke) · end-to-end critical path (starts its own server, Edge via Playwright from `../Hal`) |
+| `npm test` · `npm run test:e2e` | all suites (units, edges, normalize, geocode, i18n, SEO, trips, infra, enrich, API, sources, links, smoke) · end-to-end critical path (starts its own server, Edge via Playwright from `../Hal`) |
 
 The server sends its own security headers (CSP without inline scripts, HSTS, nosniff, Referrer-Policy).
 Personal data: [docs/RGPD.md](docs/RGPD.md). Interface texts: `i18n/fr.json` (default) and `i18n/en.json`
@@ -153,7 +154,8 @@ backups/             copies made by `npm run backup`
 
 ## Interface
 
-A single dark theme: an almost black background, panels outlined by a thin edging, purple `#a528f2` for what
+Two modes, switched at the top of `index.html` (`data-mode`): **Explorer** (default: map of events around you, with
+"Mes goûts" and the wish list) and **list** (the agenda below). A single dark theme: an almost black background, panels outlined by a thin edging, purple `#a528f2` for what
 is active. Each category has its hue and pictogram (`CAT_LOOK` in `public/js/app.js`): the hue gives the edging
 of the "Ça commence bientôt" cards and the colour of the tags. The Outfit font is served locally
 (`public/vendor/fonts/`).
