@@ -561,6 +561,8 @@ body[data-mode="explore"] .brand__bars i { height: 6px; }
 
 /* map markers */
 .pin { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50% 50% 50% 6px; transform: rotate(-45deg); background: var(--g); color: var(--blanc); border: 3px solid var(--blanc); box-shadow: var(--shadow); transition: transform .18s ease; cursor: pointer; }
+.pin-hit:focus-visible { outline: none; } /* the ring is drawn on the pin itself, which is the visible shape */
+.pin-hit:focus-visible .pin { outline: 3px solid var(--accent-texte); outline-offset: 3px; }
 .pin b { transform: rotate(45deg); font-size: .9rem; font-weight: 700; }
 .pin.is-active { transform: rotate(-45deg) scale(1.3); border-color: var(--encre); }
 .pin.is-live::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 3px solid var(--accent); opacity: 0; animation: ping 1.8s ease-out infinite; }

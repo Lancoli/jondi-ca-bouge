@@ -258,6 +258,8 @@
         iconAnchor: [19, 19],
       });
       const marker = L.marker([first.e.lat, first.e.lng], { icon, title: list.map((x) => x.e.title).join(" · "), riseOnHover: true }).addTo(pins);
+      // Named pin for screen readers (Leaflet only sets the title, which is not a reliable name).
+      marker.getElement()?.setAttribute("aria-label", marker.options.title);
       let turn = 0;
       // several events at the same spot: each click moves to the next
       marker.on("click", () => focusCard(list[turn++ % list.length].e.id, true));
