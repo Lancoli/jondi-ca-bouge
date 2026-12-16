@@ -1410,7 +1410,14 @@
   function loadMap() {
     if (document.querySelector('script[src="js/explore.js"]')) return;
     const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "vendor/leaflet/leaflet.css" });
-    const scripts = () => { for (const src of ["vendor/leaflet/leaflet.js", "js/explore.js"]) document.body.append(Object.assign(document.createElement("script"), { src, async: false })); };
+    const scripts = () => {
+      for (const src of ["vendor/leaflet/leaflet.js", "js/explore.js"]) {
+        const s = Object.assign(document.createElement("script"), { src, async: false });
+        // the map code did not load: say so, the list mode still works
+        s.addEventListener("error", () => { if (!$("#explore .map__down")) $("#explore").insertAdjacentHTML("beforeend", `<p class="map__down" role="status">${tr("ex.mapFail")}</p>`); }, { once: true });
+        document.body.append(s);
+      }
+    };
     css.addEventListener("load", scripts, { once: true });
     css.addEventListener("error", scripts, { once: true });
     document.head.insertBefore(css, document.querySelector('link[href="css/style.css"]')); // style.css keeps the last word

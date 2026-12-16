@@ -400,6 +400,7 @@
       "emptyText": "No event matches these filters. Widen the categories or the search.",
       "mapCredit": "© contributors",
       "mapDown": "Map background unavailable: the pins are still here.",
+      "mapFail": "The map could not load. Switch to List mode: every event is there.",
       "jumpNow": "Now",
       "jumpTonight": "Tonight",
       "jumpTomorrow": "Tomorrow",

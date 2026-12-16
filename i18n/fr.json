@@ -400,6 +400,7 @@
       "emptyText": "Aucun événement ne correspond à ces filtres. Élargis les catégories ou la recherche.",
       "mapCredit": "© contributeurs",
       "mapDown": "Fond de carte indisponible : les repères restent là.",
+      "mapFail": "La carte n'a pas pu se charger. Passe en mode Liste : tous les événements y sont.",
       "jumpNow": "Maintenant",
       "jumpTonight": "Ce soir",
       "jumpTomorrow": "Demain",
