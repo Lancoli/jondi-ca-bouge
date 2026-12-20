@@ -73,10 +73,23 @@ const SECURITY = {
 };
 
 // Text answers are gzipped when the browser accepts it: the agenda weighs ~900 KB raw, ~10x less compressed.
+// Static files are compressed once per content (ETag), not on every request.
+const gzipCache = new Map();
+function gzipped(data, key) {
+  if (!key) return zlib.gzipSync(data);
+  let z = gzipCache.get(key);
+  if (!z) {
+    if (gzipCache.size > 200) gzipCache.clear();
+    z = zlib.gzipSync(data);
+    gzipCache.set(key, z);
+  }
+  return z;
+}
+
 function send(req, res, status, headers, data) {
   const text = /^(text|application\/(json|manifest|xml|javascript))|svg/.test(headers["Content-Type"] || "");
   if (text && data.length > 1024 && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
-    data = zlib.gzipSync(data);
+    data = gzipped(data, headers.ETag);
     headers = { ...headers, "Content-Encoding": "gzip", Vary: "Accept-Encoding" };
   }
   res.writeHead(status, { ...SECURITY, ...headers });
