@@ -91,8 +91,10 @@ const point = (v) => {
   return Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null;
 };
 
-// robots.txt and sitemap.xml name the address the site is reached at (no public address is fixed yet).
-const origin = (req) => `${req.headers["x-forwarded-proto"] || "http"}://${req.headers["x-forwarded-host"] || req.headers.host}`;
+// robots.txt, sitemap.xml and the page metadata name the public address.
+// Public address fixed by PUBLIC_URL (ignored .env, no value in the repo); otherwise the address the request came in on.
+const PUBLIC_URL = /^https?:\/\/[^\s/]+/.test(process.env.PUBLIC_URL || "") ? process.env.PUBLIC_URL.trim().replace(/\/+$/, "") : "";
+const origin = (req) => PUBLIC_URL || `${req.headers["x-forwarded-proto"] || "http"}://${req.headers["x-forwarded-host"] || req.headers.host}`;
 
 // Health probe for monitoring: the server answers, and says how fresh the agenda is.
 // "fresh" turns false when the last run on the sources is older than 26 h (runs every 3 h).

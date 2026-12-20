@@ -82,6 +82,28 @@ try {
   // gzip on large text
   const gz = await get("/api/events", { headers: { "accept-encoding": "gzip" } });
   if (JSON.stringify(ev).length > 1024) verif(gz.headers.get("content-encoding") === "gzip", "large JSON is gzipped when accepted");
+
+  // og:image is absolute on both pages: the served address without PUBLIC_URL, PUBLIC_URL when set
+  for (const page of ["/", "/confidentialite.html"]) {
+    const html = await get(page).then((r) => r.text());
+    verif(html.includes(`property="og:image" content="${base}/assets/icons/icon-512.png"`), `${page}: og:image absolute without PUBLIC_URL`);
+  }
+  const port2 = await new Promise((r) => { const s = createServer().listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => r(p)); }); });
+  const server2 = spawn(process.execPath, [join(APP, "server.js")], {
+    cwd: APP, env: { ...process.env, PORT: String(port2), JCB_NO_REFRESH: "1", PUBLIC_URL: "https://exemple.test/" }, stdio: "ignore", windowsHide: true,
+  });
+  try {
+    let up2 = false;
+    for (let i = 0; i < 160 && !up2; i++) {
+      up2 = !!(await fetch(`http://127.0.0.1:${port2}/health`).catch(() => null))?.ok;
+      if (!up2) await new Promise((r) => setTimeout(r, 250));
+    }
+    for (const page of ["/", "/confidentialite.html"]) {
+      const html = await fetch(`http://127.0.0.1:${port2}${page}`).then((r) => r.text());
+      verif(html.includes('property="og:image" content="https://exemple.test/assets/icons/icon-512.png"'), `${page}: og:image uses PUBLIC_URL`);
+      verif(html.includes(`property="og:url" content="https://exemple.test${page}"`), `${page}: og:url uses PUBLIC_URL`);
+    }
+  } finally { server2.kill(); }
 } catch (e) {
   failures.push(String(e.message || e));
 } finally {
