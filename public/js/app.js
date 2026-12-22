@@ -914,9 +914,11 @@
     try {
       const res = await fetch(`/api/route?${q}`);
       r = await res.json();
-      if (!res.ok) throw new Error(r.error || tr("trip.error"));
+      if (!res.ok) throw Object.assign(new Error(r.error || tr("trip.error")), { fromServer: true });
     } catch (err) {
-      box.innerHTML = `${from}${$("#compare")?.outerHTML || ""}${modes}<p class="trip__note">${esc(tr("trip.noAnswer", { msg: err.message }))}</p>`;
+      // a network or parsing failure has no readable message ("Failed to fetch"): use the generic word
+      const msg = err.fromServer ? err.message : tr("trip.error");
+      box.innerHTML = `${from}${$("#compare")?.outerHTML || ""}${modes}<p class="trip__note">${esc(tr("trip.noAnswer", { msg }))}</p>`;
       return;
     }
     if (state.open?.e !== e) return; // another sheet was opened in the meantime
