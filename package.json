@@ -29,7 +29,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "adm-zip": "^0.6.1",
+    "adm-zip": "^0.7.2",
     "cheerio": "^1.0.0",
     "gtfs-realtime-bindings": "^1.1.1",
     "leaflet": "^1.9.4"
